@@ -62,18 +62,12 @@
 
   /* ---------- Render Zone 0: Hero ---------- */
   function renderHero() {
-    const buildersEl = document.getElementById("hero-builders");
-    buildersEl.innerHTML = DATA.hero.builders
-      .map(
-        (b) => `
-        <a class="builder-chip" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">
-          <span>${esc(b.name)}</span>
-          <span class="builder-chip-handle">${esc(b.handle)} ↗</span>
-        </a>`
-      )
-      .join("");
-
-    document.getElementById("hero-title").textContent = DATA.hero.title;
+    const titleEl = document.getElementById("hero-title");
+    const safeTitle = esc(DATA.hero.title);
+    titleEl.innerHTML = safeTitle.replace(
+      "두 개의 AI 시스템",
+      `<span class="hero-title-accent">두 개의 AI 시스템</span>`
+    );
     document.getElementById("hero-lead").textContent = DATA.hero.lead;
 
     const jumpsEl = document.getElementById("hero-jumps");

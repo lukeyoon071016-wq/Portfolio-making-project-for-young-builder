@@ -242,74 +242,47 @@ button {
    ZONE 0 : HERO CARD ("우리가 만들었다"는 것이 한눈에 보이는 대제목 영역)
    ========================================================================== */
 .hero-card {
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--r-section);
   box-shadow: var(--shadow-section);
-  padding: 48px 48px 44px;
+  padding: 58px 48px 44px;
 }
 
-.hero-builders {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
-.made-by-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  color: #ffffff;
+.hero-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
   background: var(--ink);
-  padding: 7px 14px;
-  border-radius: 999px;
-}
-
-.builder-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--surface-soft);
-  border: 1.5px solid var(--border);
-  padding: 6px 14px;
-  border-radius: 999px;
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
-}
-
-.builder-chip:hover {
-  border-color: var(--ink);
-  background: #ffffff;
-  transform: translateY(-1px);
-}
-
-.builder-chip-handle {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink-muted);
 }
 
 .hero-title {
-  margin: 0 0 18px;
-  font-size: clamp(32px, 4.2vw, 46px);
+  margin: 0 0 20px;
+  font-size: clamp(38px, 5.4vw, 60px);
   font-weight: 800;
-  line-height: 1.24;
-  letter-spacing: -0.03em;
+  line-height: 1.16;
+  letter-spacing: -0.04em;
   color: var(--ink);
   word-break: keep-all;
-  max-width: 860px;
+  max-width: 900px;
+}
+
+.hero-title-accent {
+  display: inline;
+  background: linear-gradient(transparent 62%, #dbeafe 62%, #dbeafe 94%, transparent 94%);
+  padding: 0 2px;
+  border-radius: 3px;
 }
 
 .hero-lead {
-  margin: 0 0 36px;
+  margin: 0;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
   font-size: 18px;
   line-height: 1.75;
   color: var(--ink-body);
@@ -321,6 +294,7 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
+  margin-top: 28px;
 }
 
 .hero-jump-card {
@@ -839,9 +813,9 @@ button {
 .footer-main {
   padding: 38px 48px;
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
+  grid-template-columns: 1.3fr 1fr;
   gap: 36px;
-  align-items: center;
+  align-items: start;
 }
 
 .eyebrow-pill {

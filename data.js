@@ -9,18 +9,6 @@ window.PORTFOLIO_DATA = {
   siteUrl: "https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/",
 
   hero: {
-    builders: [
-      {
-        name: "윤서준 (Seojun Yoon)",
-        handle: "github.com/yoonsj0305",
-        url: "https://github.com/yoonsj0305"
-      },
-      {
-        name: "서윤 (Seo yoon)",
-        handle: "github.com/lukeyoon071016-wq",
-        url: "https://github.com/lukeyoon071016-wq"
-      }
-    ],
     title: "직접 제작한 두 개의 AI 시스템",
     lead: "거대 AI 모델 하나에 모든 판단과 계산을 통째로 맡기면, 조직에서는 통제가 무너지고 문제 풀이에서는 쓸데없는 계산이 끝없이 늘어납니다. 우리는 이 문제를 풀기 위해 AI의 실행 권한을 통제하는 HAL Forge와 꼭 필요한 계산만 골라 푸는 NEUMANN을 직접 만들었습니다.",
     jumps: [
@@ -44,6 +32,8 @@ window.PORTFOLIO_DATA = {
   footer: {
     copy: "AI가 스스로 판단하고 계산하는 범위가 넓어질수록, 무엇을 계산하지 않을지 고르는 구조화와 결과를 따로 검산하는 안전장치가 더 중요해집니다. 직접 만든 이 두 프로젝트를 실제 현장과 작은 컴퓨터 환경에서도 돌아가는 기술로 계속 발전시키고 있습니다.",
     links: [
+      { label: "윤서준 (Seojun Yoon) GitHub", value: "github.com/yoonsj0305 ↗", url: "https://github.com/yoonsj0305" },
+      { label: "서윤 (Seo yoon) GitHub", value: "github.com/lukeyoon071016-wq ↗", url: "https://github.com/lukeyoon071016-wq" },
       { label: "NEUMANN 공개 저장소", value: "yoonsj0305/NEUMANN ↗", url: "https://github.com/yoonsj0305/NEUMANN" }
     ]
   },
