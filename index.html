@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>윤서준 · 서윤 — HAL Forge &amp; NEUMANN Engineering Archive</title>
+  <meta name="description" content="프런티어 모델의 크기에 기대지 않고, 문제의 구조를 추상화하고 독립 검증으로 통제하는 시스템을 설계하는 HAL Forge & NEUMANN 포트폴리오 아카이브.">
+  <link rel="canonical" href="https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="윤서준 · 서윤 — HAL Forge & NEUMANN">
+  <meta property="og:description" content="조직 의사결정·권한 통제 커널 HAL Forge와 구조 발견·독립 검증 연구 NEUMANN의 설계 기록 및 원문 코드 아카이브.">
+  <meta property="og:url" content="https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+  <!-- Sticky Minimal Top Navigation -->
+  <header class="topbar" id="top">
+    <div class="frame topbar-inner">
+      <a class="brand" href="#intro">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Engineering Archive</span>
+        <span class="brand-ver mono">2026.09—12</span>
+      </a>
+      <nav class="nav" aria-label="주요 섹션">
+        <a class="nav-link is-active" href="#intro" data-nav="intro">소개</a>
+        <a class="nav-link" href="#project-1" data-nav="project-1">01 HAL Forge</a>
+        <a class="nav-link" href="#project-2" data-nav="project-2">02 NEUMANN</a>
+        <a class="nav-link nav-ext" href="https://github.com/yoonsj0305/NEUMANN" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="frame page-frame">
+    <!-- 00 / Builder Intro Surface [SURF-INTRO] -->
+    <section id="intro" class="section intro-section" data-section="intro" aria-labelledby="intro-heading">
+      <div class="chapter-rail">
+        <span class="mono chapter-idx">00 / OVERVIEW</span>
+        <div class="profile-strip" id="intro-profiles"></div>
+      </div>
+
+      <div class="intro-body">
+        <h1 id="intro-heading" class="intro-headline"></h1>
+        <p class="intro-lead" id="intro-lead"></p>
+      </div>
+
+      <div class="collab-strip" id="intro-collab">
+        <div class="collab-label">
+          <span class="mono meta-key">HOW WE BUILD</span>
+          <span class="collab-title">인간 × AI 협업 원칙</span>
+        </div>
+        <div class="collab-grid">
+          <div class="collab-cell">
+            <span class="badge badge-neutral">Human</span>
+            <p id="collab-human"></p>
+          </div>
+          <div class="collab-cell">
+            <span class="badge badge-muted">AI Coding Agent</span>
+            <p id="collab-ai"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Project Sections [SURF-P1], [SURF-P2], ... -->
+    <div id="projects-root"></div>
+
+    <!-- 03 / Minimal Footer [SURF-FOOTER] -->
+    <footer class="section footer-section" id="footer">
+      <div class="chapter-rail">
+        <span class="mono chapter-idx">03 / ARCHIVE NOTE</span>
+        <span class="mono chapter-sub">Surface Summary ↔ Source-Verified Evidence</span>
+      </div>
+      <div class="footer-grid">
+        <p class="footer-copy" id="footer-copy"></p>
+        <div class="footer-links" id="footer-links"></div>
+      </div>
+      <div class="footer-bottom mono">
+        <span>Hosted on GitHub Pages · Zero mock demos · Verified repository artifacts only</span>
+        <span id="footer-url"></span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Reusable Core-Point Evidence Modal [POP-P#-1..3] -->
+  <div class="modal-backdrop" id="evidence-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-sheet" id="modal-sheet" tabindex="-1">
+      <header class="modal-header">
+        <div class="modal-header-left">
+          <div class="modal-kicker-row">
+            <span class="mono modal-kicker" id="modal-kicker"></span>
+            <span class="badge badge-neutral" id="modal-point-badge"></span>
+          </div>
+          <h2 class="modal-title" id="modal-title"></h2>
+          <div class="modal-module-tags" id="modal-modules"></div>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn" id="modal-prev" aria-label="이전 포인트">
+            <span aria-hidden="true">←</span>
+            <span class="btn-label">이전</span>
+          </button>
+          <button type="button" class="icon-btn" id="modal-next" aria-label="다음 포인트">
+            <span class="btn-label">다음</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="icon-btn icon-btn-close" id="modal-close" aria-label="팝업 닫기 (ESC)">
+            <span class="mono">ESC</span>
+            <span aria-hidden="true">✕</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="modal-scroll" id="modal-body">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <footer class="modal-footer" id="modal-footer">
+        <span class="not-in-input-badge mono">SCOPE</span>
+        <p class="modal-scope-text" id="modal-scope-note"></p>
+      </footer>
+    </div>
+  </div>
+
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>

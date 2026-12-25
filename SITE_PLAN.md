@@ -109,7 +109,16 @@
 2. **가상 에셋 생성 금지**
    - 두 레포지토리 모두 기존 스크린샷·GIF·데모 영상이 없으며, 가상 시연 영상이나 임의의 가짜 대시보드 목업 이미지를 만들지 않는다.
    - 모든 시각 요소는 `SITE_MATERIALS.md`에 제공된 **실제 파이프라인 다이어그램, 정량 전후 비교 차트/표, 실제 코드 하이라이트 카드**만으로 구성한다.
-3. **절대 깨지면 안 되는 콘텐츠 제약**
+3. **확정 디자인 레퍼런스 (`inspora.design` · 올화이트 무장식 그리드 UI)**
+   - **Grids** (`obys`) — `https://www.inspora.design/websites?website=frids` (`https://grids.obys.agency/`): 전체 골격 · 흰 배경 · 미세 실선 그리드 · 번호 매긴 챕터(`Project 01 / 02`) · `[MAT-P#-FLOW]` 도식 및 `[SURF-P#-SCOPE]` 사양 주석
+   - **Source map component** (`Flo`) — `https://www.inspora.design/posts/source-map-component`: 팝업 근거 추적 · 주장↔코드 줄 하이라이트 연결 + 미검증/제한 조건 라벨(`SCOPE` / `VERIFIED SCOPE`)
+   - **Rollback timeline** (`Sasha`) — `https://www.inspora.design/posts/rollback-timeline`: 팝업 타임라인·차트(`[MAT-P2-DATA-2]` 실패→수정→검증 궤적 · 상태 색 최소 사용)
+   - **Project card component** (`Flo`) — `https://www.inspora.design/posts/project-card-component`: 겉면 3열 카드(`[CARD-P1-1..3]`, `[CARD-P2-1..3]` 얇은 보더 · 상태 배지 · 요약→상세 클릭 어포던스)
+   - **Usage meter component** (`Flo`) — `https://www.inspora.design/posts/usage-meter-component`: 정량 수치 블록(분절 게이지 바 · 합계 수치 · 한도 경고 표시)
+4. **구현 스택 & 배포 주소**
+   - **스택**: 순수 HTML5 + CSS3 + Vanilla JS (`index.html`, `styles.css`, `data.js`, `app.js`, `.nojekyll`) — 빌드 도구 없이 `file://` 및 GitHub Pages 즉시 동작
+   - **무료 서브도메인 주소**: `https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/`
+5. **절대 깨지면 안 되는 콘텐츠 제약**
    - **겉면 과밀 방지**: 코드 원문과 다행 데이터 테이블은 반드시 팝업(`[POP-*]`) 안에만 두고 메인 겉면(`[SURF-*]`)으로 끌어내지 않는다.
    - **수치와 검증 조건의 결합 유지**: `0.253× 총비용`(`구성된 LP 패밀리 48-view holdout 기준`), `55.1% → 78.0%`·`~343×`(`12월 제한된 실험 조건 기록`), `1,324 PASS` / `1,940 passed`(`시점별 테스트 기준`) 등 수치 옆의 범위·조건 라벨을 임의로 삭제하지 않는다.
    - **팝업 클릭 유도성**: 겉면의 6개 포인트 카드는 한눈에 "클릭하면 실제 코드와 수치 증거가 열린다"는 점이 드러나도록 인터랙션 어포던스를 분명히 준다.
