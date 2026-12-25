@@ -839,9 +839,9 @@ button {
 .footer-main {
   padding: 38px 48px;
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: 1.45fr 1fr;
   gap: 36px;
-  align-items: start;
+  align-items: center;
 }
 
 .eyebrow-pill {

@@ -63,17 +63,15 @@
   /* ---------- Render Zone 0: Hero ---------- */
   function renderHero() {
     const buildersEl = document.getElementById("hero-builders");
-    buildersEl.innerHTML =
-      `<span class="made-by-pill">${esc(DATA.hero.madeByBadge)}</span>` +
-      DATA.hero.builders
-        .map(
-          (b) => `
-          <a class="builder-chip" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">
-            <span>${esc(b.name)}</span>
-            <span class="builder-chip-handle">${esc(b.handle)} ↗</span>
-          </a>`
-        )
-        .join("");
+    buildersEl.innerHTML = DATA.hero.builders
+      .map(
+        (b) => `
+        <a class="builder-chip" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">
+          <span>${esc(b.name)}</span>
+          <span class="builder-chip-handle">${esc(b.handle)} ↗</span>
+        </a>`
+      )
+      .join("");
 
     document.getElementById("hero-title").textContent = DATA.hero.title;
     document.getElementById("hero-lead").textContent = DATA.hero.lead;
