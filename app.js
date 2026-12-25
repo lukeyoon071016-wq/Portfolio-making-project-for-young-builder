@@ -104,15 +104,17 @@
 
         const stepsHtml = proj.steps
           .map(
-            (st) => `
-            <div class="step-card ${st.gate ? "is-gate" : ""}">
-              <div class="step-top">
-                <span class="step-num">${esc(st.num)}</span>
-                ${st.gate ? `<span class="gate-chip">핵심 관문</span>` : ""}
+            (st, idx) => `
+            <li class="step-row ${st.gate ? "is-gate" : ""}">
+              <div class="step-marker" aria-hidden="true">${idx + 1}</div>
+              <div class="step-content">
+                <div class="step-head">
+                  <span class="step-title">${esc(st.title)}</span>
+                  ${st.gate ? `<span class="gate-chip">핵심 관문</span>` : ""}
+                </div>
+                <p class="step-desc">${esc(st.desc)}</p>
               </div>
-              <div class="step-title">${esc(st.title)}</div>
-              <p class="step-desc">${esc(st.desc)}</p>
-            </div>`
+            </li>`
           )
           .join("");
 
@@ -183,7 +185,7 @@
                 <h3 class="sub-heading">${esc(proj.stepsTitle)}</h3>
                 <span class="sub-hint">파란색 칸은 잘못된 실행이나 오답을 걸러내는 핵심 관문입니다</span>
               </div>
-              <div class="steps-grid">${stepsHtml}</div>
+              <ol class="steps-flow">${stepsHtml}</ol>
             </div>
 
             <div>
