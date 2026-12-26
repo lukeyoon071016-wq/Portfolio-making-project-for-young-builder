@@ -88,8 +88,8 @@ void main() {
   vLayer = aLayer;
   vPos = aPos;
   vDepth = smoothstep(-0.85, 0.85, dot(aPos, uCamDir));
-  float boost = (aRole > 0.5 && aRole < 1.5) ? 1.12 : 1.0;
-  gl_PointSize = uPointSize * uDpr * boost * mix(1.24, 0.90, uAlignSharpness);
+  float boost = (aRole > 0.5 && aRole < 1.5) ? 1.08 : 1.0;
+  gl_PointSize = uPointSize * uDpr * boost * mix(1.04, 0.90, uAlignSharpness);
 }`;
 
 export const POINT_FS = `#version 300 es
@@ -106,28 +106,30 @@ out vec4 outColor;
 void main() {
   vec2 c = gl_PointCoord - 0.5;
   float r = length(c);
-  if (r > 0.49) discard;
+  if (r > 0.47) discard;
 
-  // Keep every far pixel solid and opaque; sculpt depth purely with rich light-to-shadow shading.
-  vec3 lightDir = normalize(vec3(0.32, 0.78, 0.54));
+  // Harmonized optical cobalt shading on white: keep far pixels solid (never erased),
+  // transitioning from airy periwinkle-blue in the back to crisp #2449F5 brand cobalt in front.
+  vec3 lightDir = normalize(vec3(0.30, 0.75, 0.58));
   float studioLight = 0.5 + 0.5 * dot(normalize(vPos + vec3(0.0, 0.001, 0.0)), lightDir);
-  float shade = clamp(0.58 * vDepth + 0.30 * studioLight + 0.12 * vLayer, 0.0, 1.0);
+  float frontness = clamp(0.68 * vDepth + 0.22 * (1.0 - studioLight) + 0.10 * vLayer, 0.0, 1.0);
 
-  vec3 deepShadow = vec3(0.032, 0.082, 0.39);
-  vec3 midCobalt  = vec3(0.105, 0.255, 0.94);
-  vec3 litCobalt  = vec3(0.255, 0.485, 1.00);
+  vec3 farCobalt  = vec3(0.42, 0.57, 0.98);
+  vec3 midCobalt  = vec3(0.20, 0.37, 0.96);
+  vec3 nearCobalt = vec3(0.13, 0.27, 0.93);
+  vec3 accentBlue = vec3(0.141, 0.286, 0.961);
 
-  vec3 col = shade < 0.5
-    ? mix(deepShadow, midCobalt, shade * 2.0)
-    : mix(midCobalt, litCobalt, (shade - 0.5) * 2.0);
-  col = mix(col, mix(deepShadow, midCobalt, 0.55 + 0.45 * vDepth), 0.72 * uAlignSharpness);
+  vec3 col = frontness < 0.5
+    ? mix(farCobalt, midCobalt, frontness * 2.0)
+    : mix(midCobalt, nearCobalt, (frontness - 0.5) * 2.0);
+  col = mix(col, mix(farCobalt, accentBlue, 0.55 + 0.45 * vDepth), 0.72 * uAlignSharpness);
 
   if (vRole > 0.5 && vRole < 1.5) {
-    col = mix(col, litCobalt, 0.22 + 0.45 * uCubeFocus);
+    col = mix(col, accentBlue, 0.35 + 0.55 * uCubeFocus);
   } else if (vRole >= 1.5 && vRole < 2.5) {
-    col = mix(col, litCobalt, uVerifyFocus * 0.65);
+    col = mix(col, accentBlue, uVerifyFocus * 0.75);
   } else if (vRole >= 2.5) {
-    col = mix(col, litCobalt, uRingFocus * 0.32);
+    col = mix(col, accentBlue, uRingFocus * 0.40);
   }
 
   outColor = vec4(col, 1.0);

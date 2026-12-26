@@ -107,7 +107,7 @@ export async function mountHero(stageElement, options = {}) {
 
   const isCompact = compact.matches;
   const pointCount =
-    options.quality === 'low' ? 12000 : isCompact ? 17500 : options.quality === 'high' ? 28000 : 25000;
+    options.quality === 'low' ? 11000 : isCompact ? 15000 : options.quality === 'high' ? 24000 : 21000;
   const ringSections = isCompact ? 52 : 64;
 
   const ring = buildNeumannRing(ringSections, 28);
@@ -331,7 +331,7 @@ export async function mountHero(stageElement, options = {}) {
       gl.useProgram(pointProg);
       gl.uniformMatrix4fv(gl.getUniformLocation(pointProg, 'uMVP'), false, mvp);
       gl.uniform3fv(gl.getUniformLocation(pointProg, 'uCamDir'), camDir);
-      gl.uniform1f(gl.getUniformLocation(pointProg, 'uPointSize'), width <= 700 ? 2.55 : 2.75);
+      gl.uniform1f(gl.getUniformLocation(pointProg, 'uPointSize'), width <= 700 ? 1.65 : 1.80);
       gl.uniform1f(gl.getUniformLocation(pointProg, 'uDpr'), dpr);
       gl.uniform1f(gl.getUniformLocation(pointProg, 'uRingFocus'), state.ringAccent);
       gl.uniform1f(gl.getUniformLocation(pointProg, 'uCubeFocus'), state.cubeAccent);
