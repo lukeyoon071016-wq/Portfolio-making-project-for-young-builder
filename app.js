@@ -309,7 +309,7 @@
   const link = (url, label) =>
     `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 
-  $("#projects").innerHTML = DATA.projects.map(p => `
+  $("#project-links").innerHTML = DATA.projects.map(p => `
     <a href="#${esc(p.id)}" class="project" aria-haspopup="dialog">
       <div class="blueprint">
         <span class="index">PROJECT ${esc(p.num)}</span>
@@ -318,8 +318,9 @@
         <div class="preview"><span>${esc(p.context)}</span><strong>${esc(p.metric)}</strong></div>
       </div>
       <div class="caption">
-        <h2>${esc(p.name)}</h2>
+        <h2><span class="number">${esc(p.num)}</span>${esc(p.name)}</h2>
         <p>${esc(p.summary)}</p>
+        <div class="metric"><span>${esc(p.context)}</span><strong>${esc(p.metric)}</strong></div>
         <span class="arrow" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg>
         </span>

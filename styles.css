@@ -30,7 +30,11 @@ svg { display:block }
   background:#fff; border-bottom:1px solid var(--rule);
 }
 .masthead::before { content:""; position:absolute; inset:0; background:#fff; z-index:-1; box-shadow:0 0 0 100vw #fff; clip-path:inset(0 -100vw) }
-#projects { scroll-margin-top:104px }
+#projects {
+  position:relative; scroll-margin-top:94px;
+  --scene-height:clamp(275px,min(30.5vw,42svh),380px);
+  --drawing-width:min(100%,calc(var(--scene-height) * 1120 / 380));
+}
 .brand { font-size:18px; font-weight:750; gap:11px; letter-spacing:-.045em }
 .brand svg, h1 b { color:var(--blue) }
 nav { gap:clamp(20px,3vw,40px); font-size:14px; font-weight:600; color:#535865 }
@@ -39,14 +43,14 @@ nav a { padding-block:10px }
 .current::before,.eyebrow::before { content:""; display:inline-block; background:var(--blue) }
 .current::before { width:6px; height:6px; margin:0 8px 2px 0; border-radius:50% }
 .github { font-family:Inter,sans-serif; gap:5px; font-size:13px }
-main.wrap { flex:1; padding-bottom:clamp(36px,5vh,96px) }
-.intro { padding:clamp(44px,7.5vh,104px) 0 clamp(32px,5vh,68px) }
+main.wrap { flex:1; padding-bottom:clamp(24px,4vh,64px) }
+.intro { padding:clamp(32px,6vh,88px) 0 clamp(16px,3vh,48px) }
 .eyebrow,.index,.mono { font:500 12px/1.5 var(--mono) }
 .eyebrow { display:flex; align-items:center; gap:10px; letter-spacing:.09em; color:var(--blue) }
 .eyebrow::before { width:23px; height:2px }
 h1 { font-size:clamp(32px,5.05vw,64px); letter-spacing:-.054em; line-height:1.2; font-weight:750; margin-top:15px }
 h1 span { display:inline-block }
-#projects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2vw,28px) }
+#project-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(22px,3.6vw,56px) }
 .project {
   border:1px solid #d6dce5; border-radius:14px; overflow:hidden;
   transition:border-color .25s,box-shadow .25s; isolation:isolate;
@@ -84,8 +88,50 @@ h1 span { display:inline-block }
 .preview strong { font:600 13px var(--mono); letter-spacing:-.04em }
 .project:is(:hover,:focus-visible) .preview { transform:none; visibility:visible }
 .project:is(:hover,:focus-visible) .blueprint svg { transform:translateY(-9%) scale(.79) }
-.project:is(:hover,:focus-visible) .arrow { background:var(--blue); color:white; border-color:var(--blue) }
+[data-view="cards"] .project:is(:hover,:focus-visible) .arrow { background:var(--blue); color:white; border-color:var(--blue) }
 footer { border-top:1px solid var(--rule); padding:24px 0 30px; color:var(--muted); font-size:13px }
+
+/* The original blueprint cards remain available if both rendering paths fail. */
+.scene { height:var(--scene-height); position:relative; margin-bottom:clamp(14px,2vh,24px) }
+.scene img, #hero-stage { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
+#hero-stage { opacity:0; transition:opacity .24s; pointer-events:none }
+[data-view="webgl"] #hero-stage { opacity:1; pointer-events:auto }
+[data-view="cards"] .scene, .number, .metric { display:none }
+#projects:not([data-view="cards"]) .blueprint { display:none }
+#projects:not([data-view="cards"]) .project {
+  isolation:auto; overflow:visible; border:0; border-top:1px solid var(--rule);
+  border-radius:0; box-shadow:none; padding:clamp(16px,2.4vh,24px) 0 0;
+}
+#projects:not([data-view="cards"]) .project:is(.selected,:focus-visible,:active) {
+  border-color:var(--blue);
+}
+/* Match the overlay's centered 1120 × 380 viewBox, including letterboxing. */
+@media (min-width:701px) {
+  #projects:not([data-view="cards"]) .project::before {
+    content:""; position:absolute; z-index:1; top:calc(var(--scene-height) * .16);
+    height:calc(var(--scene-height) * .58); width:calc(var(--drawing-width) * .19);
+    left:calc(50% - var(--drawing-width) * .395);
+  }
+  #projects:not([data-view="cards"]) .project:last-child::before {
+    left:calc(50% + var(--drawing-width) * .205);
+  }
+}
+#projects:not([data-view="cards"]) .caption { padding:0 52px 0 0 }
+#projects:not([data-view="cards"]) .caption h2 {
+  display:flex; align-items:baseline; gap:12px; font-size:clamp(23px,2.3vw,32px);
+}
+#projects:not([data-view="cards"]) .number {
+  display:block; color:var(--blue); font:500 13px var(--mono); letter-spacing:0;
+}
+#projects:not([data-view="cards"]) .arrow { top:0; right:0 }
+.project.selected .arrow { background:var(--blue); border-color:var(--blue); color:white }
+#projects:not([data-view="cards"]) .metric {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px;
+  margin-top:12px; font-size:13px; color:var(--muted); opacity:0;
+  transform:translateY(3px); transition:opacity .18s,transform .18s;
+}
+.metric strong { color:var(--blue); font:600 12px var(--mono) }
+#projects .project:is(.selected,:focus-visible,:active) .metric { opacity:1; transform:none }
 
 /* Project reader */
 dialog {
@@ -277,15 +323,19 @@ table { border-collapse:collapse; width:100% }
 
 @media (max-height:680px) and (min-width:701px) {
   .masthead { height:60px }
-  .intro { padding:32px 0 26px }
+  .intro { padding:clamp(12px,2.8vh,20px) 0 6px }
+  #projects { --scene-height:clamp(195px,41svh,272px) }
+  .scene { margin-bottom:10px }
   h1 { margin-top:9px; font-size:clamp(32px,4.8vw,50px) }
   .blueprint { max-height:42vh }
-  main.wrap { padding-bottom:32px }
+  main.wrap { padding-bottom:16px }
+  footer { padding:14px 0 }
   .caption { padding-block:18px }
   .arrow { top:15px }
 }
 @media (max-width:850px) {
   .wrap { width:92% }
+  .masthead { white-space:nowrap }
   .caption p { font-size:14px }
   .preview { font-size:12px; padding:8px 12px }
   .preview strong { font-size:12px }
@@ -302,9 +352,29 @@ table { border-collapse:collapse; width:100% }
   .brand { font-size:16px; gap:7px }
   .brand svg { width:23px }
   h1 { font-size:clamp(25px,8vw,39px); margin-top:10px; line-height:1.26 }
-  .intro { padding:34px 0 26px }
+  .intro { padding:clamp(20px,4svh,40px) 0 16px }
   .eyebrow { font-size:11px }
-  #projects { grid-template-columns:1fr; gap:22px }
+  #projects { --scene-height:clamp(248px,min(86vw,44svh),380px) }
+  #project-links { grid-template-columns:1fr; gap:22px }
+  #projects:not([data-view="cards"]) #project-links { gap:0 }
+  #projects:not([data-view="cards"]) .project { padding:18px 0 }
+  #projects:not([data-view="cards"]) .project::before {
+    content:""; position:absolute; z-index:1; left:1%; top:0;
+    width:39%; height:calc(var(--scene-height) * .59);
+    clip-path:polygon(0 0,100% 0,100% 53%,85% 100%,0 100%);
+  }
+  #projects:not([data-view="cards"]) .project:last-child::before { right:1%; left:auto; transform:scaleX(-1) }
+  #hero-stage canvas { z-index:1; mix-blend-mode:multiply }
+  #hero-stage .tv-side-right { stroke-width:1.22; stroke-opacity:.72 }
+  main.wrap { padding-bottom:24px }
+  #projects:not([data-view="cards"]) .caption { padding-right:44px }
+  #projects:not([data-view="cards"]) .caption h2 { font-size:21px; gap:8px }
+  #projects:not([data-view="cards"]) .number { font-size:11px }
+  #projects:not([data-view="cards"]) .metric { display:none }
+  #projects:not([data-view="cards"]) .project.selected .metric { display:flex; margin-right:-36px }
+  #projects:not([data-view="cards"]) .caption p { margin:12px -36px 0 0; text-wrap:balance }
+  #projects:not([data-view="cards"]) .arrow { top:-5px }
+  .scene { margin-bottom:14px }
   .blueprint { max-height:none }
   .arrow { width:36px; height:36px }
   .caption p { margin-top:8px }
@@ -354,8 +424,8 @@ table { border-collapse:collapse; width:100% }
   .case > .code { top:12px }
 }
 @media (max-width:410px) {
-  .github span { display:none }
-  .github svg { width:17px; height:17px }
+  .masthead nav { font-size:12px; gap:10px }
+  .github svg { width:12px; height:12px }
   .masthead { width:94% }
 }
 @media (max-height:600px) {
@@ -363,10 +433,24 @@ table { border-collapse:collapse; width:100% }
   .sheet-heading h2 { font-size:23px }
   #content { padding-top:16px }
 }
+@media (max-width:700px) and (max-height:650px) {
+  .masthead { height:56px }
+  .intro { padding:14px 0 6px }
+  #projects { --scene-height:clamp(236px,min(82vw,43.5svh),268px) }
+  .scene { margin-bottom:8px }
+  #projects:not([data-view="cards"]) .project { padding:12px 0 }
+  #projects:not([data-view="cards"]) .caption p { margin-top:8px }
+}
 @media (max-width:370px) {
   .masthead { width:94% }
   .brand { font-size:14px; gap:5px }
-  .masthead nav { gap:9px; font-size:12px }
+  .masthead nav { gap:8px; font-size:11.5px }
+  .brand svg { width:19px }
+  .github { font-size:11px }
+  #projects:not([data-view="cards"]) .caption h2 { font-size:19px }
+  #projects:not([data-view="cards"]) .caption { padding-right:38px }
+  .caption p { font-size:13px }
+  .arrow { width:32px; height:32px }
   .preview { flex-direction:column; align-items:start; gap:1px; padding:5px 12px }
   .project:is(:hover,:focus-visible) .blueprint svg { transform:translateY(-14%) scale(.71) }
 }

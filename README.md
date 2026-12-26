@@ -2,8 +2,18 @@
 
 **[포트폴리오 웹사이트 바로가기 ↗](https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/)**
 
+[![NEUMANN & HAL Forge — 한 조각, 두 시점](./two-views/share.jpg)](https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/)
+
 > 뛰어난 지능은 어떻게 불필요한 계산을 줄이고, 뛰어난 기업은 어떻게 복잡한 문제를 해결할까?
 > 사람의 설계와 AI의 실행 능력, 독립적인 검증을 연결하는 두 프로젝트를 소개합니다.
+
+## 인터랙티브 3D 첫 화면 — 한 조각, 두 시점
+
+세 장의 투명한 광학 유리판 사이에 고정된 코발트 점 조각을 띄워, 시점에 따라 두 프로젝트의 구조가 드러나도록 WebGL2로 직접 구현했습니다.
+
+- **0° 시점 (NEUMANN)**: 꼬인 고리 구조로 정렬되며 왼쪽 도면의 링 강조가 연속 회전합니다.
+- **90° 시점 (HAL Forge)**: 큐브를 품은 세 층의 분해도로 정렬되며 오른쪽 도면의 세 판 윤곽을 따라 빛이 순환합니다.
+- **반응형 및 폴백**: 모바일에서도 두 구조물이 깊이감 있게 앞뒤로 전환되며, `prefers-reduced-motion: reduce` 또는 WebGL 미지원 환경에서는 정지 포스터·기존 SVG 카드로 안전하게 전환됩니다.
 
 ## 수록 프로젝트
 

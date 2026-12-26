@@ -10,6 +10,11 @@
   <meta property="og:title" content="더 나은 의사결정과 지능을 만드는 두 가지 시스템 — NEUMANN & HAL Forge">
   <meta property="og:description" content="문제 구조를 발견·재사용해 최소 필수 계산을 추구하는 NEUMANN, 기업의 지혜를 실행 가능한 운영체제로 구현하는 HAL Forge.">
   <meta property="og:url" content="https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/">
+  <meta property="og:image" content="https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/two-views/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NEUMANN과 HAL Forge — 세 겹 유리판 사이의 푸른 점 조각과 두 방향의 투영도">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -38,8 +43,17 @@
       <div class="eyebrow">AI SYSTEMS PORTFOLIO</div>
       <h1>지능을 연구하고, <span>의사결정을 설계합니다<b>.</b></span></h1>
     </div>
-    <section id="projects" aria-label="프로젝트">
-      <noscript>프로젝트와 코드 예시를 보려면 JavaScript를 켜 주세요.</noscript>
+    <section id="projects" aria-label="프로젝트" data-view="poster">
+      <div class="scene">
+        <picture aria-hidden="true">
+          <source media="(max-width: 700px)" srcset="./two-views/poster-mobile.webp">
+          <img src="./two-views/poster-wide.webp" alt="" fetchpriority="high">
+        </picture>
+        <div id="hero-stage"></div>
+      </div>
+      <div id="project-links">
+        <noscript>프로젝트와 코드 예시를 보려면 JavaScript를 켜 주세요.</noscript>
+      </div>
     </section>
   </main>
   <footer class="wrap">
@@ -68,5 +82,6 @@
   <script src="./data.js"></script>
   <script src="./figures.js"></script>
   <script src="./app.js"></script>
+  <script type="module" src="./scene.js"></script>
 </body>
 </html>
