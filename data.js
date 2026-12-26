@@ -9,28 +9,34 @@ window.PORTFOLIO_DATA = {
   siteUrl: "https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/",
 
   hero: {
-    title: "직접 제작한 두 개의 AI 시스템",
-    lead: "거대 AI 모델 하나에 모든 판단과 계산을 통째로 맡기면, 조직에서는 통제가 무너지고 문제 풀이에서는 쓸데없는 계산이 끝없이 늘어납니다. 우리는 이 문제를 풀기 위해 AI의 실행 권한을 통제하는 HAL Forge와 꼭 필요한 계산만 골라 푸는 NEUMANN을 직접 만들었습니다.",
+    title: "더 나은 의사결정과 지능을 만드는 두 가지 시스템",
+    accentPhrase: "두 가지 시스템",
+    lead: "뛰어난 기업은 어떻게 복잡한 문제를 해결하고, 뛰어난 지능은 어떻게 불필요한 계산을 줄일까? 혁신 기업의 경영·엔지니어링 지혜를 실행 가능한 소프트웨어로 구현하는 HAL Forge와, 문제의 구조를 발견하고 재사용해 최소한의 필수 계산으로 높은 수준의 지능을 구현하려는 NEUMANN을 개발하고 있습니다. 두 프로젝트는 사람의 설계와 AI의 실행 능력, 독립적인 검증을 연결합니다.",
     jumps: [
       {
         target: "#project-1",
         num: "01",
-        kicker: "PROJECT 01 · 조직 AI 통제 시스템",
+        kicker: "PROJECT 01 · 기업 운영체제 (Company OS)",
         name: "HAL Forge",
-        desc: "AI가 마음대로 일을 저지르지 못하게 '제안'과 '실행 권한'을 분리한 시스템"
+        desc: "기업의 지혜를 실행 가능한 운영체제로 — 문제 정의부터 의사결정·실행·검증·학습까지 연결"
       },
       {
         target: "#project-2",
         num: "02",
-        kicker: "PROJECT 02 · 최소 계산 연구 프레임워크",
+        kicker: "PROJECT 02 · 구조적 지능 AI 아키텍처 연구",
         name: "NEUMANN",
-        desc: "무작정 큰 모델을 쓰는 대신 문제 구조를 찾아 계산량을 줄이고 스스로 검산하는 연구"
+        desc: "새로운 표현과 해결 절차를 발견·재사용해 최소 필수 계산을 추구하는 연구"
       }
+    ],
+    roles: [
+      { label: "윤서준", text: "프로젝트 창안·문제 정의·연구 가설·핵심 아키텍처 원칙·설계 판단·검증 기준 및 방향 전환 주도" },
+      { label: "AI 코딩 에이전트", text: "명세 구체화·구현·리팩터링·테스트·오류 수정·실험 및 문서화 협업 (모든 코드를 혼자 작성하지 않음)" },
+      { label: "서윤", text: "포트폴리오 기획 및 웹사이트 제작 기여" }
     ]
   },
 
   footer: {
-    copy: "AI가 스스로 판단하고 계산하는 범위가 넓어질수록, 무엇을 계산하지 않을지 고르는 구조화와 결과를 따로 검산하는 안전장치가 더 중요해집니다. 직접 만든 이 두 프로젝트를 실제 현장과 작은 컴퓨터 환경에서도 돌아가는 기술로 계속 발전시키고 있습니다.",
+    copy: "단순히 AI를 연결하거나 기존 계산을 빠르게 만드는 것에 그치지 않고, 조직과 지능이 문제를 해결하는 구조 자체를 설계하고 검증하고 있습니다. 현재 성과와 아직 풀지 못한 문제를 함께 공개하며 실제 기업 환경과 저사양·로컬 환경에서 검증 가능한 시스템을 지향합니다.",
     links: [
       { label: "윤서준 (Seojun Yoon) GitHub", value: "github.com/yoonsj0305 ↗", url: "https://github.com/yoonsj0305" },
       { label: "서윤 (Seo yoon) GitHub", value: "github.com/lukeyoon071016-wq ↗", url: "https://github.com/lukeyoon071016-wq" },
@@ -45,62 +51,97 @@ window.PORTFOLIO_DATA = {
     {
       id: "project-1",
       num: "01",
-      label: "PROJECT 01 · 조직 AI 통제 시스템",
+      label: "PROJECT 01 · 기업 운영체제 · Company OS",
       name: "HAL Forge",
-      tagline: "AI가 마음대로 실행하지 못하도록 '초안 제안'과 '실제 실행 권한'을 완전히 분리한 운영 시스템",
+      tagline: "혁신 기업이 축적한 경영·제조·엔지니어링·의사결정의 지혜를 실행 가능한 시스템으로 구현하는 기업 운영체제",
       meta: [
-        { text: "비공개 저장소 (코드 발췌 공개)" },
+        { text: "비공개 저장소 (공개용 발췌 포함)" },
         { text: "2026.09 – 2026.12" },
-        { text: "1,051회 커밋" }
+        { text: "2026-11-23 CI 기록: 1,940 PASS / 13 SKIP" }
       ],
-      why: "SpaceX나 Tesla 같은 기업들이 문제를 찾고 막힌 지점을 해결하는 원리를 문서가 아니라 실제 작동하는 프로그램으로 구현하고 싶었습니다. 동시에 회사에서 AI를 쓸 때 AI가 그럴듯하게 내놓은 답변이 곧바로 실행 명령이 되지 않도록 막는 안전장치가 필요했습니다.",
-      what: "현장의 문제를 입력하면 어디가 막혀 있는지 수식으로 계산하고, 정해진 권한과 예산 검사를 통과한 작업만 실행시키는 시스템입니다. 모든 실행 결과는 별도의 검증을 거친 뒤 누구도 몰래 고칠 수 없는 기록장에 순서대로 남습니다.",
-      stepsTitle: "어떻게 작동하나요? (5단계 흐름)",
+      storyHeading: "왜 시작했고, 무엇을 지향하며, 현재 어디까지 구현했나",
+      storyHint: "장기 목표(비전)와 현재 구현·검증 범위를 구분해 표기합니다",
+      storyCards: [
+        {
+          badge: "Why · 창안 동기",
+          badgeTone: "",
+          body: "파나소닉, 소프트뱅크, 안두릴, SpaceX, Tesla, Palantir, NVIDIA 등의 기업을 연구하면서, 경쟁력이 자본과 기술뿐 아니라 문제를 정의하고 데이터를 연결하며 자원을 배분하고 실패에서 학습하는 방법에도 있다는 점에 주목했습니다. 이들 기업의 지혜를 단순한 지식으로 저장하지 않고 원리와 적용 조건을 추출해 실제 조직의 의사결정에 쓸 수 있는 소프트웨어로 만들 수 없을까에서 출발했습니다. AI 에이전트는 이를 구현할 수 있게 해 주는 수단입니다."
+        },
+        {
+          badge: "Vision · 장기 목표",
+          badgeTone: "blue",
+          variant: "vision",
+          statusChip: "목표 / 미입증",
+          statusKind: "target",
+          body: "기업의 데이터·지식·인력·AI 에이전트·실행 환경을 연결해 조직 자체의 문제 해결 능력을 높이는 Company OS입니다. 뛰어난 기업의 운영 방식을 복제하는 것이 아니라 검증 가능한 원리와 제약으로 구조화하고 상황에 맞게 적용하며, 강력한 모델 하나에 의존하기보다 적절한 맥락·도구·권한을 갖춘 시스템을 지향합니다."
+        },
+        {
+          badge: "What · 현재 구현",
+          badgeTone: "green",
+          statusChip: "구현 완료",
+          statusKind: "proven",
+          body: "Ontology Core, 판단(Function)과 실행(Action)의 분리, First-Principles Kernel, 임무·권한·예산과 독립 검증을 연결하는 운영 커널을 개발했습니다. 개별 기능을 넘어 실제 문제 해결의 폐쇄 루프로 전환한 것이 핵심 돌파입니다. (계층적 에이전트 조직 등 일부 확장 기능과 지속 학습 효능은 설계/목표 단계입니다.)"
+        },
+        {
+          badge: "핵심 안전 원칙",
+          badgeTone: "",
+          body: "권한 통제는 HAL Forge 제품 전체가 아니라, 기업 운영체제가 실제 업무와 연결될 때 반드시 필요한 안전 메커니즘입니다. 인간이 중요한 의사결정의 주권을 유지하고 실행자와 검증자를 분리하며, 모든 판단·실행·실패 이력을 해시 기반으로 변경 여부를 탐지할 수 있게 추적합니다."
+        }
+      ],
+      why: "혁신 기업의 지혜를 원리와 적용 조건으로 구조화해 실제 조직의 의사결정에 쓸 수 있는 소프트웨어로 만들기 위해 출발했습니다.",
+      what: "Ontology Core, Function/Action 분리, First-Principles Kernel, 임무·권한·예산 및 독립 검증을 연결하는 Company OS 운영 커널을 구현했습니다.",
+      stepsTitle: "HAL Forge 전체 폐쇄 루프 (7단계 + 재관측)",
+      stepsHint: "개별 기능을 넘어 문제 정의·판단·실행·검증·학습이 이어지는 운영 구조입니다. 파란색 칸은 필수 안전·검증 관문입니다",
       steps: [
-        { num: "STEP 1", title: "문제 등록", desc: "현장에서 발견한 문제 중 근거가 확인된 항목만 작업으로 접수합니다.", gate: false },
-        { num: "STEP 2", title: "병목 지점 계산", desc: "AI의 짐작에 맡기지 않고 수식 계산으로 어디가 막혔는지 찾습니다.", gate: false },
-        { num: "STEP 3", title: "권한·예산 잠금", desc: "실행 허가증과 남은 예산을 한 번에 확인하고 중복 실행을 막습니다.", gate: true },
-        { num: "STEP 4", title: "초안 작성 & 감시", desc: "AI는 초안만 만들며, 도중에 권한을 끄면 답변을 즉시 폐기합니다.", gate: true },
-        { num: "STEP 5", title: "별도 검증 & 기록", desc: "실행자와 분리된 검증을 통과한 결과만 기록장에 영구 보관합니다.", gate: false }
+        { num: "STEP 1", title: "현실 관측", desc: "현장과 시스템에서 근거가 확인된 사건·상태 데이터를 수집합니다.", gate: false },
+        { num: "STEP 2", title: "기업 상태 파악", desc: "Ontology Core로 조직·자원·업무·의사결정 간 관계를 하나로 연결합니다.", gate: false },
+        { num: "STEP 3", title: "문제 정의 · 병목 분석", desc: "First-Principles Kernel로 불필요한 요구사항을 덜어내고 수식으로 병목을 계산합니다.", gate: false },
+        { num: "STEP 4", title: "임무 생성 · 주체 배정", desc: "해결책을 임무로 구조화하고 위험도에 따라 적절한 주체(사람/에이전트)에 배정합니다.", gate: false },
+        { num: "STEP 5", title: "권한 범위 내 실행", desc: "권한·예산·중복 여부를 검사한 작업만 실행하며, 제시된 경계에서 권한 차단 시 응답을 반환하지 않습니다.", gate: true, gateLabel: "안전 관문" },
+        { num: "STEP 6", title: "독립 검증", desc: "실행자와 분리된 검증 절차를 통과한 결과만 근거와 함께 기록합니다.", gate: true, gateLabel: "검증 관문" },
+        { num: "STEP 7", title: "조직 지식 축적", desc: "성과·실패·교훈을 해시 기반 이력 기록장에 남겨 다음 판단의 근거로 활용합니다 (지속 학습 효능은 향후 검증 목표).", gate: false }
       ],
-      scope: "내부 자동 테스트(최대 1,940개 통과)와 3가지 모의 현장 시나리오에서 작동을 검증했습니다. 실제 기업 장기 적용과 외부 로컬 모델 연동 검증은 다음 단계 과제로 열려 있습니다.",
+      stepsCycleNote: "↻ 7단계에서 축적된 성과·실패·교훈은 다시 1단계(현실 관측)로 순환합니다. 실제 코드 경계 검증은 아래 사례 팝업에서 확인할 수 있습니다.",
+      cardsTitle: "구현 및 검증 사례 3가지",
+      cardsHint: "권한 통제는 Company OS의 필수 안전 메커니즘입니다. 각 카드를 누르면 상세 설명·검증 자료와 공개용 핵심 코드 발췌가 열립니다",
+      scope: "2026-11-23 통합 기록 기준 1,940 PASS / 13 SKIP (테스트 수는 고객 성과가 아님). 3개 모의 현장 하네스, 보안 자체 감사, 정의된 유한 조건 31,104/31,104 일치 확인을 포함합니다. FabSearch는 별개 제품이자 향후 Forge 실전 적용 후보(고객 적용·상업 검증 미완료)로 구분하며, 실제 기업 장기 경제성·조직 지속 학습 효과·모델/도구 연동 범위는 별도 검증 과제입니다.",
       points: [
         /* -------------------- P1 - POINT 1 -------------------- */
         {
           num: "1",
-          badge: "권한 분리",
+          badge: "권한 경계",
           badgeTone: "green",
-          cardTitle: "AI는 '초안'만 작성하고, 권한이 꺼지면 답변도 즉시 폐기",
-          cardDesc: "AI가 답변을 만드는 몇 초 사이에 사람이 중지 버튼을 누르면, 이미 만들어진 답변이라도 밖으로 내보내지 않고 그 자리에서 버립니다.",
+          cardTitle: "권한 없는 모델 출력 채택 금지와 호출 경계 내 응답 차단",
+          cardDesc: "모델 응답이 돌아오기 직전·직후에 권한을 다시 검사해, 호출 경계 안에서 권한이 회수된 경우 응답을 반환·채택하지 않고 차단합니다.",
           highlights: [
-            "AI 작동 전·후 두 번 권한 재확인",
+            "추론 호출 전·후 이중 권한 재확인",
             "과거 성공 횟수로 자동 승인 0건"
           ],
-          problem: "AI에게 업무를 맡길 때 가장 위험한 순간은 AI가 그럴듯하게 만든 문장을 시스템이 곧바로 '확정된 사실'이나 '실행 명령'으로 받아들이는 것입니다. 또한 AI가 답변을 생성하는 도중에 관리자가 비상 중지를 걸었는데도 이미 끝난 답변이 뒤늦게 반영되면 사고가 납니다.",
+          problem: "조직 시스템에 AI 모델을 연결할 때 권한 검증 없이 모델 출력을 곧바로 '확정된 사실'이나 '실행 명령'으로 채택하면 위험합니다. 또한 추론을 기다리는 몇 초 사이에 관리자가 해당 작업의 권한을 차단했는데도 뒤늦게 도착한 응답이 그대로 반영되는 경쟁 상태가 생길 수 있습니다.",
           solutions: [
             {
-              title: "AI 호출 직전·직후 이중 권한 검사와 답변 즉시 폐기",
-              body: "내부 컴퓨터에서만 도는 로컬 모델을 부르기 직전과 직후에 모두 권한을 다시 확인합니다. 몇 초 사이에 권한이 회수되었다면 이미 생성된 AI 응답이라도 반환하지 않고 즉시 에러로 폐기하며, 통과한 응답도 '확정 사실'이 아닌 '초안(Draft)'으로만 저장합니다."
+              title: "추론 호출 직전·직후 이중 권한 검사와 응답 반환 차단",
+              body: "내부 로컬 경로 모델을 부르기 직전과 직후에 모두 권한을 다시 확인합니다. 그사이 권한이 회수되었다면 이미 생성된 응답이라도 호출 경계에서 반환하지 않고 예외로 차단합니다. 통과한 모델 출력 역시 권한 없는 자동 확정을 금지하고 초안(Draft) 단계로만 전달합니다(권한·위험 조건을 충족한 업무 실행까지 막는 설계는 아닙니다)."
             },
             {
-              title: "과거 숙련도와 실행 허가의 완전 격리",
-              body: "AI나 기능이 여러 번 성공해 숙련도 등급이 올라가더라도, 실제 실행을 허가하는 코드에서는 이 숙련도 점수를 단 한 번(0건)도 참고하지 못하게 분리했습니다."
+              title: "과거 숙련도와 실행 허가의 격리",
+              body: "기능이나 에이전트가 여러 번 성공해 숙련도 등급이 올라가더라도, 실행을 허가하는 코드에서는 이 숙련도 점수를 단 한 번(0건)도 참고하지 못하게 분리했습니다."
             }
           ],
           evidence: [
             {
               type: "table",
-              title: "일반 AI 연결 방식과 HAL Forge의 차이",
-              headers: ["비교 항목", "일반적인 AI 에이전트", "우리가 만든 HAL Forge"],
+              title: "가상의 무방비 연결 방식과 HAL Forge 호출 경계의 차이",
+              headers: ["비교 항목", "가상의 무방비 연결 방식", "HAL Forge 구현 경계"],
               rows: [
-                { cells: ["AI 답변의 취급", "AI 답변을 곧바로 데이터 수정·실행에 반영", "무조건 '초안(Draft)'으로만 제한, 자동 확정 금지"] },
-                { cells: ["작동 중 비상 중지", "이미 요청한 답변이 돌아오면 그대로 다음 단계 진행", "답변 직후 권한을 다시 확인해 꺼졌으면 답변 즉시 폐기"], highlight: true },
-                { cells: ["과거 성공 이력", "신뢰 점수가 쌓이면 자동으로 권한 범위 확대", "실행 허가 코드에서 숙련도 참조 횟수 0건"] },
-                { cells: ["통신 경로", "외부 클라우드 서버로 데이터 전송", "외부 전송 차단, 내 컴퓨터 내부 통로(127.0.0.1)만 허용"] }
+                { cells: ["모델 출력의 취급", "권한 검증 없이 곧바로 데이터 수정·실행에 반영", "권한 없는 자동 채택 금지, 미검증 출력은 Draft로 제한"] },
+                { cells: ["추론 중 권한 차단", "이미 요청한 응답이 돌아오면 그대로 다음 단계 진행", "응답 직후 권한 재확인 후 해당 경계에서 반환·채택 차단"], highlight: true },
+                { cells: ["과거 성공 이력", "신뢰 점수에 따라 자동 권한 확대를 가정", "실행 허가 코드에서 숙련도 참조 횟수 0건"] },
+                { cells: ["검증된 통신 경로", "외부 클라우드 서버로 전송하는 구성 가정", "내부 루프백(127.0.0.1) 로컬 경로 기준 검증"] }
               ]
             }
           ],
-          scopeNote: "내부 로컬 통신 경로 기준 검증 완료. 외부 Ollama 프로세스와의 정체성 대조는 #69 과제에서 추가 검증 예정입니다.",
+          scopeNote: "비교표는 업계 전체가 아닌 가상의 무방비 연결 조건과의 대조이며, 모든 외부 장치의 물리적 즉시 중단을 입증한 것이 아닙니다. 외부 Ollama 프로세스 정체성 대조는 #69 과제에서 추가 검증 예정입니다.",
           codes: [
             {
               tabLabel: "bound_invocation.py",
@@ -284,38 +325,38 @@ window.PORTFOLIO_DATA = {
         /* -------------------- P1 - POINT 3 -------------------- */
         {
           num: "3",
-          badge: "전수 검증",
+          badge: "유한 전수 검증",
           badgeTone: "blue",
-          cardTitle: "AI 추측 없는 병목 수식 계산과 31,104가지 조건 전수 검증",
-          cardDesc: "공정의 막힌 지점은 AI 짐작 대신 정확한 산술로 계산하고, 코드를 줄인 뒤에도 31,104가지 조건에서 결과가 100% 똑같음을 증명했습니다.",
+          cardTitle: "결정론적 병목 수식 계산과 31,104개 유한 조건 전수 대조",
+          cardDesc: "공정의 막힌 지점은 AI 짐작 대신 산술로 계산하고, 코드 감량 뒤에도 정의된 31,104개 유한 조건에서 결과가 일치함을 테스트로 확인했습니다.",
           highlights: [
-            "31,104가지 조건 결과 100% 일치",
-            "기록장 글자 1개 변조도 즉시 탐지"
+            "유한 조건 31,104 / 31,104 일치 확인",
+            "해시 기반 기록장 변경 여부 탐지"
           ],
-          problem: "작업 공정에서 어디가 가장 느리고 어떤 불필요한 단계를 빼야 하는지까지 AI의 말솜씨에 맡기면 실행할 때마다 답이 달라집니다. 또한 기능이 늘어난 뒤 불필요한 중복 코드를 정리할 때, 기존 판단 규칙이나 기록장 데이터가 미세하게 깨지지 않도록 증명해야 했습니다.",
+          problem: "작업 공정에서 어디가 가장 느리고 어떤 불필요한 단계를 빼야 하는지까지 AI의 생성 결과에 맡기면 실행할 때마다 답이 달라집니다. 또한 중복 코드를 정리할 때 기존 판단 규칙이나 해시 기반 이력 기록이 미세하게 달라지지 않도록 검증할 필요가 있었습니다.",
           solutions: [
             {
-              title: "AI 호출 0번으로 작동하는 병목 계산기",
-              body: "언어 모델을 전혀 부르지 않고 순수 수식과 제약 조건만으로 공정의 병목 지점과 단계 제거 시나리오를 계산해 언제 실행해도 똑같은 근거가 나오도록 만들었습니다."
+              title: "AI 호출 0회로 작동하는 결정론적 병목 계산기",
+              body: "언어 모델을 부르지 않고 순수 수식과 제약 조건만으로 공정의 병목 지점과 단계 제거 시나리오를 계산해 동일한 입력에서 동일한 근거가 나오도록 설계했습니다."
             },
             {
-              title: "31,104가지 경우의 수를 모두 대조한 뒤 코드 감량",
-              body: "감에 의존해 코드를 줄이지 않고, 768가지 정책 판단 조합과 31,104가지 정보 공개 조건, 그리고 한글·일본어·음수 영(-0.0)이 섞인 기록장 암호 해시값이 바이트 단위로 똑같은지 전수 검사로 확인했습니다."
+              title: "정의된 유한 조합 전수 대조 및 해시 기반 변경 탐지 테스트",
+              body: "768개 정책 판단 조합과 31,104개 정보 공개 조건을 전수 테스트해 감량 전후 일치를 확인했습니다. 또한 한글·일본어·음수 영(-0.0)이 섞인 이력 기록의 SHA-256 해시 일관성과 변경 시 탐지 동작을 확인했습니다."
             }
           ],
           evidence: [
             {
               type: "stats",
-              title: "수식 계산 및 코드 감량 전후 일치 검증 수치",
+              title: "결정론적 계산 및 코드 감량 전후 일치 테스트 수치",
               items: [
                 { num: "0회", title: "병목 계산 시 AI 호출", desc: "1,771줄 순수 산술 코드로 공정 병목 및 제거 대안 계산" },
-                { num: "768가지", title: "정책 판단 조합 일치", desc: "위험도·행동 수준 등 모든 조건에서 기존 판정 100% 보존" },
-                { num: "31,104가지", title: "정보 필터 조합 일치", desc: "권한·상태별 노출 여부가 감량 전후 단 1건 오차 없이 일치" },
-                { num: "100% 동일", title: "기록장 바이트 보존", desc: "글자 하나만 몰래 바꿔도(tampered) 즉시 위변조 탐지" }
+                { num: "768 / 768", title: "정책 판단 조합 일치", desc: "테스트된 위험도·행동 수준 조합에서 기존 판정 보존" },
+                { num: "31,104 / 31,104", title: "정보 필터 조합 일치", desc: "정의된 유한 권한·상태 조건에서 감량 전후 일치 확인" },
+                { num: "해시 탐지", title: "변경 여부 추적 기록장", desc: "저장 payload 변조('tampered') 시 해시 검증 실패 확인" }
               ]
             }
           ],
-          scopeNote: "동등성 고정 회귀 테스트(test_core_diet_equivalence_v0.py) 및 3개 도메인 모의 하네스 기준입니다.",
+          scopeNote: "31,104/31,104는 특정 유한 조합(test_core_diet_equivalence_v0.py)의 감량 전후 일치이지 전체 시스템의 형식적 정확성 증명이 아닙니다. 또한 외부 신뢰 앵커가 없는 한 해시 기록장을 '위변조 불가능'이나 '영구 보관'으로 보증하지 않으며, 조직의 지속 학습 효능은 실증되지 않은 목표입니다.",
           codes: [
             {
               tabLabel: "test_core_diet_equivalence_v0.py",
@@ -371,33 +412,230 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
     {
       id: "project-2",
       num: "02",
-      label: "PROJECT 02 · 최소 계산 연구 프레임워크",
+      label: "PROJECT 02 · 구조적 지능 · AI 아키텍처 연구",
       name: "NEUMANN",
-      tagline: "무작정 큰 AI를 쓰는 대신, 문제의 구조를 찾아 계산량을 줄이고 원래 문제로 직접 검산하는 연구",
+      tagline: "구조 발견·추상화·공리화·새로운 해결 방법의 발명·지식 재사용을 통해 최소한의 필수 계산으로 높은 수준의 문제 해결 능력을 구현하려는 AI 아키텍처 연구",
       meta: [
         { text: "공개 GitHub 저장소 ↗", url: "https://github.com/yoonsj0305/NEUMANN" },
         { text: "2026.09 – 2026.12" },
-        { text: "156개 모듈 · 103개 실험" }
+        { text: "main 브랜치 기준 공개 연구" }
       ],
-      why: "수학자 폰 노이만의 강점은 빠른 암산이 아니라 복잡한 문제를 단순한 구조로 바꿔 필요한 계산량 자체를 줄인 데 있었습니다. 거대 모델과 비싼 장비에만 기대지 않고, 문제 구조를 찾아내 최소한의 계산만으로 답을 구할 수 있는지 실험으로 확인하고 싶었습니다.",
-      what: "작은 AI 모델이나 탐색 알고리즘이 '문제를 이렇게 줄여서 풀자'고 제안하면, 그 해답을 원래 문제 전체 식에 직접 넣어 맞는지 스스로 검산하는 프레임워크입니다. 검산에 틀리면 즉시 원래 풀이법으로 돌아가고, 준비와 검산에 든 시간까지 모두 합쳐 진짜 빨라졌는지 판정합니다.",
-      stepsTitle: "어떻게 작동하나요? (5단계 흐름)",
+      storyHeading: "왜 시작했고, 어떤 가설과 목표를 검증 중인가",
+      storyHint: "핵심 연구 가설·장기 목표와 현재 실험으로 확인된 제한적 성과를 구분합니다",
+      storyCards: [
+        {
+          badge: "Why · 창안 동기",
+          badgeTone: "",
+          body: "존 폰 노이만이 여러 영역에서 문제의 논리적 구조를 파악하고 추상화한 방식에서 출발했습니다. 그의 뛰어난 지적 능력이 단순한 계산 속도보다 문제의 표현을 바꾸어 필요한 계산 자체를 줄이는 데서 비롯된 것은 아닐까 하는 착상에서, 현대 AI에서도 방대한 파라미터·데이터·컴퓨팅 자원만이 높은 지능을 구현하는 길인지 질문했습니다."
+        },
+        {
+          badge: "Hypothesis · 핵심 연구 가설",
+          badgeTone: "purple",
+          variant: "hypothesis",
+          statusChip: "검증 중",
+          statusKind: "target",
+          body: "지능은 단순한 계산량만이 아니라 문제의 공통 구조를 스스로 발견하고, 추상화·공리화하며, 기존 지식을 재사용하거나 새로운 개념·표현·실행 절차를 발명하는 능력으로 표현될 수 있습니다. 이 가설을 새로운 AI 아키텍처로 검증하고자 합니다."
+        },
+        {
+          badge: "Vision · 장기 목표",
+          badgeTone: "blue",
+          variant: "vision",
+          statusChip: "목표 / 미달성",
+          statusKind: "target",
+          body: "최소한의 필수 계산으로 프런티어급 문제 해결 능력을 달성하여, 궁극적으로 저성능 하드웨어 및 로컬·오프라인 환경에서도 높은 수준의 지능을 사용할 수 있도록 하는 것이 목표입니다. 현재 이를 달성했다는 주장이 아닙니다."
+        },
+        {
+          badge: "What · 현재 연구",
+          badgeTone: "green",
+          statusChip: "진행 중",
+          statusKind: "proven",
+          body: "초기에는 불필요한 계산을 제거하고 원래 문제를 독립 검산하는 구조(LP 등)를 실험했습니다. 이후 새로운 표현을 발견하지 못하는 한계에 부딪혀, 공통 구조의 추상화, 절차 합성, 지식 재사용, 관측과 실험에 기반한 환경 모형 형성, 새로운 해결 방법의 발견을 연구하고 있습니다. 학습·탐색·검증의 전체 비용과 새로운 해결 능력을 따로 평가합니다."
+        }
+      ],
+      why: "존 폰 노이만의 구조화·추상화 방식에서 착안해, 방대한 계산량만이 높은 지능의 길인지 질문하며 출발했습니다.",
+      what: "초기 LP 최적화·독립 검산 실증을 거쳐 구조 발견·추상화·절차 합성·지식 재사용·환경 모형 연구로 확장하고 있습니다.",
+      turningPoints: {
+        title: "주요 실패와 방향 전환 · 현재 핵심 과제",
+        hint: "부정적 결과와 한계를 숨기지 않고 다음 연구 질문의 출발점으로 기록합니다",
+        items: [
+          {
+            tone: "fail",
+            tag: "2026.10 · 실패 및 전환",
+            title: "ARC-AGI-2 평가 0 / 120",
+            desc: "기존 문제를 효율적으로 푸는 최적화만으로는 범용 지능에 도달할 수 없음을 발견했습니다. 이후 연구 방향을 단순 계산 감축에서 표현·개념·절차 발견 연구로 전환했습니다."
+          },
+          {
+            tone: "progress",
+            tag: "2026.12 · 제한적 진전",
+            title: "ABS · REPX2 · LEAN6 등 실험",
+            desc: "제한된 합성·재조합 실험 조건에서 추상 구조와 실행 절차 재사용의 가능성을 확인했습니다. 구조적 지능의 결정적 증명이나 범용 자율 발명 입증은 아닙니다."
+          },
+          {
+            tone: "open",
+            tag: "열린 핵심 과제",
+            title: "아직 풀지 못한 문제들",
+            desc: "기존에 없던 개념·표현의 자율 발견, 다른 문제군으로의 전이, 지식 재사용 및 재귀적 자기개선, 학습·탐색·검증을 모두 포함한 전체 시스템 비용 절감이 핵심 과제입니다."
+          }
+        ]
+      },
+      stepsTitle: "연구 아키텍처 개념도 (통합 목표 구조)",
+      stepsHint: "연구 모듈 간 목표 관계를 나타낸 개념도이며, 전체 파이프라인이 완전히 연결·입증된 단일 런타임이라는 주장이 아닙니다",
       steps: [
-        { num: "STEP 1", title: "핵심 특징 추출", desc: "부호나 단위만 바뀐 것에 속지 않도록 변하지 않는 핵심 특징만 뽑습니다.", gate: false },
-        { num: "STEP 2", title: "축소 방법 조언", desc: "초소형 모델이 문제를 작게 줄여 풀 후보 순서만 조언합니다.", gate: false },
-        { num: "STEP 3", title: "원래 문제로 검산", desc: "줄여서 구한 답을 원래 문제 전체 식에 직접 넣어 맞는지 확인합니다.", gate: true },
-        { num: "STEP 4", title: "틀리면 안전 복귀", desc: "검산에 통과하지 못하면 제안을 버리고 원래 방식대로 안전하게 풉니다.", gate: true },
-        { num: "STEP 5", title: "모든 비용 합산 판정", desc: "준비·추론·검산·학습 시간을 전부 더해도 기존보다 빠른지 판정합니다.", gate: false }
+        { num: "STEP 1", title: "문제 / 환경 관측", desc: "주어진 문제와 환경의 상호작용 결과를 관측 데이터로 수집합니다.", gate: false },
+        { num: "STEP 2", title: "구조 · 불변성 발견", desc: "표면 변환에 흔들리지 않는 공통 구조와 불변 규칙을 탐색합니다.", gate: false },
+        { num: "STEP 3", title: "추상 표현 / 개념 형성", desc: "문제 해결에 필요한 더 단순한 표현·개념·공리를 형성하는 방향을 연구합니다.", gate: false },
+        { num: "STEP 4", title: "지식 재사용 · 절차 합성", desc: "학습된 지식을 재사용하거나 새로운 실행 절차를 합성합니다.", gate: false },
+        { num: "STEP 5", title: "실행 및 독립 검증", desc: "제안과 채택을 분리해 원래 문제·환경 조건에서 독립적으로 검증합니다.", gate: true, gateLabel: "검증 관문" },
+        { num: "STEP 6", title: "근거 축적 · 새 가설 생성", desc: "성공·실패 근거를 축적하고 다음 가설·실험을 생성해 다시 관측으로 순환합니다.", gate: false }
       ],
-      scope: "총비용 75% 절감(0.253배)은 설계된 선형계획법(LP) 테스트 문제군 48개 기준이며, 12월 구조 추상화·절차 합성 실험(해결률 55.1% → 78.0% 등) 역시 제한된 실험 조건에서의 기록입니다. 완전히 새로운 외부 문제군으로의 일반화는 계속 연구 중입니다.",
+      secondarySteps: {
+        title: "초기 실증 사례: LP 5단계 독립 검산 흐름 (보존)",
+        note: "NEUMANN의 최종 정체성이 아니라, 초기 선형계획법(LP) 축소·검산 실험에서 사용한 5단계 흐름입니다.",
+        steps: [
+          { num: "STEP 1", title: "핵심 특징 추출", desc: "부호나 단위 변화에 흔들리지 않도록 불변 특징만 추출합니다.", gate: false },
+          { num: "STEP 2", title: "축소 방법 조언", desc: "초소형 모델이 문제를 줄여 풀 후보 순서만 조언합니다.", gate: false },
+          { num: "STEP 3", title: "원래 문제로 검산", desc: "줄여서 구한 답을 원래 문제 전체 수식에 직접 대입해 확인합니다.", gate: true, gateLabel: "검증 관문" },
+          { num: "STEP 4", title: "틀리면 안전 복귀", desc: "검산에 통과하지 못하면 제안을 버리고 원래 직접 풀이로 돌아갑니다.", gate: true, gateLabel: "안전 복귀" },
+          { num: "STEP 5", title: "모든 비용 합산 판정", desc: "준비·추론·검산·학습 시간을 전부 합쳐 기존보다 빠른지 판정합니다.", gate: false }
+        ]
+      },
+      experimentSummary: {
+        title: "12월 연구 실험 및 LP 초기 실증 요약",
+        hint: "대조군·분모·측정 범위가 실험마다 다르며, 일반 지능 점수나 프런티어 모델 대비 성능이 아닙니다",
+        headers: ["실험", "성과 (제한 조건 기록)", "정확한 표현 범위 및 한계"],
+        rows: [
+          { cells: ["ABS (구조 추상화)", "2,000개 합성 문제, 55.1% → 78.0% (+22.9%p)", "제한된 합성 문제군 결과이며 일반 지능 점수가 아님"], highlight: true },
+          { cells: ["REPX2 (절차 재조합)", "39 / 48 해결 (81.25%)", "학습된 지식의 새 절차 재조합 실험, 범용 자율 발명 아님"] },
+          { cells: ["LEAN6 (풀이 연산)", "새 시드 96 / 96 해결 · 풀이 단계 CPU 비용 약 343배 개선", "전체 시스템·학습 비용이 343배 절감된 것이 아님"] },
+          { cells: ["구조적 증명", "CPU 비용 약 64.4% 절감", "해당 증명 실험 범위에 한정"] },
+          { cells: ["환경 모형", "18개 중 14개 환경의 정책 검증", "제한된 모의 환경의 관측·모형·실험 연구"] },
+          { cells: ["LP 초기 실증", "48개 문제, 총비용 0.253배 (약 74.7% 절감)", "설정된 LP 문제군과 비용 정의에 한정 (m256 확대 시 0.783 미달)"] }
+        ],
+        note: "※ 위 수치는 2026년 12월 narrative 및 공개 기록 기준이며, 서로 다른 실험의 배율을 합산할 수 없습니다. 12월 기록 이후 추가 실험이 있을 수 있어 고정된 최신 성과로 과장하지 않습니다."
+      },
+      cardsTitle: "핵심 연구 축 및 초기 실증 3가지",
+      cardsHint: "구조 발견·재사용 연구를 우선 배치하고, 기존 LP 검산·총비용 실증과 실제 코드를 하위 근거로 연결했습니다",
+      scope: "LP 총비용 0.253배(약 74.7% 절감)는 설계된 LP 테스트 48개와 해당 비용 정의에 한정되며, 12월 ABS·REPX2·LEAN6·구조적 증명·환경 모형 역시 제한된 실험 조건에서의 기록입니다. 새로운 개념·표현의 자율 발견과 외부 문제군 일반화, 전체 시스템 비용 절감은 계속 연구 중입니다.",
       points: [
-        /* -------------------- P2 - POINT 1 -------------------- */
+        /* -------------------- P2 - POINT 3 -------------------- */
         {
           num: "1",
-          badge: "원문제 직접 검산",
+          badge: "구조 발견 · 재사용",
+          badgeTone: "amber",
+          cardTitle: "구조 발견·추상화와 절차 재사용 연구 (실패 후 방향 전환)",
+          cardDesc: "ARC-AGI-2 0/120 실패 뒤 동일 단순 변형 전략의 재시도를 게이트 코드로 차단하고, 공통 구조 추상화와 실행 절차 재조합 연구로 전환했습니다.",
+          highlights: [
+            "합성 문제 해결률 55.1% → 78.0% (+22.9%p)",
+            "풀이 단계 CPU 비용 약 343배 개선 (LEAN6)"
+          ],
+          problem: "2026년 10월 ARC-AGI-2 평가(0/120) 실패 뒤, 정의된 1,800가지 단순 변형 규칙을 400개 문제에 대조(72만 회)한 결과 399개 문제에서 해당 규칙 집합 안에 정답이 없음을 확인했습니다. 정해진 규칙 안에서 계산만 줄여서는 새로운 개념과 표현이 필요한 문제를 풀 수 없었습니다.",
+          solutions: [
+            {
+              title: "실패가 확인된 전략 클래스의 재시도를 게이트 정책으로 차단",
+              body: "1,800가지 단순 변형 규칙 기반 접근을 반복 시도하며 남은 평가 문제(400개 중 11개)와 예산을 소모하지 않도록, 실행 전 정책으로 막는 검증 게이트 스크립트를 만들었습니다. (이 게이트는 재시도 방지 장치이지 자율 발명 능력을 입증한 것이 아닙니다.)"
+            },
+            {
+              title: "공통 구조 추상화·절차 재조합·환경 모형 연구로 전환",
+              body: "연구 방향을 바꿔 12월 제한 조건 실험에서 ① ABS 공통 구조 재사용(2,000개 합성 문제 55.1% → 78.0%), ② LEAN6 새 시드 96/96 해결 및 풀이 단계 CPU 약 343배 개선, ③ REPX2 학습 지식 재조합(39/48), ④ 구조적 증명 CPU 약 64.4% 절감, ⑤ 환경 모형 14/18 검증을 기록했습니다."
+            }
+          ],
+          evidence: [
+            {
+              type: "meters",
+              title: "구조 재사용 전후 해결률 비교 & 남은 평가셋 보호",
+              items: [
+                {
+                  kind: "compare",
+                  label: "공통 구조 추상화(ABS) 적용 전후 해결률 (2,000문항)",
+                  big: "78.0%",
+                  sub: "+22.9%p 상승",
+                  bars: [
+                    { name: "적용 전", pct: 55.1, val: "55.1%", tone: "muted" },
+                    { name: "적용 후", pct: 78.0, val: "78.0%", tone: "green" }
+                  ],
+                  foot: "제한된 합성 문제군 실험 조건 기준"
+                },
+                {
+                  kind: "segments",
+                  label: "평가용 문제 소진 경고 (무분별한 재시도 잠금)",
+                  big: "389 / 400",
+                  sub: "잔여 11개 보호",
+                  filled: 19,
+                  tone: "amber",
+                  warn: true,
+                  foot: "막힌 가설 재시도 시 예산·평가셋 접근 자동 차단"
+                }
+              ]
+            },
+            {
+              type: "table",
+              title: "12월 구조 발견·절차 재조합 5가지 실험 결과 (제한 조건 기록)",
+              headers: ["실험 주제", "무엇을 시험했나", "측정 결과", "적용 범위 안내"],
+              rows: [
+                { cells: ["공통 구조 재사용 (ABS)", "여러 문제의 공통 구조를 뽑아 새 문제에 재사용", "2,000문제 해결률 55.1% → 78.0%", "합성 문제군 기준 (외부 일반화 연구 중)"], highlight: true },
+                { cells: ["풀이 연산 축소 (LEAN6)", "새로운 시드 문제에서 풀이 단계 계산량 감축", "96 / 96 해결 · 풀이 CPU 약 343배 개선", "전체가 아닌 '문제 풀이 단계' 연산 기준"] },
+                { cells: ["절차 재조합 (REPX2)", "배운 지식을 다시 조립해 새 실행 절차 만들기", "39 / 48 문제 해결 (81.25%)", "지정된 지식 라이브러리 범위 내 검증"] },
+                { cells: ["증명 범위 축소", "불필요한 증명 탐색 가지를 구조적으로 제거", "증명 CPU 비용 약 64.4% 절감", "제한된 증명 실험 범위 내 측정"] },
+                { cells: ["환경 모형 학습", "관찰 → 가설 → 실험으로 환경 규칙 파악", "14 / 18 환경에서 정책 검증 통과", "통제된 모의 환경 내 검증 기록"] }
+              ]
+            }
+          ],
+          scopeNote: "차단 게이트 코드는 공개 저장소 main 기준(정책적 재시도 방지 장치, 자율 발명 입증 아님)이며, 12월 5가지 실험 수치는 모두 제한된 실험 조건에서의 기록입니다. 서로 다른 실험의 배율을 합산할 수 없습니다.",
+          codes: [
+            {
+              tabLabel: "q3_cycle_break_gate.py",
+              title: "이미 불능이 증명된 방식을 다시 시도하면 실행 전 차단하는 게이트 코드",
+              path: "scripts/q3_cycle_break_gate.py (60~90줄)",
+              startLine: 60,
+              repoUrl: "https://github.com/yoonsj0305/NEUMANN/blob/main/scripts/q3_cycle_break_gate.py#L60-L90",
+              explain: "66~75줄에서 이미 막힌 전략(CLOSED_MECHANISM_CLASSES)이 들어오면 평가 문제 사용(can_consume_untouched_arc_eval)과 비용 지출(spend_authorized)을 모두 False로 잠그고 HARD_STOP을 선언합니다.",
+              claims: [
+                { id: "c1", label: "① 통과가 아닌 '시도 준비'만 허용", range: "61", lines: [61], tone: "blue" },
+                { id: "c2", label: "② 막힌 방식 재시도 즉시 강제 차단", range: "66-75", lines: [66, 67, 68, 69, 70, 71, 72, 73, 74, 75], tone: "amber" },
+                { id: "c3", label: "③ 새 생성기 필수 조건 5가지 검사", range: "81-85", lines: [81, 82, 83, 84, 85], tone: "green" }
+              ],
+              code: `def analyze(spec: dict[str,Any],repo: Path) -> dict[str,Any]:
+    """The only affirmative outcome is READY_TO_ATTEMPT, never Q3 PASS."""
+    errors=[]
+    if spec.get("schema")!="neumann.q3.unseen-semantic-proposer-admission.v1":
+        errors.append("INVALID_CORE_CONTRACT_SCHEMA")
+    strategy=spec.get("strategy")
+    if strategy in CLOSED_MECHANISM_CLASSES:
+        return {
+            "schema":"neumann.q3.cycle-break-verdict.v1",
+            "decision":"HARD_STOP_REPEAT_CLASS",
+            "strategy":strategy,
+            "reason":CLOSED_MECHANISM_CLASSES[strategy],
+            "Q3_learned_discovery":"NOT_PROVEN",
+            "can_consume_untouched_arc_eval":False,
+            "spend_authorized":False
+        }
+    if strategy!="OWN_WEIGHT_GENERATIVE_EXECUTABLE_AST":
+        errors.append("NO_GENUINELY_LEARNED_PROGRAM_GENERATOR")
+    generator=spec.get("generator",{})
+    if not isinstance(generator,dict):
+        generator={}
+    for key in ("own_weights_trained","candidate_can_escape_frozen_H",
+                "not_only_ranking_or_retrieval","typed_executable_AST",
+                "frozen_before_original_test"):
+        if generator.get(key) is not True:
+            errors.append("GENERATOR_REQUIRED_"+key.upper())
+    for role in ("learned_checkpoint","learned_training_code",
+                 "strong_classical_solver","independent_original_verifier"):
+        info=spec.get("artifacts",{}).get(role,{}) if isinstance(spec.get("artifacts"),dict) else {}
+        if not valid_original_sha(info.get("file"),info.get("sha256"),repo):
+            errors.append("MISSING_OR_UNVERIFIED_FROZEN_ARTIFACT_"+role.upper())`
+            }
+          ]
+        },
+
+        /* -------------------- P2 - POINT 1 -------------------- */
+        {
+          num: "2",
+          badge: "독립 원문제 검산",
           badgeTone: "green",
           cardTitle: "AI의 제안은 '조언'일 뿐, 채택은 원래 문제 검산으로만 결정",
-          cardDesc: "문제를 작게 줄여서 빨리 풀었더라도 그대로 믿지 않고, 원래 문제 전체 수식에 직접 대입해 맞을 때만 정답으로 인정합니다.",
+          cardDesc: "초기 LP 실증에서 문제를 축소해 풀었더라도 그대로 믿지 않고, 원래 문제 전체 수식에 직접 대입해 통과할 때만 정답으로 인정했습니다.",
           highlights: [
             "외부 계산기 없이 원래 식 직접 검산",
             "검산 실패 시 즉시 원래 풀이로 복귀"
@@ -527,14 +765,14 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
 
         /* -------------------- P2 - POINT 2 -------------------- */
         {
-          num: "2",
-          badge: "총비용 75% 절감",
-          badgeTone: "amber",
-          cardTitle: "느린 자체 AI는 과감히 버리고, 초소형 모델로 총비용 75% 절감",
-          cardDesc: "기존보다 30배 느렸던 초기 모델은 폐기하고, 예측이 흔들리던 원인을 고쳐 단 433개 파라미터 모델로 전체 풀이 비용을 4분의 1로 줄였습니다.",
+          num: "3",
+          badge: "LP 초기 실증",
+          badgeTone: "blue",
+          cardTitle: "LP 초기 실증: 실패한 모델 폐기 후 총비용 약 74.7% 절감(0.253배)",
+          cardDesc: "기존보다 30배 느렸던 초기 모델은 폐기하고, 예측이 흔들리던 원인을 고쳐 433파라미터 모델로 설정된 48개 LP 문제의 총비용을 0.253배로 줄였습니다.",
           highlights: [
-            "부호 변경 흔들림 0.172 → 0 수준 해결",
-            "학습 시간까지 합쳐 총비용 0.253배"
+            "부호 변경 흔들림 0.172 → 1.78e-15 해결",
+            "학습·검산 포함 총비용 0.253배 (48개 LP)"
           ],
           problem: "처음 만든 AI 압축 모델은 검산 시간까지 합치자 그냥 처음부터 푸는 것(3.3ms)보다 오히려 30배나 느렸습니다(100ms). 게다가 똑같은 문제에서 부호(+/-)나 숫자 단위만 바꿨는데도 AI 예측값이 크게 흔들리는(오차 0.172) 문제가 계속 발생했습니다.",
           solutions: [
@@ -556,7 +794,7 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
                   kind: "compare",
                   label: "학습·검산 시간까지 모두 합친 전체 풀이 비용",
                   big: "0.253배",
-                  sub: "약 75% 비용 절감",
+                  sub: "약 74.7% 비용 절감",
                   bars: [
                     { name: "그냥 풀기", pct: 100, val: "1.000배", tone: "muted" },
                     { name: "우리 방식", pct: 25.3, val: "0.253배", tone: "green" }
@@ -667,118 +905,6 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
         and burden is not None and burden<=protocol()["discovery_burden_max"]
         and complete is not None and complete<1.0
     )`
-            }
-          ]
-        },
-
-        /* -------------------- P2 - POINT 3 -------------------- */
-        {
-          num: "3",
-          badge: "연구 전환 성과",
-          badgeTone: "amber",
-          cardTitle: "72만 번 검사로 막힌 길을 닫고, 구조 재사용·절차 합성으로 도약",
-          cardDesc: "단순 변형 탐색이 통하지 않음을 72만 번 검사로 확인해 재시도를 막고, 문제의 공통 구조를 뽑아 재사용하는 연구로 해결률을 높였습니다.",
-          highlights: [
-            "합성 문제 해결률 55.1% → 78.0%",
-            "새 문제 풀이 연산 약 343배 단축"
-          ],
-          problem: "10월 추론 벤치마크(ARC-AGI-2) 실패 뒤 1,800가지 단순 변형 규칙을 400개 문제에 모두 대조(72만 번 검사)해 보니, 400개 중 399개 문제에는 그 방식 안에 아예 정답이 없었습니다. 정해진 규칙 안에서 계산만 줄여서는 새로운 문제를 풀 수 없었습니다.",
-          solutions: [
-            {
-              title: "안 되는 방식을 반복하지 못하게 코드로 영구 차단",
-              body: "이미 실패가 증명된 단순 변형 방식을 조금만 바꿔 다시 시도하며 시간과 남은 평가 문제(400개 중 11개만 남음)를 낭비하지 않도록, 실행 전에 자동으로 막는 차단 스크립트를 만들었습니다."
-            },
-            {
-              title: "공통 구조를 뽑아 재사용하고 풀이 절차를 조립하는 연구로 전환",
-              body: "연구 방향을 완전히 바꿔 12월 제한 조건 실험에서 ① 문제들의 공통 구조를 뽑아 재사용(해결률 55.1% → 78.0%), ② 새로운 문제에서 풀이 단계 연산 약 343배 단축(96/96 해결), ③ 배운 지식을 다시 조립해 새 절차 구성(39/48 해결)까지 확인했습니다."
-            }
-          ],
-          evidence: [
-            {
-              type: "meters",
-              title: "구조 재사용 전후 해결률 비교 & 남은 평가셋 보호",
-              items: [
-                {
-                  kind: "compare",
-                  label: "공통 구조 추상화(ABS) 적용 전후 해결률 (2,000문항)",
-                  big: "78.0%",
-                  sub: "+22.9%p 상승",
-                  bars: [
-                    { name: "적용 전", pct: 55.1, val: "55.1%", tone: "muted" },
-                    { name: "적용 후", pct: 78.0, val: "78.0%", tone: "green" }
-                  ],
-                  foot: "제한된 합성 문제군 실험 조건 기준"
-                },
-                {
-                  kind: "segments",
-                  label: "평가용 문제 소진 경고 (무분별한 재시도 잠금)",
-                  big: "389 / 400",
-                  sub: "잔여 11개 보호",
-                  filled: 19,
-                  tone: "amber",
-                  warn: true,
-                  foot: "막힌 가설 재시도 시 예산·평가셋 접근 자동 차단"
-                }
-              ]
-            },
-            {
-              type: "table",
-              title: "12월 구조 발견·절차 재조합 5가지 실험 결과 (제한 조건 기록)",
-              headers: ["실험 주제", "무엇을 시험했나", "측정 결과", "적용 범위 안내"],
-              rows: [
-                { cells: ["공통 구조 재사용 (ABS)", "여러 문제의 공통 구조를 뽑아 새 문제에 재사용", "2,000문제 해결률 55.1% → 78.0%", "합성 문제군 기준 (외부 일반화 연구 중)"], highlight: true },
-                { cells: ["풀이 연산 축소 (LEAN6)", "새로운 시드 문제에서 풀이 단계 계산량 감축", "96 / 96 해결 · 풀이 CPU 약 343배 개선", "전체가 아닌 '문제 풀이 단계' 연산 기준"] },
-                { cells: ["절차 재조합 (REPX2)", "배운 지식을 다시 조립해 새 실행 절차 만들기", "39 / 48 문제 해결 (81.25%)", "지정된 지식 라이브러리 범위 내 검증"] },
-                { cells: ["증명 범위 축소", "불필요한 증명 탐색 가지를 구조적으로 제거", "증명 CPU 비용 약 64.4% 절감", "제한된 증명 실험 범위 내 측정"] },
-                { cells: ["환경 모형 학습", "관찰 → 가설 → 실험으로 환경 규칙 파악", "14 / 18 환경에서 정책 검증 통과", "통제된 모의 환경 내 검증 기록"] }
-              ]
-            }
-          ],
-          scopeNote: "차단 게이트 코드는 공개 저장소 main 기준이며, 12월 5가지 실험 수치는 모두 제한된 실험 조건에서의 기록입니다.",
-          codes: [
-            {
-              tabLabel: "q3_cycle_break_gate.py",
-              title: "이미 불능이 증명된 방식을 다시 시도하면 실행 전 차단하는 게이트 코드",
-              path: "scripts/q3_cycle_break_gate.py (60~90줄)",
-              startLine: 60,
-              repoUrl: "https://github.com/yoonsj0305/NEUMANN/blob/main/scripts/q3_cycle_break_gate.py#L60-L90",
-              explain: "66~75줄에서 이미 막힌 전략(CLOSED_MECHANISM_CLASSES)이 들어오면 평가 문제 사용(can_consume_untouched_arc_eval)과 비용 지출(spend_authorized)을 모두 False로 잠그고 HARD_STOP을 선언합니다.",
-              claims: [
-                { id: "c1", label: "① 통과가 아닌 '시도 준비'만 허용", range: "61", lines: [61], tone: "blue" },
-                { id: "c2", label: "② 막힌 방식 재시도 즉시 강제 차단", range: "66-75", lines: [66, 67, 68, 69, 70, 71, 72, 73, 74, 75], tone: "amber" },
-                { id: "c3", label: "③ 새 생성기 필수 조건 5가지 검사", range: "81-85", lines: [81, 82, 83, 84, 85], tone: "green" }
-              ],
-              code: `def analyze(spec: dict[str,Any],repo: Path) -> dict[str,Any]:
-    """The only affirmative outcome is READY_TO_ATTEMPT, never Q3 PASS."""
-    errors=[]
-    if spec.get("schema")!="neumann.q3.unseen-semantic-proposer-admission.v1":
-        errors.append("INVALID_CORE_CONTRACT_SCHEMA")
-    strategy=spec.get("strategy")
-    if strategy in CLOSED_MECHANISM_CLASSES:
-        return {
-            "schema":"neumann.q3.cycle-break-verdict.v1",
-            "decision":"HARD_STOP_REPEAT_CLASS",
-            "strategy":strategy,
-            "reason":CLOSED_MECHANISM_CLASSES[strategy],
-            "Q3_learned_discovery":"NOT_PROVEN",
-            "can_consume_untouched_arc_eval":False,
-            "spend_authorized":False
-        }
-    if strategy!="OWN_WEIGHT_GENERATIVE_EXECUTABLE_AST":
-        errors.append("NO_GENUINELY_LEARNED_PROGRAM_GENERATOR")
-    generator=spec.get("generator",{})
-    if not isinstance(generator,dict):
-        generator={}
-    for key in ("own_weights_trained","candidate_can_escape_frozen_H",
-                "not_only_ranking_or_retrieval","typed_executable_AST",
-                "frozen_before_original_test"):
-        if generator.get(key) is not True:
-            errors.append("GENERATOR_REQUIRED_"+key.upper())
-    for role in ("learned_checkpoint","learned_training_code",
-                 "strong_classical_solver","independent_original_verifier"):
-        info=spec.get("artifacts",{}).get(role,{}) if isinstance(spec.get("artifacts"),dict) else {}
-        if not valid_original_sha(info.get("file"),info.get("sha256"),repo):
-            errors.append("MISSING_OR_UNVERIFIED_FROZEN_ARTIFACT_"+role.upper())`
             }
           ]
         }

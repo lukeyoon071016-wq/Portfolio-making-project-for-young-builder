@@ -64,10 +64,11 @@
   function renderHero() {
     const titleEl = document.getElementById("hero-title");
     const safeTitle = esc(DATA.hero.title);
-    titleEl.innerHTML = safeTitle.replace(
-      "두 개의 AI 시스템",
-      `<span class="hero-title-accent">두 개의 AI 시스템</span>`
-    );
+    const accent = DATA.hero.accentPhrase ? esc(DATA.hero.accentPhrase) : "";
+    titleEl.innerHTML =
+      accent && safeTitle.includes(accent)
+        ? safeTitle.replace(accent, `<span class="hero-title-accent">${accent}</span>`)
+        : safeTitle;
     document.getElementById("hero-lead").textContent = DATA.hero.lead;
 
     const jumpsEl = document.getElementById("hero-jumps");
@@ -87,6 +88,18 @@
         </a>`
       )
       .join("");
+
+    const rolesEl = document.getElementById("hero-roles");
+    if (rolesEl && Array.isArray(DATA.hero.roles) && DATA.hero.roles.length) {
+      rolesEl.innerHTML = DATA.hero.roles
+        .map(
+          (r) => `<div class="hero-role-item"><strong>${esc(r.label)}</strong> · ${esc(r.text)}</div>`
+        )
+        .join("");
+      rolesEl.hidden = false;
+    } else if (rolesEl) {
+      rolesEl.hidden = true;
+    }
   }
 
   /* ---------- Render Zones 1 & 2: Distinct Project Boxes ---------- */
@@ -102,21 +115,108 @@
           )
           .join("");
 
-        const stepsHtml = proj.steps
-          .map(
-            (st, idx) => `
-            <li class="step-row ${st.gate ? "is-gate" : ""}">
-              <div class="step-marker" aria-hidden="true">${idx + 1}</div>
-              <div class="step-content">
-                <div class="step-head">
-                  <span class="step-title">${esc(st.title)}</span>
-                  ${st.gate ? `<span class="gate-chip">핵심 관문</span>` : ""}
+        const buildStepRows = (steps) =>
+          steps
+            .map(
+              (st, idx) => `
+              <li class="step-row ${st.gate ? "is-gate" : ""}">
+                <div class="step-marker" aria-hidden="true">${idx + 1}</div>
+                <div class="step-content">
+                  <div class="step-head">
+                    <span class="step-title">${esc(st.title)}</span>
+                    ${st.gate ? `<span class="gate-chip">${esc(st.gateLabel || "핵심 관문")}</span>` : ""}
+                  </div>
+                  <p class="step-desc">${esc(st.desc)}</p>
                 </div>
-                <p class="step-desc">${esc(st.desc)}</p>
-              </div>
-            </li>`
-          )
+              </li>`
+            )
+            .join("");
+
+        const stepsHtml = buildStepRows(proj.steps);
+
+        const storyCardsList = Array.isArray(proj.storyCards) && proj.storyCards.length
+          ? proj.storyCards
+          : [
+              { badge: "왜 만들었나", body: proj.why, variant: "" },
+              { badge: "무엇을 만들었나", body: proj.what, variant: "" }
+            ];
+
+        const storyGridClass = storyCardsList.length > 2 ? "story-grid cols-4" : "story-grid";
+        const storyHtml = storyCardsList
+          .map((sc) => {
+            const cardCls = sc.variant ? ` is-${esc(sc.variant)}` : "";
+            const badgeCls = sc.badgeTone ? ` tone-${esc(sc.badgeTone)}` : "";
+            const chipHtml = sc.statusChip
+              ? `<span class="status-chip-inline ${sc.statusKind === "proven" ? "is-proven" : "is-target"}">${esc(sc.statusChip)}</span>`
+              : "";
+            return `
+              <div class="story-card${cardCls}">
+                <span class="story-badge${badgeCls}">${esc(sc.badge)}</span>${chipHtml}
+                <p>${esc(sc.body)}</p>
+              </div>`;
+          })
           .join("");
+
+        const loopNoteHtml = proj.stepsCycleNote
+          ? `<div class="loop-cycle-note">${esc(proj.stepsCycleNote)}</div>`
+          : "";
+
+        const secondaryStepsHtml = proj.secondarySteps
+          ? `
+            <details class="secondary-steps-details">
+              <summary>${esc(proj.secondarySteps.title)}</summary>
+              <div class="secondary-steps-inner">
+                ${proj.secondarySteps.note ? `<p class="exp-table-note" style="margin:0 0 12px;">${esc(proj.secondarySteps.note)}</p>` : ""}
+                <ol class="steps-flow">${buildStepRows(proj.secondarySteps.steps)}</ol>
+              </div>
+            </details>`
+          : "";
+
+        const turningHtml = proj.turningPoints
+          ? `
+            <div>
+              <div class="sub-heading-row">
+                <h3 class="sub-heading">${esc(proj.turningPoints.title)}</h3>
+                ${proj.turningPoints.hint ? `<span class="sub-hint">${esc(proj.turningPoints.hint)}</span>` : ""}
+              </div>
+              <div class="turning-grid">
+                ${proj.turningPoints.items
+                  .map(
+                    (it) => `
+                    <article class="turning-card tone-${esc(it.tone || "open")}">
+                      <span class="turning-tag">${esc(it.tag)}</span>
+                      <h4 class="turning-title">${esc(it.title)}</h4>
+                      <p class="turning-desc">${esc(it.desc)}</p>
+                    </article>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+          : "";
+
+        const expSummaryHtml = proj.experimentSummary
+          ? `
+            <div>
+              <div class="sub-heading-row">
+                <h3 class="sub-heading">${esc(proj.experimentSummary.title)}</h3>
+                ${proj.experimentSummary.hint ? `<span class="sub-hint">${esc(proj.experimentSummary.hint)}</span>` : ""}
+              </div>
+              <div class="clean-table-wrap">
+                <table class="clean-table">
+                  <thead><tr>${proj.experimentSummary.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+                  <tbody>
+                    ${proj.experimentSummary.rows
+                      .map(
+                        (r) =>
+                          `<tr class="${r.highlight ? "row-hi" : ""}">${r.cells.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+              ${proj.experimentSummary.note ? `<p class="exp-table-note">${esc(proj.experimentSummary.note)}</p>` : ""}
+            </div>`
+          : "";
 
         const cardsHtml = proj.points
           .map(
@@ -166,32 +266,30 @@
           <div class="project-body">
             <div>
               <div class="sub-heading-row">
-                <h3 class="sub-heading">왜 만들었고, 무엇을 만들었나</h3>
+                <h3 class="sub-heading">${esc(proj.storyHeading || "왜 시작했고, 무엇을 지향하며, 어디까지 만들었나")}</h3>
+                ${proj.storyHint ? `<span class="sub-hint">${esc(proj.storyHint)}</span>` : ""}
               </div>
-              <div class="story-grid">
-                <div class="story-card">
-                  <span class="story-badge">왜 만들었나</span>
-                  <p>${esc(proj.why)}</p>
-                </div>
-                <div class="story-card">
-                  <span class="story-badge">무엇을 만들었나</span>
-                  <p>${esc(proj.what)}</p>
-                </div>
-              </div>
+              <div class="${storyGridClass}">${storyHtml}</div>
             </div>
+
+            ${turningHtml}
 
             <div>
               <div class="sub-heading-row">
                 <h3 class="sub-heading">${esc(proj.stepsTitle)}</h3>
-                <span class="sub-hint">파란색 칸은 잘못된 실행이나 오답을 걸러내는 핵심 관문입니다</span>
+                <span class="sub-hint">${esc(proj.stepsHint || "파란색 칸은 잘못된 실행이나 오답을 걸러내는 핵심 관문입니다")}</span>
               </div>
               <ol class="steps-flow">${stepsHtml}</ol>
+              ${loopNoteHtml}
+              ${secondaryStepsHtml}
             </div>
+
+            ${expSummaryHtml}
 
             <div>
               <div class="sub-heading-row">
-                <h3 class="sub-heading">핵심 아이디어 3가지</h3>
-                <span class="sub-hint">카드를 누르면 상세 설명·비교 데이터가 열리고, 안에서 실제 코드를 펼칠 수 있습니다</span>
+                <h3 class="sub-heading">${esc(proj.cardsTitle || "핵심 아이디어 3가지")}</h3>
+                <span class="sub-hint">${esc(proj.cardsHint || "카드를 누르면 상세 설명·비교 데이터가 열리고, 안에서 실제 코드를 펼칠 수 있습니다")}</span>
               </div>
               <div class="point-cards-grid">${cardsHtml}</div>
             </div>

@@ -1716,10 +1716,224 @@ a.footer-link-item:hover {
 .tk-fn { color: var(--syn-fn); }
 
 /* ==========================================================================
+   REVISION ADDITIONS: Vision/Evidence Separation, Roles, Turning Points & Experiments
+   ========================================================================== */
+.hero-roles {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border-strong);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.hero-role-item {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.hero-role-item strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.story-grid.cols-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.story-card.is-vision {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+}
+
+.story-card.is-hypothesis {
+  background: var(--purple-soft);
+  border-color: var(--purple-border);
+}
+
+.story-badge.tone-blue {
+  color: var(--blue-text);
+  border-color: var(--blue-border);
+  background: #ffffff;
+}
+
+.story-badge.tone-purple {
+  color: var(--purple-text);
+  border-color: var(--purple-border);
+  background: #ffffff;
+}
+
+.story-badge.tone-green {
+  color: var(--green-text);
+  border-color: var(--green-border);
+  background: #ffffff;
+}
+
+.status-chip-inline {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.status-chip-inline.is-target {
+  background: var(--blue-bg);
+  color: var(--blue-text);
+}
+
+.status-chip-inline.is-proven {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.loop-cycle-note {
+  margin-top: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.secondary-steps-details {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-soft);
+  padding: 14px 18px;
+}
+
+.secondary-steps-details summary {
+  cursor: pointer;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.secondary-steps-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.secondary-steps-details summary::after {
+  content: "펼치기 +";
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--blue-text);
+  background: var(--blue-bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.secondary-steps-details[open] summary::after {
+  content: "접기 −";
+}
+
+.secondary-steps-inner {
+  margin-top: 16px;
+}
+
+.turning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.turning-card {
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  background: var(--surface-soft);
+}
+
+.turning-card.tone-fail {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+}
+
+.turning-card.tone-progress {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+}
+
+.turning-card.tone-open {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+}
+
+.turning-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.turning-card.tone-fail .turning-tag {
+  background: var(--red-bg);
+  color: var(--red-text);
+}
+
+.turning-card.tone-progress .turning-tag {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.turning-card.tone-open .turning-tag {
+  background: var(--amber-bg);
+  color: var(--amber-text);
+}
+
+.turning-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.turning-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-body);
+  word-break: keep-all;
+}
+
+.exp-table-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1024px) {
   .point-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .turning-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-roles {
     grid-template-columns: 1fr;
   }
   .big-stats-grid {
@@ -1739,7 +1953,8 @@ a.footer-link-item:hover {
   .project-identity { flex-direction: column; gap: 14px; }
   .project-big-num { width: 56px; height: 56px; font-size: 26px; border-radius: 16px; }
   .project-body { padding: 26px 22px 30px; gap: 30px; }
-  .story-grid { grid-template-columns: 1fr; }
+  .story-grid,
+  .story-grid.cols-4 { grid-template-columns: 1fr; }
   .footer-main { padding: 28px 22px; grid-template-columns: 1fr; gap: 22px; }
   .footer-meta { padding: 14px 22px; }
 
