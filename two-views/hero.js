@@ -30,7 +30,10 @@ export async function mountHero(stageElement, options = {}) {
     height: '100%',
     background: '#FFFFFF',
     overflow: 'hidden',
-    touchAction: 'pan-y'
+    touchAction: 'pan-y',
+    userSelect: 'none',
+    webkitUserSelect: 'none',
+    cursor: 'grab'
   });
   stageElement.appendChild(root);
 
@@ -185,13 +188,24 @@ export async function mountHero(stageElement, options = {}) {
 
   let focusTarget = null;
   let focusReleaseTimer = 0;
+  let swipeResumeTimer = 0;
   let transActive = false;
   let transitionMs = 0;
-  const transDuration = 720;
+  let transDuration = 720;
   let fromAz = NEUTRAL_AZ;
   let fromEl = NEUTRAL_EL;
   let curAz = NEUTRAL_AZ;
   let curEl = NEUTRAL_EL;
+
+  let dragPointerId = null;
+  let dragActive = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let dragStartAz = NEUTRAL_AZ;
+  let dragTargetAz = NEUTRAL_AZ;
+  let dragLastX = 0;
+  let dragLastTs = 0;
+  let dragVelX = 0;
 
   let parallaxTargetX = 0;
   let parallaxTargetY = 0;
@@ -371,7 +385,7 @@ export async function mountHero(stageElement, options = {}) {
     sweepPhase = (sweepPhase + dt / sweepSeconds) % 1;
 
     // With the camera aligned, only the SVG changes. Leave the WebGL frame intact.
-    if (focusTarget && !transActive && debugState.lockAngleDeg === null) {
+    if (focusTarget && !transActive && !dragActive && debugState.lockAngleDeg === null) {
       updateOverlayHighlights(overlay, lastFrame, sweepPhase);
       rafId = requestAnimationFrame(tick);
       return;
@@ -389,6 +403,10 @@ export async function mountHero(stageElement, options = {}) {
         verifyAccent: debugState.lockAngleDeg === 90 ? 1 : 0,
         glassSweep: -2.2
       };
+    } else if (dragActive) {
+      curAz += (dragTargetAz - curAz) * 0.36;
+      state = stateForAzimuth(curAz);
+      curEl = state.el;
     } else if (focusTarget || transActive) {
       const targetAz = focusTarget === 'project-1' ? 0 : focusTarget === 'project-2' ? Math.PI * 0.5 : NEUTRAL_AZ;
       const targetEl = focusTarget ? 0 : NEUTRAL_EL;
@@ -430,23 +448,107 @@ export async function mountHero(stageElement, options = {}) {
     }
   }
 
+  function stateForAzimuth(az) {
+    const u = Math.max(0, Math.min(1, az / (Math.PI * 0.5)));
+    const ringAccent = Math.max(0, Math.min(1, (0.5 - u) / 0.5));
+    const cubeAccent = Math.max(0, Math.min(1, (u - 0.5) / 0.5));
+    const verifyAccent = Math.max(0, Math.min(1, (cubeAccent - 0.55) / 0.45));
+    const el = NEUTRAL_EL * Math.sin(u * Math.PI);
+    return { az, el, ringAccent, cubeAccent, verifyAccent, glassSweep: -2.2, isNeutralRest: false };
+  }
+
+  function dragSpan() {
+    return Math.max(150, Math.min(260, width * 0.55));
+  }
+
+  const onPointerDown = (e) => {
+    if (destroyed || currentMode !== 'webgl') return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragPointerId = e.pointerId;
+    dragActive = false;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    dragStartAz = curAz;
+    dragTargetAz = curAz;
+    dragLastX = e.clientX;
+    dragLastTs = performance.now();
+    dragVelX = 0;
+  };
+
   const onPointerMove = (e) => {
-    if (focusTarget) return;
+    if (dragPointerId !== null && e.pointerId === dragPointerId) {
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (!dragActive) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+          dragPointerId = null;
+          return;
+        }
+        if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy)) {
+          dragActive = true;
+          clearTimeout(swipeResumeTimer);
+          clearTimeout(focusReleaseTimer);
+          focusTarget = null;
+          transActive = false;
+          parallaxX = parallaxY = 0;
+          root.style.cursor = 'grabbing';
+          try { stageElement.setPointerCapture(e.pointerId); } catch {}
+          schedule();
+        }
+      }
+      if (dragActive) {
+        const now = performance.now();
+        const dtMs = Math.max(4, now - dragLastTs);
+        dragVelX = dragVelX * 0.4 + ((e.clientX - dragLastX) / dtMs) * 0.6;
+        dragLastX = e.clientX;
+        dragLastTs = now;
+        dragTargetAz = Math.max(0, Math.min(Math.PI * 0.5, dragStartAz - (dx / dragSpan()) * (Math.PI * 0.5)));
+        schedule();
+      }
+      return;
+    }
+    if (focusTarget || e.pointerType === 'touch') return;
     const rect = stageElement.getBoundingClientRect();
     parallaxTargetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     parallaxTargetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
   };
+
+  const onPointerUp = (e) => {
+    if (dragPointerId === null || e.pointerId !== dragPointerId) return;
+    const wasDragging = dragActive;
+    dragPointerId = null;
+    dragActive = false;
+    root.style.cursor = 'grab';
+    try { stageElement.releasePointerCapture(e.pointerId); } catch {}
+    if (!wasDragging) return;
+
+    const projectedAz = curAz - ((dragVelX * 180) / dragSpan()) * (Math.PI * 0.5);
+    const snapId = projectedAz < 27 * DEG ? 'project-1' : projectedAz > 63 * DEG ? 'project-2' : null;
+    transitionTo(snapId, 480);
+    clearTimeout(swipeResumeTimer);
+    if (snapId) {
+      swipeResumeTimer = setTimeout(() => {
+        if (destroyed || dragActive) return;
+        focusTarget = null;
+        transActive = false;
+        cycleTime = snapId === 'project-1' ? 4.2 : 12.2;
+        schedule();
+      }, 2400);
+    }
+  };
+
   const onPointerLeave = () => {
     parallaxTargetX = 0;
     parallaxTargetY = 0;
   };
-  function transitionTo(id) {
+  function transitionTo(id, duration = 720) {
     if (destroyed || currentMode !== 'webgl') return;
     focusTarget = id;
     fromFrame = lastFrame;
     fromAz = curAz;
     fromEl = curEl;
     transitionMs = 0;
+    transDuration = duration;
     transActive = true;
     parallaxX = parallaxY = 0;
     schedule();
@@ -466,7 +568,10 @@ export async function mountHero(stageElement, options = {}) {
     if (!posterOk) currentMode = 'unavailable';
   };
 
+  stageElement.addEventListener('pointerdown', onPointerDown);
   stageElement.addEventListener('pointermove', onPointerMove, { passive: true });
+  stageElement.addEventListener('pointerup', onPointerUp);
+  stageElement.addEventListener('pointercancel', onPointerUp);
   stageElement.addEventListener('pointerleave', onPointerLeave);
   document.addEventListener('visibilitychange', onVisibility);
   canvas.addEventListener('webglcontextlost', onContextLost);
@@ -502,6 +607,8 @@ export async function mountHero(stageElement, options = {}) {
     setFocus(id) {
       if (destroyed || currentMode !== 'webgl') return;
       clearTimeout(focusReleaseTimer);
+      clearTimeout(swipeResumeTimer);
+      if (dragActive) return;
 
       if (id === 'project-1' || id === 'project-2') {
         transitionTo(id);
@@ -519,9 +626,13 @@ export async function mountHero(stageElement, options = {}) {
       destroyed = true;
       stopLoop();
       clearTimeout(focusReleaseTimer);
+      clearTimeout(swipeResumeTimer);
       ro.disconnect();
       io.disconnect();
+      stageElement.removeEventListener('pointerdown', onPointerDown);
       stageElement.removeEventListener('pointermove', onPointerMove);
+      stageElement.removeEventListener('pointerup', onPointerUp);
+      stageElement.removeEventListener('pointercancel', onPointerUp);
       stageElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibility);
       canvas.removeEventListener('webglcontextlost', onContextLost);

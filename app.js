@@ -317,6 +317,7 @@
         ${window.portfolioFigures[p.figure]}
         <div class="preview"><span>${esc(p.context)}</span><strong>${esc(p.metric)}</strong></div>
       </div>
+      <img class="project-icon" src="./two-views/${p.figure === "ring" ? "neumann" : "hal-forge"}.svg" width="40" height="40" alt="">
       <div class="caption">
         <h2><span class="number">${esc(p.num)}</span>${esc(p.name)}</h2>
         <p>${esc(p.summary)}</p>

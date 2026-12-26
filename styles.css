@@ -33,7 +33,6 @@ svg { display:block }
 #projects {
   position:relative; scroll-margin-top:94px;
   --scene-height:clamp(275px,min(30.5vw,42svh),380px);
-  --drawing-width:min(100%,calc(var(--scene-height) * 1120 / 380));
 }
 .brand { font-size:18px; font-weight:750; gap:11px; letter-spacing:-.045em }
 .brand svg, h1 b { color:var(--blue) }
@@ -94,9 +93,9 @@ footer { border-top:1px solid var(--rule); padding:24px 0 30px; color:var(--mute
 /* The original blueprint cards remain available if both rendering paths fail. */
 .scene { height:var(--scene-height); position:relative; margin-bottom:clamp(14px,2vh,24px) }
 .scene img, #hero-stage { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
-#hero-stage { opacity:0; transition:opacity .24s; pointer-events:none }
+#hero-stage { opacity:0; transition:opacity .24s; pointer-events:none; touch-action:pan-y }
 [data-view="webgl"] #hero-stage { opacity:1; pointer-events:auto }
-[data-view="cards"] .scene, .number, .metric { display:none }
+[data-view="cards"] .scene, .number, .metric, .project-icon { display:none }
 #projects:not([data-view="cards"]) .blueprint { display:none }
 #projects:not([data-view="cards"]) .project {
   isolation:auto; overflow:visible; border:0; border-top:1px solid var(--rule);
@@ -104,17 +103,6 @@ footer { border-top:1px solid var(--rule); padding:24px 0 30px; color:var(--mute
 }
 #projects:not([data-view="cards"]) .project:is(.selected,:focus-visible,:active) {
   border-color:var(--blue);
-}
-/* Match the overlay's centered 1120 × 380 viewBox, including letterboxing. */
-@media (min-width:701px) {
-  #projects:not([data-view="cards"]) .project::before {
-    content:""; position:absolute; z-index:1; top:calc(var(--scene-height) * .16);
-    height:calc(var(--scene-height) * .58); width:calc(var(--drawing-width) * .19);
-    left:calc(50% - var(--drawing-width) * .395);
-  }
-  #projects:not([data-view="cards"]) .project:last-child::before {
-    left:calc(50% + var(--drawing-width) * .205);
-  }
 }
 #projects:not([data-view="cards"]) .caption { padding:0 52px 0 0 }
 #projects:not([data-view="cards"]) .caption h2 {
@@ -357,13 +345,11 @@ table { border-collapse:collapse; width:100% }
   #projects { --scene-height:clamp(248px,min(86vw,44svh),380px) }
   #project-links { grid-template-columns:1fr; gap:22px }
   #projects:not([data-view="cards"]) #project-links { gap:0 }
-  #projects:not([data-view="cards"]) .project { padding:18px 0 }
-  #projects:not([data-view="cards"]) .project::before {
-    content:""; position:absolute; z-index:1; left:1%; top:0;
-    width:39%; height:calc(var(--scene-height) * .59);
-    clip-path:polygon(0 0,100% 0,100% 53%,85% 100%,0 100%);
+  #projects:not([data-view="cards"]) .project {
+    display:grid; grid-template-columns:40px minmax(0,1fr); gap:12px;
+    padding:18px 0; align-items:start;
   }
-  #projects:not([data-view="cards"]) .project:last-child::before { right:1%; left:auto; transform:scaleX(-1) }
+  #projects:not([data-view="cards"]) .project-icon { display:block; width:40px; height:40px; margin-top:2px }
   #hero-stage canvas { z-index:1; mix-blend-mode:multiply }
   #hero-stage .tv-side-right { stroke-width:1.22; stroke-opacity:.72 }
   main.wrap { padding-bottom:24px }
@@ -447,6 +433,8 @@ table { border-collapse:collapse; width:100% }
   .masthead nav { gap:8px; font-size:11.5px }
   .brand svg { width:19px }
   .github { font-size:11px }
+  #projects:not([data-view="cards"]) .project { grid-template-columns:36px 1fr; gap:8px; padding:14px 0 }
+  #projects:not([data-view="cards"]) .project-icon { width:36px; height:36px }
   #projects:not([data-view="cards"]) .caption h2 { font-size:19px }
   #projects:not([data-view="cards"]) .caption { padding-right:38px }
   .caption p { font-size:13px }
