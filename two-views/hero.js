@@ -107,12 +107,12 @@ export async function mountHero(stageElement, options = {}) {
 
   const isCompact = compact.matches;
   const pointCount =
-    options.quality === 'low' || isCompact ? 5200 : options.quality === 'high' ? 14800 : 11600;
-  const ringSections = isCompact ? 48 : 64;
+    options.quality === 'low' ? 12000 : isCompact ? 17500 : options.quality === 'high' ? 28000 : 25000;
+  const ringSections = isCompact ? 52 : 64;
 
   const ring = buildNeumannRing(ringSections, 28);
   const diagram = buildHalForgeDiagram();
-  const cloud = buildDualPointCloud({ pointCount, bins: 200, seed: 20260710, ring, diagram });
+  const cloud = buildDualPointCloud({ pointCount, bins: 260, seed: 20260710, ring, diagram });
   const glass = buildGlassPlatesGeometry({ thickness: .072, bevelInset: .021, bevelHeight: .016 });
 
   const overlay = buildOverlaySvg(ring, diagram);
@@ -331,7 +331,7 @@ export async function mountHero(stageElement, options = {}) {
       gl.useProgram(pointProg);
       gl.uniformMatrix4fv(gl.getUniformLocation(pointProg, 'uMVP'), false, mvp);
       gl.uniform3fv(gl.getUniformLocation(pointProg, 'uCamDir'), camDir);
-      gl.uniform1f(gl.getUniformLocation(pointProg, 'uPointSize'), width <= 700 ? 1.85 : 2.05);
+      gl.uniform1f(gl.getUniformLocation(pointProg, 'uPointSize'), width <= 700 ? 2.55 : 2.75);
       gl.uniform1f(gl.getUniformLocation(pointProg, 'uDpr'), dpr);
       gl.uniform1f(gl.getUniformLocation(pointProg, 'uRingFocus'), state.ringAccent);
       gl.uniform1f(gl.getUniformLocation(pointProg, 'uCubeFocus'), state.cubeAccent);

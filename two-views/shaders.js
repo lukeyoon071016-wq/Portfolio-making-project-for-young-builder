@@ -80,14 +80,16 @@ uniform float uAlignSharpness;
 out float vRole;
 out float vLayer;
 out float vDepth;
+out vec3 vPos;
 void main() {
   vec4 clip = uMVP * vec4(aPos, 1.0);
   gl_Position = clip;
   vRole = aRole;
   vLayer = aLayer;
-  vDepth = smoothstep(-.72, .68, dot(aPos, uCamDir));
-  float boost = (aRole > 0.5 && aRole < 1.5) ? 1.15 : 1.0;
-  gl_PointSize = uPointSize * uDpr * boost * mix(.76 + .52 * vDepth, 1., uAlignSharpness);
+  vPos = aPos;
+  vDepth = smoothstep(-0.85, 0.85, dot(aPos, uCamDir));
+  float boost = (aRole > 0.5 && aRole < 1.5) ? 1.12 : 1.0;
+  gl_PointSize = uPointSize * uDpr * boost * mix(1.24, 0.90, uAlignSharpness);
 }`;
 
 export const POINT_FS = `#version 300 es
@@ -95,6 +97,7 @@ precision highp float;
 in float vRole;
 in float vLayer;
 in float vDepth;
+in vec3 vPos;
 uniform float uRingFocus;
 uniform float uCubeFocus;
 uniform float uVerifyFocus;
@@ -103,28 +106,31 @@ out vec4 outColor;
 void main() {
   vec2 c = gl_PointCoord - 0.5;
   float r = length(c);
-  if (r > 0.5) discard;
-  float alpha = 1.0 - smoothstep(0.16, 0.5, r);
+  if (r > 0.49) discard;
 
-  vec3 baseCobalt = vec3(0.141, 0.286, 0.961);
-  vec3 deepInk = vec3(0.11, 0.18, 0.56);
-  vec3 brightCobalt = vec3(0.20, 0.39, 1.0);
+  // Keep every far pixel solid and opaque; sculpt depth purely with rich light-to-shadow shading.
+  vec3 lightDir = normalize(vec3(0.32, 0.78, 0.54));
+  float studioLight = 0.5 + 0.5 * dot(normalize(vPos + vec3(0.0, 0.001, 0.0)), lightDir);
+  float shade = clamp(0.58 * vDepth + 0.30 * studioLight + 0.12 * vLayer, 0.0, 1.0);
 
-  vec3 col = mix(vec3(.45,.66,1.), mix(baseCobalt,deepInk,.39), vDepth);
-  col = mix(col,baseCobalt,.80 * uAlignSharpness);
+  vec3 deepShadow = vec3(0.032, 0.082, 0.39);
+  vec3 midCobalt  = vec3(0.105, 0.255, 0.94);
+  vec3 litCobalt  = vec3(0.255, 0.485, 1.00);
+
+  vec3 col = shade < 0.5
+    ? mix(deepShadow, midCobalt, shade * 2.0)
+    : mix(midCobalt, litCobalt, (shade - 0.5) * 2.0);
+  col = mix(col, mix(deepShadow, midCobalt, 0.55 + 0.45 * vDepth), 0.72 * uAlignSharpness);
 
   if (vRole > 0.5 && vRole < 1.5) {
-    col = mix(col, brightCobalt, 0.35 + 0.65 * uCubeFocus);
-    alpha *= (0.92 + 0.18 * uCubeFocus);
+    col = mix(col, litCobalt, 0.22 + 0.45 * uCubeFocus);
   } else if (vRole >= 1.5 && vRole < 2.5) {
-    col = mix(col, brightCobalt, uVerifyFocus * 0.85);
-    alpha *= (0.78 + 0.28 * uVerifyFocus);
+    col = mix(col, litCobalt, uVerifyFocus * 0.65);
   } else if (vRole >= 2.5) {
-    col = mix(col, brightCobalt, uRingFocus * 0.55);
+    col = mix(col, litCobalt, uRingFocus * 0.32);
   }
 
-  float densityComp = mix(.43 + .53 * vDepth, .95, uAlignSharpness);
-  outColor = vec4(col, alpha * densityComp);
+  outColor = vec4(col, 1.0);
 }`;
 
 function compileShader(gl, type, src) {

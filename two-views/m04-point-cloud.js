@@ -84,11 +84,11 @@ export function buildDualPointCloud({
       const ui = uSrc[Math.floor((i / n) * uSrc.length)];
       const vi = vSrc[Math.floor((i / n) * vSrc.length)];
       uList.push({
-        coord: ui.coord + (rng() - 0.5) * 0.004,
+        coord: ui.coord + (rng() - 0.5) * 0.0015,
         group: ui.group
       });
       vList.push({
-        coord: vi.coord + (rng() - 0.5) * 0.004,
+        coord: vi.coord + (rng() - 0.5) * 0.0015,
         group: vi.group
       });
     }
@@ -112,7 +112,7 @@ export function buildDualPointCloud({
         const shifted = ((baseIdx + phase) % len + len) % len;
         const vItem = vList[start + shifted];
 
-        const y = yCenter + (rng() - 0.5) * yStep * 0.85;
+        const y = yCenter + ((i + 0.5) / len - 0.5) * yStep * 0.92;
         positions.push(uItem.coord, y, -vItem.coord);
 
         let role = 0;
