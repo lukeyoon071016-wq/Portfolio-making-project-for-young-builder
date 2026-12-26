@@ -2,41 +2,23 @@
    PORTFOLIO_DATA — 3-Layer Progressive Disclosure Content
    - Layer 1 (메인 화면)     : 전문용어를 뺀 쉬운 한국어 요약 (누구나 10초 안에 이해)
    - Layer 2 (1차 설명 팝업) : 문제 배경 + 해결 방식 + 전후 비교 수치/차트 (코드 벽 없음)
-   - Layer 3 (2차 코드 팝업) : 초록색 '코드 펼치기' 클릭 시 열리는 실제 레포 원문 코드
+   - Layer 3 (2차 코드 팝업) : 구현 사례별 원문 코드 발췌
    ========================================================================== */
 
 window.PORTFOLIO_DATA = {
   siteUrl: "https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/",
 
   hero: {
-    title: "더 나은 의사결정과 지능을 만드는 두 가지 시스템",
-    accentPhrase: "두 가지 시스템",
-    lead: "뛰어난 기업은 어떻게 복잡한 문제를 해결하고, 뛰어난 지능은 어떻게 불필요한 계산을 줄일까? 혁신 기업의 경영·엔지니어링 지혜를 실행 가능한 소프트웨어로 구현하는 HAL Forge와, 문제의 구조를 발견하고 재사용해 최소한의 필수 계산으로 높은 수준의 지능을 구현하려는 NEUMANN을 개발하고 있습니다. 두 프로젝트는 사람의 설계와 AI의 실행 능력, 독립적인 검증을 연결합니다.",
-    jumps: [
-      {
-        target: "#project-1",
-        num: "01",
-        kicker: "PROJECT 01 · 기업 운영체제 (Company OS)",
-        name: "HAL Forge",
-        desc: "기업의 지혜를 실행 가능한 운영체제로 — 문제 정의부터 의사결정·실행·검증·학습까지 연결"
-      },
-      {
-        target: "#project-2",
-        num: "02",
-        kicker: "PROJECT 02 · 구조적 지능 AI 아키텍처 연구",
-        name: "NEUMANN",
-        desc: "새로운 표현과 해결 절차를 발견·재사용해 최소 필수 계산을 추구하는 연구"
-      }
-    ],
+    lead: "두 프로젝트에서 사람은 문제를 정의하고 검증 기준을 세웁니다. AI 코딩 에이전트와 함께 구현하고, 결과를 독립적으로 검증합니다.",
     roles: [
       { label: "윤서준", text: "프로젝트 창안·문제 정의·연구 가설·핵심 아키텍처 원칙·설계 판단·검증 기준 및 방향 전환 주도" },
-      { label: "AI 코딩 에이전트", text: "명세 구체화·구현·리팩터링·테스트·오류 수정·실험 및 문서화 협업 (모든 코드를 혼자 작성하지 않음)" },
-      { label: "서윤", text: "포트폴리오 기획 및 웹사이트 제작 기여" }
+      { label: "AI 코딩 에이전트", text: "명세 구체화, 구현과 리팩터링, 테스트와 오류 수정, 실험 및 문서화 협업" },
+      { label: "서윤", text: "포트폴리오 기획 및 웹사이트 제작" }
     ]
   },
 
   footer: {
-    copy: "단순히 AI를 연결하거나 기존 계산을 빠르게 만드는 것에 그치지 않고, 조직과 지능이 문제를 해결하는 구조 자체를 설계하고 검증하고 있습니다. 현재 성과와 아직 풀지 못한 문제를 함께 공개하며 실제 기업 환경과 저사양·로컬 환경에서 검증 가능한 시스템을 지향합니다.",
+    copy: "다음 목표는 NEUMANN을 저사양 로컬 기기에서, HAL Forge를 실제 기업 환경에서 검증하는 것입니다.",
     links: [
       { label: "윤서준 (Seojun Yoon) GitHub", value: "github.com/yoonsj0305 ↗", url: "https://github.com/yoonsj0305" },
       { label: "서윤 (Seo yoon) GitHub", value: "github.com/lukeyoon071016-wq ↗", url: "https://github.com/lukeyoon071016-wq" },
@@ -46,387 +28,35 @@ window.PORTFOLIO_DATA = {
 
   projects: [
     /* ======================================================================
-       PROJECT 01 — HAL Forge
+       PROJECT 01 — NEUMANN
        ====================================================================== */
     {
       id: "project-1",
       num: "01",
-      label: "PROJECT 01 · 기업 운영체제 · Company OS",
-      name: "HAL Forge",
-      tagline: "혁신 기업이 축적한 경영·제조·엔지니어링·의사결정의 지혜를 실행 가능한 시스템으로 구현하는 기업 운영체제",
-      meta: [
-        { text: "비공개 저장소 (공개용 발췌 포함)" },
-        { text: "2026.09 – 2026.12" },
-        { text: "2026-11-23 CI 기록: 1,940 PASS / 13 SKIP" }
-      ],
-      storyHeading: "왜 시작했고, 무엇을 지향하며, 현재 어디까지 구현했나",
-      storyHint: "장기 목표(비전)와 현재 구현·검증 범위를 구분해 표기합니다",
-      storyCards: [
-        {
-          badge: "Why · 창안 동기",
-          badgeTone: "",
-          body: "파나소닉, 소프트뱅크, 안두릴, SpaceX, Tesla, Palantir, NVIDIA 등의 기업을 연구하면서, 경쟁력이 자본과 기술뿐 아니라 문제를 정의하고 데이터를 연결하며 자원을 배분하고 실패에서 학습하는 방법에도 있다는 점에 주목했습니다. 이들 기업의 지혜를 단순한 지식으로 저장하지 않고 원리와 적용 조건을 추출해 실제 조직의 의사결정에 쓸 수 있는 소프트웨어로 만들 수 없을까에서 출발했습니다. AI 에이전트는 이를 구현할 수 있게 해 주는 수단입니다."
-        },
-        {
-          badge: "Vision · 장기 목표",
-          badgeTone: "blue",
-          variant: "vision",
-          statusChip: "목표 / 미입증",
-          statusKind: "target",
-          body: "기업의 데이터·지식·인력·AI 에이전트·실행 환경을 연결해 조직 자체의 문제 해결 능력을 높이는 Company OS입니다. 뛰어난 기업의 운영 방식을 복제하는 것이 아니라 검증 가능한 원리와 제약으로 구조화하고 상황에 맞게 적용하며, 강력한 모델 하나에 의존하기보다 적절한 맥락·도구·권한을 갖춘 시스템을 지향합니다."
-        },
-        {
-          badge: "What · 현재 구현",
-          badgeTone: "green",
-          statusChip: "구현 완료",
-          statusKind: "proven",
-          body: "Ontology Core, 판단(Function)과 실행(Action)의 분리, First-Principles Kernel, 임무·권한·예산과 독립 검증을 연결하는 운영 커널을 개발했습니다. 개별 기능을 넘어 실제 문제 해결의 폐쇄 루프로 전환한 것이 핵심 돌파입니다. (계층적 에이전트 조직 등 일부 확장 기능과 지속 학습 효능은 설계/목표 단계입니다.)"
-        },
-        {
-          badge: "핵심 안전 원칙",
-          badgeTone: "",
-          body: "권한 통제는 HAL Forge 제품 전체가 아니라, 기업 운영체제가 실제 업무와 연결될 때 반드시 필요한 안전 메커니즘입니다. 인간이 중요한 의사결정의 주권을 유지하고 실행자와 검증자를 분리하며, 모든 판단·실행·실패 이력을 해시 기반으로 변경 여부를 탐지할 수 있게 추적합니다."
-        }
-      ],
-      why: "혁신 기업의 지혜를 원리와 적용 조건으로 구조화해 실제 조직의 의사결정에 쓸 수 있는 소프트웨어로 만들기 위해 출발했습니다.",
-      what: "Ontology Core, Function/Action 분리, First-Principles Kernel, 임무·권한·예산 및 독립 검증을 연결하는 Company OS 운영 커널을 구현했습니다.",
-      stepsTitle: "HAL Forge 전체 폐쇄 루프 (7단계 + 재관측)",
-      stepsHint: "개별 기능을 넘어 문제 정의·판단·실행·검증·학습이 이어지는 운영 구조입니다. 파란색 칸은 필수 안전·검증 관문입니다",
-      steps: [
-        { num: "STEP 1", title: "현실 관측", desc: "현장과 시스템에서 근거가 확인된 사건·상태 데이터를 수집합니다.", gate: false },
-        { num: "STEP 2", title: "기업 상태 파악", desc: "Ontology Core로 조직·자원·업무·의사결정 간 관계를 하나로 연결합니다.", gate: false },
-        { num: "STEP 3", title: "문제 정의 · 병목 분석", desc: "First-Principles Kernel로 불필요한 요구사항을 덜어내고 수식으로 병목을 계산합니다.", gate: false },
-        { num: "STEP 4", title: "임무 생성 · 주체 배정", desc: "해결책을 임무로 구조화하고 위험도에 따라 적절한 주체(사람/에이전트)에 배정합니다.", gate: false },
-        { num: "STEP 5", title: "권한 범위 내 실행", desc: "권한·예산·중복 여부를 검사한 작업만 실행하며, 제시된 경계에서 권한 차단 시 응답을 반환하지 않습니다.", gate: true, gateLabel: "안전 관문" },
-        { num: "STEP 6", title: "독립 검증", desc: "실행자와 분리된 검증 절차를 통과한 결과만 근거와 함께 기록합니다.", gate: true, gateLabel: "검증 관문" },
-        { num: "STEP 7", title: "조직 지식 축적", desc: "성과·실패·교훈을 해시 기반 이력 기록장에 남겨 다음 판단의 근거로 활용합니다 (지속 학습 효능은 향후 검증 목표).", gate: false }
-      ],
-      stepsCycleNote: "↻ 7단계에서 축적된 성과·실패·교훈은 다시 1단계(현실 관측)로 순환합니다. 실제 코드 경계 검증은 아래 사례 팝업에서 확인할 수 있습니다.",
-      cardsTitle: "구현 및 검증 사례 3가지",
-      cardsHint: "권한 통제는 Company OS의 필수 안전 메커니즘입니다. 각 카드를 누르면 상세 설명·검증 자료와 공개용 핵심 코드 발췌가 열립니다",
-      scope: "2026-11-23 통합 기록 기준 1,940 PASS / 13 SKIP (테스트 수는 고객 성과가 아님). 3개 모의 현장 하네스, 보안 자체 감사, 정의된 유한 조건 31,104/31,104 일치 확인을 포함합니다. FabSearch는 별개 제품이자 향후 Forge 실전 적용 후보(고객 적용·상업 검증 미완료)로 구분하며, 실제 기업 장기 경제성·조직 지속 학습 효과·모델/도구 연동 범위는 별도 검증 과제입니다.",
-      points: [
-        /* -------------------- P1 - POINT 1 -------------------- */
-        {
-          num: "1",
-          badge: "권한 경계",
-          badgeTone: "green",
-          cardTitle: "권한 없는 모델 출력 채택 금지와 호출 경계 내 응답 차단",
-          cardDesc: "모델 응답이 돌아오기 직전·직후에 권한을 다시 검사해, 호출 경계 안에서 권한이 회수된 경우 응답을 반환·채택하지 않고 차단합니다.",
-          highlights: [
-            "추론 호출 전·후 이중 권한 재확인",
-            "과거 성공 횟수로 자동 승인 0건"
-          ],
-          problem: "조직 시스템에 AI 모델을 연결할 때 권한 검증 없이 모델 출력을 곧바로 '확정된 사실'이나 '실행 명령'으로 채택하면 위험합니다. 또한 추론을 기다리는 몇 초 사이에 관리자가 해당 작업의 권한을 차단했는데도 뒤늦게 도착한 응답이 그대로 반영되는 경쟁 상태가 생길 수 있습니다.",
-          solutions: [
-            {
-              title: "추론 호출 직전·직후 이중 권한 검사와 응답 반환 차단",
-              body: "내부 로컬 경로 모델을 부르기 직전과 직후에 모두 권한을 다시 확인합니다. 그사이 권한이 회수되었다면 이미 생성된 응답이라도 호출 경계에서 반환하지 않고 예외로 차단합니다. 통과한 모델 출력 역시 권한 없는 자동 확정을 금지하고 초안(Draft) 단계로만 전달합니다(권한·위험 조건을 충족한 업무 실행까지 막는 설계는 아닙니다)."
-            },
-            {
-              title: "과거 숙련도와 실행 허가의 격리",
-              body: "기능이나 에이전트가 여러 번 성공해 숙련도 등급이 올라가더라도, 실행을 허가하는 코드에서는 이 숙련도 점수를 단 한 번(0건)도 참고하지 못하게 분리했습니다."
-            }
-          ],
-          evidence: [
-            {
-              type: "table",
-              title: "가상의 무방비 연결 방식과 HAL Forge 호출 경계의 차이",
-              headers: ["비교 항목", "가상의 무방비 연결 방식", "HAL Forge 구현 경계"],
-              rows: [
-                { cells: ["모델 출력의 취급", "권한 검증 없이 곧바로 데이터 수정·실행에 반영", "권한 없는 자동 채택 금지, 미검증 출력은 Draft로 제한"] },
-                { cells: ["추론 중 권한 차단", "이미 요청한 응답이 돌아오면 그대로 다음 단계 진행", "응답 직후 권한 재확인 후 해당 경계에서 반환·채택 차단"], highlight: true },
-                { cells: ["과거 성공 이력", "신뢰 점수에 따라 자동 권한 확대를 가정", "실행 허가 코드에서 숙련도 참조 횟수 0건"] },
-                { cells: ["검증된 통신 경로", "외부 클라우드 서버로 전송하는 구성 가정", "내부 루프백(127.0.0.1) 로컬 경로 기준 검증"] }
-              ]
-            }
-          ],
-          scopeNote: "비교표는 업계 전체가 아닌 가상의 무방비 연결 조건과의 대조이며, 모든 외부 장치의 물리적 즉시 중단을 입증한 것이 아닙니다. 외부 Ollama 프로세스 정체성 대조는 #69 과제에서 추가 검증 예정입니다.",
-          codes: [
-            {
-              tabLabel: "bound_invocation.py",
-              title: "AI 추론 전·후 권한 재확인 및 중지 시 응답 즉시 폐기 코드",
-              path: "halforge_v4/src/halforge_v4/company_os/bound_invocation.py (614~648줄)",
-              startLine: 614,
-              repoUrl: null,
-              explain: "627줄에서 AI를 부르기 직전 권한을 확인하고, 632줄(await invoke)에서 AI 응답을 받은 직후 639줄과 646줄에서 다시 권한을 검사합니다. 그사이 사람이 권한을 끊었다면 응답을 밖으로 내보내지 않고 즉시 차단합니다.",
-              claims: [
-                { id: "c1", label: "① AI 호출 직전 권한 검사", range: "627-629", lines: [627, 628, 629], tone: "blue" },
-                { id: "c2", label: "② 로컬 AI 모델 실행", range: "631-636", lines: [631, 632, 633, 634, 635, 636], tone: "purple" },
-                { id: "c3", label: "③ 도중 권한 차단 시 응답 폐기", range: "637-641", lines: [637, 638, 639, 640, 641], tone: "amber" },
-                { id: "c4", label: "④ 최종 상태 확인 후 재검사", range: "646-648", lines: [646, 647, 648], tone: "green" }
-              ],
-              code: `        before_identity = await self._resolve_identity(
-            task=task, registration=registration,
-            request_sha256=request_sha256, phase="before",
-        )
-        # Resolution may await external metadata; authority can change meanwhile.
-        current_task, current_registration, current_bundle = self._registration(
-            task_id=task_id, registration_id=registration_id
-        )
-        if current_registration != registration:
-            raise PermissionError("registration changed during identity resolution")
-        if current_bundle.bundle_sha256 != bundle.bundle_sha256:
-            raise PermissionError("governed context changed during identity resolution")
-        # Identity resolution awaited external code: recheck before inference.
-        self.runtime.assert_current_task_authority(
-            task_id=task_id, executor_id=registration.actor_id
-        )
-        assert_deliberation_turn(self.runtime, current_task, max_tokens, reserve=True)
-        response, reported_cost_usd, cost_status = (
-            await self.invoker.invoke(
-                registration=registration,
-                request=request,
-            )
-        )
-        # An in-flight authority cut must withhold the response, even when
-        # inference already occurred; no stale draft is promoted as evidence.
-        self.runtime.assert_current_task_authority(
-            task_id=task_id, executor_id=registration.actor_id
-        )
-        after_identity = await self._resolve_identity(
-            task=task, registration=registration,
-            request_sha256=request_sha256, phase="after",
-        )
-        self.runtime.assert_current_task_authority(
-            task_id=task_id, executor_id=registration.actor_id
-        )`
-            }
-          ]
-        },
-
-        /* -------------------- P1 - POINT 2 -------------------- */
-        {
-          num: "2",
-          badge: "보안 자체 수리",
-          badgeTone: "green",
-          cardTitle: "중복 실행·예산 초과 동시 잠금과 7개 보안 허점 자체 수리",
-          cardDesc: "허가증 확인과 예산 차감을 한 묶음으로 잠가 동시 요청 틈새를 막고, 직접 모의 공격 감사를 돌려 7가지 보안 구멍을 찾아 고쳤습니다.",
-          highlights: [
-            "자동 테스트 1,298 → 1,324개 통과",
-            "다른 작업 승인 도용 100회 모두 차단"
-          ],
-          problem: "권한 확인과 예산 차감이 따로따로 실행되면, 동시에 여러 요청이 몰릴 때 같은 허가증이 두 번 통과하거나 정해진 예산 한도를 뚫고 지나갈 수 있습니다. 또한 1,298개 테스트가 모두 통과했다고 해서 진짜 보안 허점이 없는지 직접 공격해 보며 의심해야 했습니다.",
-          solutions: [
-            {
-              title: "허가증·권한·예산을 한 번에 잠그는 단일 처리",
-              body: "데이터베이스를 즉시 잠근 하나의 작업 묶음 안에서 ① 권한 변조 여부, ② 일회용 허가증 중복 사용 여부, ③ 예약 비용과 실제 사용 비용을 모두 더한 예산 초과 여부를 동시에 판정합니다. 사람의 승인서도 해당 작업 고유 지문에 묶어 다른 작업에 돌려쓰지 못하게 막았습니다."
-            },
-            {
-              title: "테스트 통과 직후 직접 모의 해킹 감사 실시 (이슈 #79)",
-              body: "1,298개 테스트가 통과한 직후 8가지 공격 시나리오를 직접 만들어 시험했고, 비상 정지 후 실행 허용·보류 상태 우회·동시 요청 경쟁 등 7가지 보안 허점을 스스로 찾아내 모두 고쳤습니다(1,324개 테스트 통과로 마감)."
-            }
-          ],
-          evidence: [
-            {
-              type: "meters",
-              title: "보안 재현 차단 결과",
-              items: [
-                {
-                  kind: "segments",
-                  label: "다른 작업에 승인서 돌려쓰기 공격 차단",
-                  big: "100 / 100",
-                  sub: "100회 전량 차단",
-                  filled: 20,
-                  tone: "green",
-                  foot: "작업·도구·예산 고유 지문 불일치 시 즉시 거부"
-                },
-                {
-                  kind: "segments",
-                  label: "직접 찾은 보안 허점 자체 수리 완료",
-                  big: "7 / 7건",
-                  sub: "1,298 → 1,324 PASS",
-                  filled: 20,
-                  tone: "blue",
-                  foot: "16개 동시 요청 경쟁 테스트까지 통과 확인"
-                }
-              ]
-            },
-            {
-              type: "table",
-              title: "보안 감사 및 테스트 검증 기록",
-              headers: ["검증 단계", "통과 기록", "무엇을 확인했나"],
-              rows: [
-                { cells: ["초기 통합 기준선 (9/20)", "1,143개 통과", "시스템 기본 기능 통합 동작 확인"] },
-                { cells: ["자체 침투 감사 수리 (9/22 · #79)", "1,298 → 1,324개 통과", "직접 짠 8개 공격 시나리오로 7개 보안 결함 적발 및 수리 완료"], highlight: true },
-                { cells: ["실제 브라우저 점검 (PR #81)", "1,325개 통과", "윈도우 로컬 화면(/console) 접속 차단 오류 발견 및 수리"] },
-                { cells: ["11/23 통합 개발 기록", "1,940개 통과", "전체 누적 회귀 테스트 통과 (13개 건너뜀)"] }
-              ],
-              tagsTitle: "직접 찾아내 고친 7가지 보안 허점",
-              tags: [
-                "① 작업 공간 권한 우회",
-                "② 비상 정지 후 새 작업 허용",
-                "③ 보류(HOLD) 상태 콜백 통과",
-                "④ 결과 중복 등록 허용",
-                "⑤ 로컬 콘솔 접속 주소 미검사",
-                "⑥ 동시 중복 요청 키 경쟁",
-                "⑦ 권한 지문 내 모델 설정 누락"
-              ]
-            }
-          ],
-          scopeNote: "자체 보안 감사 보고서(1,324 PASS), 로컬 콘솔 수리(1,325 PASS), 11/23 통합 테스트(1,940 passed) 기준입니다.",
-          codes: [
-            {
-              tabLabel: "durable_admission.py",
-              title: "단일 트랜잭션 안에서 권한·중복 허가증·예산 초과를 한 번에 막는 코드",
-              path: "halforge_v4/src/halforge_v4/company_os/durable_admission.py (408~447줄)",
-              startLine: 408,
-              repoUrl: null,
-              explain: "데이터베이스를 잠근 상태에서 ① 현재 권한과 예산 한도가 바뀌지 않았는지(410~418줄), ② 이미 쓴 허가증이나 중복 요청 키가 아닌지(420~433줄), ③ 예상 비용을 더했을 때 총예산을 넘지 않는지(438~442줄) 한 번에 검사해 틈새를 차단합니다.",
-              claims: [
-                { id: "c1", label: "① 권한·예산 정보 변조 확인", range: "410-418", lines: [410, 411, 412, 413, 414, 415, 416, 417, 418], tone: "blue" },
-                { id: "c2", label: "② 일회용 허가증 중복 차단", range: "420-433", lines: [420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433], tone: "amber" },
-                { id: "c3", label: "③ 누적 예산 한도 초과 거부", range: "438-442", lines: [438, 439, 440, 441, 442], tone: "green" }
-              ],
-              code: `            assert budget is not None
-
-            if (
-                str(budget["task_id"]) != str(task_id)
-                or str(budget["authority_root_id"]) != str(authority_root_id)
-                or int(budget["authority_epoch"]) != int(authority_epoch)
-                or abs(float(budget["budget_ceiling_usd"]) - ceiling) > 1e-12
-            ):
-                raise DurableAdmissionConflict(
-                    "durable run budget identity does not match current authority"
-                )
-
-            duplicate = conn.execute(
-                """
-                SELECT decision_id,state
-                FROM company_os_runtime_admissions
-                WHERE decision_id=? OR permit_nonce=?
-                   OR (run_id=? AND idempotency_key=?)
-                LIMIT 1
-                """,
-                (decision_id, permit_nonce, run_id, idempotency_key),
-            ).fetchone()
-            if duplicate is not None:
-                raise DurableAdmissionConflict(
-                    "permit nonce or idempotency key was already durably admitted"
-                )
-
-            reserved_before = float(budget["reserved_cost_usd"])
-            actual_before = float(budget["actual_cost_usd"])
-            unknown_before = float(budget["unknown_cost_exposure_usd"])
-            projected = reserved_before + actual_before + unknown_before + estimate
-            if projected > ceiling + 1e-12:
-                raise DurableBudgetExceeded(
-                    "durable cumulative run budget would be exceeded"
-                )
-            reserved_after = reserved_before + estimate
-            remaining_after = max(
-                0.0,
-                ceiling - actual_before - unknown_before - reserved_after,
-            )`
-            }
-          ]
-        },
-
-        /* -------------------- P1 - POINT 3 -------------------- */
-        {
-          num: "3",
-          badge: "유한 전수 검증",
-          badgeTone: "blue",
-          cardTitle: "결정론적 병목 수식 계산과 31,104개 유한 조건 전수 대조",
-          cardDesc: "공정의 막힌 지점은 AI 짐작 대신 산술로 계산하고, 코드 감량 뒤에도 정의된 31,104개 유한 조건에서 결과가 일치함을 테스트로 확인했습니다.",
-          highlights: [
-            "유한 조건 31,104 / 31,104 일치 확인",
-            "해시 기반 기록장 변경 여부 탐지"
-          ],
-          problem: "작업 공정에서 어디가 가장 느리고 어떤 불필요한 단계를 빼야 하는지까지 AI의 생성 결과에 맡기면 실행할 때마다 답이 달라집니다. 또한 중복 코드를 정리할 때 기존 판단 규칙이나 해시 기반 이력 기록이 미세하게 달라지지 않도록 검증할 필요가 있었습니다.",
-          solutions: [
-            {
-              title: "AI 호출 0회로 작동하는 결정론적 병목 계산기",
-              body: "언어 모델을 부르지 않고 순수 수식과 제약 조건만으로 공정의 병목 지점과 단계 제거 시나리오를 계산해 동일한 입력에서 동일한 근거가 나오도록 설계했습니다."
-            },
-            {
-              title: "정의된 유한 조합 전수 대조 및 해시 기반 변경 탐지 테스트",
-              body: "768개 정책 판단 조합과 31,104개 정보 공개 조건을 전수 테스트해 감량 전후 일치를 확인했습니다. 또한 한글·일본어·음수 영(-0.0)이 섞인 이력 기록의 SHA-256 해시 일관성과 변경 시 탐지 동작을 확인했습니다."
-            }
-          ],
-          evidence: [
-            {
-              type: "stats",
-              title: "결정론적 계산 및 코드 감량 전후 일치 테스트 수치",
-              items: [
-                { num: "0회", title: "병목 계산 시 AI 호출", desc: "1,771줄 순수 산술 코드로 공정 병목 및 제거 대안 계산" },
-                { num: "768 / 768", title: "정책 판단 조합 일치", desc: "테스트된 위험도·행동 수준 조합에서 기존 판정 보존" },
-                { num: "31,104 / 31,104", title: "정보 필터 조합 일치", desc: "정의된 유한 권한·상태 조건에서 감량 전후 일치 확인" },
-                { num: "해시 탐지", title: "변경 여부 추적 기록장", desc: "저장 payload 변조('tampered') 시 해시 검증 실패 확인" }
-              ]
-            }
-          ],
-          scopeNote: "31,104/31,104는 특정 유한 조합(test_core_diet_equivalence_v0.py)의 감량 전후 일치이지 전체 시스템의 형식적 정확성 증명이 아닙니다. 또한 외부 신뢰 앵커가 없는 한 해시 기록장을 '위변조 불가능'이나 '영구 보관'으로 보증하지 않으며, 조직의 지속 학습 효능은 실증되지 않은 목표입니다.",
-          codes: [
-            {
-              tabLabel: "test_core_diet_equivalence_v0.py",
-              title: "31,104가지 조합 전수 일치 및 기록장 위변조 탐지 테스트 코드",
-              path: "halforge_v4/tests/test_core_diet_equivalence_v0.py (95~125줄)",
-              startLine: 95,
-              repoUrl: null,
-              explain: "103~106줄에서 31,104가지(9×9×8×8×6) 경우의 수를 모두 돌려 이전 결과와 똑같은지 확인하고, 115~125줄에서는 과거 기록 방식과 글자 바이트 하나까지 해시가 같은지 확인한 뒤 일부러 데이터를 건드려('tampered') 위변조를 잡아내는지 시험합니다.",
-              claims: [
-                { id: "c1", label: "① 31,104가지 조합 전수 일치 확인", range: "103-106", lines: [103, 104, 105, 106], tone: "blue" },
-                { id: "c2", label: "② 기록장 해시 보존 및 변조 탐지", range: "115-125", lines: [115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125], tone: "green" }
-              ],
-              code: `        actual = GovernedContextService._candidate_claims(service, task, None, claim_ids=query)
-        expected = [
-            name for name in names
-            if (name in query if query is not None else bool(explicit) or name in local)
-            and (not explicit or name in explicit)
-            and name in visible
-            and claims[name].status not in {ClaimStatus.REJECTED, ClaimStatus.SUPERSEDED}
-        ]
-        assert [claim.claim_id for claim in actual] == expected
-        cases += 1
-    assert cases == 9 * 9 * 8 * 8 * len(ClaimStatus)
-    assert cases == 31104
-
-
-def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
-    state = CompanyState()
-    expected_previous = "GENESIS"
-    payloads = [{}, {"z": "日本語 한국어", "a": [1, None, True]}, {"nested": {"b": 2, "a": -0.0}}]
-    for sequence, payload in enumerate(payloads, 1):
-        # Independent reference is the historical wire format, not the new helper.
-        body = json.dumps(
-            {"sequence": sequence, "event_type": "audit.test", "payload": payload, "prev_hash": expected_previous},
-            ensure_ascii=False, sort_keys=True, default=str,
-        )
-        expected = hashlib.sha256(body.encode("utf-8")).hexdigest()
-        row = state.append_ledger("audit.test", payload)
-        assert row.event_hash == expected and row.prev_hash == expected_previous
-        expected_previous = expected
-    assert state.verify_ledger()
-    state.ledger[1].payload["a"].append("tampered")
-    assert not state.verify_ledger()`
-            }
-          ]
-        }
-      ]
-    },
-
-    /* ======================================================================
-       PROJECT 02 — NEUMANN
-       ====================================================================== */
-    {
-      id: "project-2",
-      num: "02",
-      label: "PROJECT 02 · 구조적 지능 · AI 아키텍처 연구",
+      label: "01 / 구조적 지능 · AI 아키텍처 연구",
       name: "NEUMANN",
+      figure: "ring",
+      storyTitle: "연구의 출발점과 가설",
+      diagram: [
+        ["eye", "관측"], ["nodes", "구조 발견"], ["layers", "추상화"],
+        ["branch", "절차 합성"], ["check", "독립 검증"], ["loop", "가설 갱신"]
+      ],
+      summary: "문제의 구조를 발견하고 재사용하는 AI 아키텍처 연구",
+      question: "문제의 표현을 바꾸면 계산이 줄어들까?",
+      metric: "55.1% → 78.0%",
+      context: "ABS 합성 문제 2,000개 해결률",
+      finding: "10월 ARC-AGI-2 평가에서 120문제를 하나도 풀지 못했습니다. 이후 새로운 표현과 풀이 절차를 발견하는 연구로 방향을 바꿨습니다.",
       tagline: "구조 발견·추상화·공리화·새로운 해결 방법의 발명·지식 재사용을 통해 최소한의 필수 계산으로 높은 수준의 문제 해결 능력을 구현하려는 AI 아키텍처 연구",
       meta: [
         { text: "공개 GitHub 저장소 ↗", url: "https://github.com/yoonsj0305/NEUMANN" },
         { text: "2026.09 – 2026.12" },
         { text: "main 브랜치 기준 공개 연구" }
       ],
-      storyHeading: "왜 시작했고, 어떤 가설과 목표를 검증 중인가",
-      storyHint: "핵심 연구 가설·장기 목표와 현재 실험으로 확인된 제한적 성과를 구분합니다",
       storyCards: [
         {
           badge: "Why · 창안 동기",
           badgeTone: "",
-          body: "존 폰 노이만이 여러 영역에서 문제의 논리적 구조를 파악하고 추상화한 방식에서 출발했습니다. 그의 뛰어난 지적 능력이 단순한 계산 속도보다 문제의 표현을 바꾸어 필요한 계산 자체를 줄이는 데서 비롯된 것은 아닐까 하는 착상에서, 현대 AI에서도 방대한 파라미터·데이터·컴퓨팅 자원만이 높은 지능을 구현하는 길인지 질문했습니다."
+          body: "존 폰 노이만이 서로 다른 분야의 문제에서 공통된 논리를 찾아낸 방식에 주목했습니다. AI도 문제를 표현하는 방법을 바꾸면 더 적은 계산으로 어려운 문제를 풀 수 있을지 궁금했습니다."
         },
         {
           badge: "Hypothesis · 핵심 연구 가설",
@@ -434,7 +64,7 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
           variant: "hypothesis",
           statusChip: "검증 중",
           statusKind: "target",
-          body: "지능은 단순한 계산량만이 아니라 문제의 공통 구조를 스스로 발견하고, 추상화·공리화하며, 기존 지식을 재사용하거나 새로운 개념·표현·실행 절차를 발명하는 능력으로 표현될 수 있습니다. 이 가설을 새로운 AI 아키텍처로 검증하고자 합니다."
+          body: "공통 구조를 발견하고 추상화·공리화하는 능력, 기존 지식을 재사용하고 새로운 개념과 절차를 발명하는 능력이 지능의 핵심이라는 가설을 검증합니다."
         },
         {
           badge: "Vision · 장기 목표",
@@ -442,18 +72,17 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
           variant: "vision",
           statusChip: "목표 / 미달성",
           statusKind: "target",
-          body: "최소한의 필수 계산으로 프런티어급 문제 해결 능력을 달성하여, 궁극적으로 저성능 하드웨어 및 로컬·오프라인 환경에서도 높은 수준의 지능을 사용할 수 있도록 하는 것이 목표입니다. 현재 이를 달성했다는 주장이 아닙니다."
+          body: "필수 계산만으로 저사양 기기와 오프라인 환경에서 프런티어급 문제 해결 능력을 구현하는 것이 장기 목표입니다."
         },
         {
           badge: "What · 현재 연구",
           badgeTone: "green",
           statusChip: "진행 중",
           statusKind: "proven",
-          body: "초기에는 불필요한 계산을 제거하고 원래 문제를 독립 검산하는 구조(LP 등)를 실험했습니다. 이후 새로운 표현을 발견하지 못하는 한계에 부딪혀, 공통 구조의 추상화, 절차 합성, 지식 재사용, 관측과 실험에 기반한 환경 모형 형성, 새로운 해결 방법의 발견을 연구하고 있습니다. 학습·탐색·검증의 전체 비용과 새로운 해결 능력을 따로 평가합니다."
+          body: "초기에는 선형계획법(LP) 문제를 축소한 뒤 원래 문제로 검산했습니다. 지금은 관측과 실험으로 환경 모형을 만들고, 새 풀이를 찾는 능력과 학습·탐색·검증 비용을 따로 평가합니다."
         }
       ],
-      why: "존 폰 노이만의 구조화·추상화 방식에서 착안해, 방대한 계산량만이 높은 지능의 길인지 질문하며 출발했습니다.",
-      what: "초기 LP 최적화·독립 검산 실증을 거쳐 구조 발견·추상화·절차 합성·지식 재사용·환경 모형 연구로 확장하고 있습니다.",
+      what: "여러 문제의 공통 규칙을 찾아 지식으로 저장하고, 새 문제에 맞춰 풀이 절차를 다시 조립하는 AI를 연구합니다.",
       turningPoints: {
         title: "주요 실패와 방향 전환 · 현재 핵심 과제",
         hint: "부정적 결과와 한계를 숨기지 않고 다음 연구 질문의 출발점으로 기록합니다",
@@ -478,8 +107,8 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
           }
         ]
       },
-      stepsTitle: "연구 아키텍처 개념도 (통합 목표 구조)",
-      stepsHint: "연구 모듈 간 목표 관계를 나타낸 개념도이며, 전체 파이프라인이 완전히 연결·입증된 단일 런타임이라는 주장이 아닙니다",
+      stepsTitle: "구조 발견에서 검증까지",
+      stepsHint: "각 연구 모듈을 연결하는 설계안입니다. 전체 과정의 통합 검증은 남아 있습니다.",
       steps: [
         { num: "STEP 1", title: "문제 / 환경 관측", desc: "주어진 문제와 환경의 상호작용 결과를 관측 데이터로 수집합니다.", gate: false },
         { num: "STEP 2", title: "구조 · 불변성 발견", desc: "표면 변환에 흔들리지 않는 공통 구조와 불변 규칙을 탐색합니다.", gate: false },
@@ -489,8 +118,7 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
         { num: "STEP 6", title: "근거 축적 · 새 가설 생성", desc: "성공·실패 근거를 축적하고 다음 가설·실험을 생성해 다시 관측으로 순환합니다.", gate: false }
       ],
       secondarySteps: {
-        title: "초기 실증 사례: LP 5단계 독립 검산 흐름 (보존)",
-        note: "NEUMANN의 최종 정체성이 아니라, 초기 선형계획법(LP) 축소·검산 실험에서 사용한 5단계 흐름입니다.",
+        title: "초기 실증 · 선형계획법(LP)의 5단계 검산",
         steps: [
           { num: "STEP 1", title: "핵심 특징 추출", desc: "부호나 단위 변화에 흔들리지 않도록 불변 특징만 추출합니다.", gate: false },
           { num: "STEP 2", title: "축소 방법 조언", desc: "초소형 모델이 문제를 줄여 풀 후보 순서만 조언합니다.", gate: false },
@@ -504,17 +132,15 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
         hint: "대조군·분모·측정 범위가 실험마다 다르며, 일반 지능 점수나 프런티어 모델 대비 성능이 아닙니다",
         headers: ["실험", "성과 (제한 조건 기록)", "정확한 표현 범위 및 한계"],
         rows: [
-          { cells: ["ABS (구조 추상화)", "2,000개 합성 문제, 55.1% → 78.0% (+22.9%p)", "제한된 합성 문제군 결과이며 일반 지능 점수가 아님"], highlight: true },
-          { cells: ["REPX2 (절차 재조합)", "39 / 48 해결 (81.25%)", "학습된 지식의 새 절차 재조합 실험, 범용 자율 발명 아님"] },
-          { cells: ["LEAN6 (풀이 연산)", "새 시드 96 / 96 해결 · 풀이 단계 CPU 비용 약 343배 개선", "전체 시스템·학습 비용이 343배 절감된 것이 아님"] },
-          { cells: ["구조적 증명", "CPU 비용 약 64.4% 절감", "해당 증명 실험 범위에 한정"] },
-          { cells: ["환경 모형", "18개 중 14개 환경의 정책 검증", "제한된 모의 환경의 관측·모형·실험 연구"] },
-          { cells: ["LP 초기 실증", "48개 문제, 총비용 0.253배 (약 74.7% 절감)", "설정된 LP 문제군과 비용 정의에 한정 (m256 확대 시 0.783 미달)"] }
+          { cells: ["ABS · 구조 추상화", "55.1% → 78.0%", "구조를 재사용한 뒤 합성 문제 2,000개의 해결률이 22.9%p 상승했습니다."] },
+          { cells: ["REPX2 · 절차 재조합", "39 / 48", "학습한 지식을 조합해 새 풀이 절차를 만든 실험에서 81.25%를 풀었습니다."] },
+          { cells: ["LEAN6 · 풀이 연산", "약 343배", "새 시드 96개를 모두 풀었습니다. CPU 비용 개선은 학습을 제외한 풀이 단계 기준입니다."] },
+          { cells: ["구조적 증명", "약 64.4% 절감", "해당 증명 실험에서 탐색 범위를 줄여 절약한 CPU 비용입니다."] },
+          { cells: ["환경 모형", "14 / 18", "관측과 실험으로 모형을 갱신해 모의 환경 18개 중 14개에서 정책을 검증했습니다."] },
+          { cells: ["LP · 초기 실증", "총비용 0.253배", "48문제에서 학습·검산 포함 약 74.7% 절감. 규모를 키운 m256에서는 회복률 0.783으로 기준 0.80에 미달했습니다."] }
         ],
-        note: "※ 위 수치는 2026년 12월 narrative 및 공개 기록 기준이며, 서로 다른 실험의 배율을 합산할 수 없습니다. 12월 기록 이후 추가 실험이 있을 수 있어 고정된 최신 성과로 과장하지 않습니다."
+        note: "2026년 12월 개발자 기록 기준. 실험별 대조군과 비용의 범위가 달라 배율을 합산할 수 없습니다."
       },
-      cardsTitle: "핵심 연구 축 및 초기 실증 3가지",
-      cardsHint: "구조 발견·재사용 연구를 우선 배치하고, 기존 LP 검산·총비용 실증과 실제 코드를 하위 근거로 연결했습니다",
       scope: "LP 총비용 0.253배(약 74.7% 절감)는 설계된 LP 테스트 48개와 해당 비용 정의에 한정되며, 12월 ABS·REPX2·LEAN6·구조적 증명·환경 모형 역시 제한된 실험 조건에서의 기록입니다. 새로운 개념·표현의 자율 발견과 외부 문제군 일반화, 전체 시스템 비용 절감은 계속 연구 중입니다.",
       points: [
         /* -------------------- P2 - POINT 3 -------------------- */
@@ -522,7 +148,7 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
           num: "1",
           badge: "구조 발견 · 재사용",
           badgeTone: "amber",
-          cardTitle: "구조 발견·추상화와 절차 재사용 연구 (실패 후 방향 전환)",
+          cardTitle: "실패한 탐색 전략의 재시도 제한",
           cardDesc: "ARC-AGI-2 0/120 실패 뒤 동일 단순 변형 전략의 재시도를 게이트 코드로 차단하고, 공통 구조 추상화와 실행 절차 재조합 연구로 전환했습니다.",
           highlights: [
             "합성 문제 해결률 55.1% → 78.0% (+22.9%p)",
@@ -634,7 +260,7 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
           num: "2",
           badge: "독립 원문제 검산",
           badgeTone: "green",
-          cardTitle: "AI의 제안은 '조언'일 뿐, 채택은 원래 문제 검산으로만 결정",
+          cardTitle: "원래 문제에 직접 대입해 풀이 검증",
           cardDesc: "초기 LP 실증에서 문제를 축소해 풀었더라도 그대로 믿지 않고, 원래 문제 전체 수식에 직접 대입해 통과할 때만 정답으로 인정했습니다.",
           highlights: [
             "외부 계산기 없이 원래 식 직접 검산",
@@ -768,7 +394,7 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
           num: "3",
           badge: "LP 초기 실증",
           badgeTone: "blue",
-          cardTitle: "LP 초기 실증: 실패한 모델 폐기 후 총비용 약 74.7% 절감(0.253배)",
+          cardTitle: "LP 풀이의 학습·검산 비용 비교",
           cardDesc: "기존보다 30배 느렸던 초기 모델은 폐기하고, 예측이 흔들리던 원인을 고쳐 433파라미터 모델로 설정된 48개 LP 문제의 총비용을 0.253배로 줄였습니다.",
           highlights: [
             "부호 변경 흔들림 0.172 → 1.78e-15 해결",
@@ -905,6 +531,381 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
         and burden is not None and burden<=protocol()["discovery_burden_max"]
         and complete is not None and complete<1.0
     )`
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ======================================================================
+       PROJECT 02 — HAL Forge
+       ====================================================================== */
+    {
+      id: "project-2",
+      num: "02",
+      label: "02 / 기업 운영체제 · Company OS",
+      name: "HAL Forge",
+      figure: "assembly",
+      storyTitle: "설계 배경과 운영 원칙",
+      diagram: [
+        ["eye", "현장 관측"], ["nodes", "상태 파악"], ["target", "병목 분석"],
+        ["branch", "임무 배정"], ["play", "실행"], ["check", "독립 검증"], ["layers", "지식 축적"]
+      ],
+      summary: "기업의 판단과 실행, 검증을 연결하는 운영체제",
+      question: "기업의 의사결정 방식을 소프트웨어로 옮길 수 있을까?",
+      metric: "1,940 PASS · 13 SKIP",
+      context: "2026.11.23 내부 통합 테스트",
+      finding: "판단과 실행을 분리하고, 실행자와 다른 주체가 결과를 검증하도록 설계했습니다. 성과와 실패 기록은 다음 판단의 근거가 됩니다.",
+      tagline: "혁신 기업이 축적한 경영·제조·엔지니어링·의사결정의 지혜를 실행 가능한 시스템으로 구현하는 기업 운영체제",
+      meta: [
+        { text: "비공개 저장소 (공개용 발췌 포함)" },
+        { text: "2026.09 – 2026.12" }
+      ],
+      storyCards: [
+        {
+          badge: "Why · 창안 동기",
+          badgeTone: "",
+          body: "파나소닉, 소프트뱅크, 안두릴, SpaceX, Tesla, Palantir, NVIDIA를 연구하면서 각 기업이 문제를 정의하고 자원을 배분하며 실패에서 배우는 방식에 주목했습니다. 그 원리와 적용 조건을 추출해 다른 조직의 의사결정에도 활용하고 싶었습니다."
+        },
+        {
+          badge: "Vision · 장기 목표",
+          badgeTone: "blue",
+          variant: "vision",
+          statusChip: "목표 / 미입증",
+          statusKind: "target",
+          body: "기업의 데이터와 지식, 사람과 AI를 연결해 조직의 문제 해결 능력을 높이는 것이 목표입니다. 각 업무에 필요한 맥락과 도구, 권한을 맞춰 제공하도록 설계합니다."
+        },
+        {
+          badge: "What · 현재 구현",
+          badgeTone: "green",
+          statusChip: "구현 완료",
+          statusKind: "proven",
+          body: "기업 상태를 연결하는 Ontology Core와 제1원칙 분석 모듈을 구현했습니다. 운영 커널은 판단(Function)과 실행(Action)을 분리하고, 임무·권한·예산과 독립 검증을 연결합니다."
+        },
+        {
+          badge: "핵심 안전 원칙",
+          badgeTone: "",
+          body: "중요한 의사결정은 사람이 맡습니다. 실행자와 검증자를 분리하고 해시를 이용해 판단·실행·실패 이력의 변경 여부를 추적합니다."
+        }
+      ],
+      what: "기업의 데이터를 연결해 공정이 막히는 지점을 찾고, 사람과 AI가 역할을 나눠 해결책을 실행하는 기업 운영체제(Company OS)입니다.",
+      stepsTitle: "현장 관측부터 지식 축적까지",
+      stepsHint: "현장의 문제를 임무로 바꾸고 실행 결과를 다음 판단에 반영하는 구조입니다.",
+      steps: [
+        { num: "STEP 1", title: "현실 관측", desc: "현장과 시스템에서 근거가 확인된 사건·상태 데이터를 수집합니다.", gate: false },
+        { num: "STEP 2", title: "기업 상태 파악", desc: "Ontology Core로 조직·자원·업무·의사결정 간 관계를 하나로 연결합니다.", gate: false },
+        { num: "STEP 3", title: "문제 정의 · 병목 분석", desc: "First-Principles Kernel로 불필요한 요구사항을 덜어내고 수식으로 병목을 계산합니다.", gate: false },
+        { num: "STEP 4", title: "임무 생성 · 주체 배정", desc: "해결책을 임무로 구조화하고 위험도에 따라 적절한 주체(사람/에이전트)에 배정합니다.", gate: false },
+        { num: "STEP 5", title: "권한 범위 내 실행", desc: "권한·예산·중복 여부를 검사한 작업만 실행하며, 제시된 경계에서 권한 차단 시 응답을 반환하지 않습니다.", gate: true, gateLabel: "안전 관문" },
+        { num: "STEP 6", title: "독립 검증", desc: "실행자와 분리된 검증 절차를 통과한 결과만 근거와 함께 기록합니다.", gate: true, gateLabel: "검증 관문" },
+        { num: "STEP 7", title: "조직 지식 축적", desc: "성과·실패·교훈을 해시 기반 이력 기록장에 남겨 다음 판단의 근거로 활용합니다 (지속 학습 효능은 향후 검증 목표).", gate: false }
+      ],
+      stepsCycleNote: "↺ 성과와 실패 기록을 바탕으로 다시 현장을 관측합니다.",
+      experimentSummary: {
+        title: "내부 테스트와 모의 현장 검증",
+        rows: [
+          { cells: ["통합 테스트", "1,940건 통과", "2026년 11월 23일 내부 기록 · 13건 건너뜀"] },
+          { cells: ["모의 현장", "3개 시나리오", "실제 고객사 도입 효과는 미검증"] },
+          { cells: ["보안 자체 감사", "결함 7건 수정", "내부에서 구성한 8개 시나리오 기준"] },
+          { cells: ["정보 공개 조건", "31,104 / 31,104 일치", "코드 감량 전후의 유한 조합 비교"] }
+        ]
+      },
+      scope: "2026-11-23 통합 기록 기준 1,940 PASS / 13 SKIP (테스트 수는 고객 성과가 아님). 3개 모의 현장 하네스, 보안 자체 감사, 정의된 유한 조건 31,104/31,104 일치 확인을 포함합니다. FabSearch는 별개 제품이자 향후 Forge 실전 적용 후보(고객 적용·상업 검증 미완료)로 구분하며, 실제 기업 장기 경제성·조직 지속 학습 효과·모델/도구 연동 범위는 별도 검증 과제입니다.",
+      points: [
+        /* -------------------- P1 - POINT 1 -------------------- */
+        {
+          num: "1",
+          badge: "권한 경계",
+          badgeTone: "green",
+          cardTitle: "추론 도중에 권한이 바뀌면 응답 차단",
+          cardDesc: "모델 응답이 돌아오기 직전·직후에 권한을 다시 검사해, 호출 경계 안에서 권한이 회수된 경우 응답을 반환·채택하지 않고 차단합니다.",
+          highlights: [
+            "추론 호출 전·후 이중 권한 재확인",
+            "과거 성공 횟수로 자동 승인 0건"
+          ],
+          problem: "조직 시스템에 AI 모델을 연결할 때 권한 검증 없이 모델 출력을 곧바로 '확정된 사실'이나 '실행 명령'으로 채택하면 위험합니다. 또한 추론을 기다리는 몇 초 사이에 관리자가 해당 작업의 권한을 차단했는데도 뒤늦게 도착한 응답이 그대로 반영되는 경쟁 상태가 생길 수 있습니다.",
+          solutions: [
+            {
+              title: "추론 호출 직전·직후 이중 권한 검사와 응답 반환 차단",
+              body: "내부 로컬 경로 모델을 부르기 직전과 직후에 모두 권한을 다시 확인합니다. 그사이 권한이 회수되었다면 이미 생성된 응답이라도 호출 경계에서 반환하지 않고 예외로 차단합니다. 통과한 모델 출력 역시 권한 없는 자동 확정을 금지하고 초안(Draft) 단계로만 전달합니다(권한·위험 조건을 충족한 업무 실행까지 막는 설계는 아닙니다)."
+            },
+            {
+              title: "과거 숙련도와 실행 허가의 격리",
+              body: "기능이나 에이전트가 여러 번 성공해 숙련도 등급이 올라가더라도, 실행을 허가하는 코드에서는 이 숙련도 점수를 단 한 번(0건)도 참고하지 못하게 분리했습니다."
+            }
+          ],
+          evidence: [
+            {
+              type: "table",
+              title: "가상의 무방비 연결 방식과 HAL Forge 호출 경계의 차이",
+              headers: ["비교 항목", "가상의 무방비 연결 방식", "HAL Forge 구현 경계"],
+              rows: [
+                { cells: ["모델 출력의 취급", "권한 검증 없이 곧바로 데이터 수정·실행에 반영", "권한 없는 자동 채택 금지, 미검증 출력은 Draft로 제한"] },
+                { cells: ["추론 중 권한 차단", "이미 요청한 응답이 돌아오면 그대로 다음 단계 진행", "응답 직후 권한 재확인 후 해당 경계에서 반환·채택 차단"], highlight: true },
+                { cells: ["과거 성공 이력", "신뢰 점수에 따라 자동 권한 확대를 가정", "실행 허가 코드에서 숙련도 참조 횟수 0건"] },
+                { cells: ["검증된 통신 경로", "외부 클라우드 서버로 전송하는 구성 가정", "내부 루프백(127.0.0.1) 로컬 경로 기준 검증"] }
+              ]
+            }
+          ],
+          scopeNote: "비교표는 업계 전체가 아닌 가상의 무방비 연결 조건과의 대조이며, 모든 외부 장치의 물리적 즉시 중단을 입증한 것이 아닙니다. 외부 Ollama 프로세스 정체성 대조는 #69 과제에서 추가 검증 예정입니다.",
+          codes: [
+            {
+              tabLabel: "bound_invocation.py",
+              title: "AI 추론 전·후 권한 재확인 및 중지 시 응답 즉시 폐기 코드",
+              path: "halforge_v4/src/halforge_v4/company_os/bound_invocation.py (614~648줄)",
+              startLine: 614,
+              repoUrl: null,
+              explain: "627줄에서 AI를 부르기 직전 권한을 확인하고, 632줄(await invoke)에서 AI 응답을 받은 직후 639줄과 646줄에서 다시 권한을 검사합니다. 그사이 사람이 권한을 끊었다면 응답을 밖으로 내보내지 않고 즉시 차단합니다.",
+              claims: [
+                { id: "c1", label: "① AI 호출 직전 권한 검사", range: "627-629", lines: [627, 628, 629], tone: "blue" },
+                { id: "c2", label: "② 로컬 AI 모델 실행", range: "631-636", lines: [631, 632, 633, 634, 635, 636], tone: "purple" },
+                { id: "c3", label: "③ 도중 권한 차단 시 응답 폐기", range: "637-641", lines: [637, 638, 639, 640, 641], tone: "amber" },
+                { id: "c4", label: "④ 최종 상태 확인 후 재검사", range: "646-648", lines: [646, 647, 648], tone: "green" }
+              ],
+              code: `        before_identity = await self._resolve_identity(
+            task=task, registration=registration,
+            request_sha256=request_sha256, phase="before",
+        )
+        # Resolution may await external metadata; authority can change meanwhile.
+        current_task, current_registration, current_bundle = self._registration(
+            task_id=task_id, registration_id=registration_id
+        )
+        if current_registration != registration:
+            raise PermissionError("registration changed during identity resolution")
+        if current_bundle.bundle_sha256 != bundle.bundle_sha256:
+            raise PermissionError("governed context changed during identity resolution")
+        # Identity resolution awaited external code: recheck before inference.
+        self.runtime.assert_current_task_authority(
+            task_id=task_id, executor_id=registration.actor_id
+        )
+        assert_deliberation_turn(self.runtime, current_task, max_tokens, reserve=True)
+        response, reported_cost_usd, cost_status = (
+            await self.invoker.invoke(
+                registration=registration,
+                request=request,
+            )
+        )
+        # An in-flight authority cut must withhold the response, even when
+        # inference already occurred; no stale draft is promoted as evidence.
+        self.runtime.assert_current_task_authority(
+            task_id=task_id, executor_id=registration.actor_id
+        )
+        after_identity = await self._resolve_identity(
+            task=task, registration=registration,
+            request_sha256=request_sha256, phase="after",
+        )
+        self.runtime.assert_current_task_authority(
+            task_id=task_id, executor_id=registration.actor_id
+        )`
+            }
+          ]
+        },
+
+        /* -------------------- P1 - POINT 2 -------------------- */
+        {
+          num: "2",
+          badge: "보안 자체 수리",
+          badgeTone: "green",
+          cardTitle: "중복 실행과 예산 초과 방지",
+          cardDesc: "허가증 확인과 예산 차감을 한 묶음으로 잠가 동시 요청 틈새를 막고, 직접 모의 공격 감사를 돌려 7가지 보안 구멍을 찾아 고쳤습니다.",
+          highlights: [
+            "자동 테스트 1,298 → 1,324개 통과",
+            "다른 작업 승인 도용 100회 모두 차단"
+          ],
+          problem: "권한 확인과 예산 차감이 따로따로 실행되면, 동시에 여러 요청이 몰릴 때 같은 허가증이 두 번 통과하거나 정해진 예산 한도를 뚫고 지나갈 수 있습니다. 또한 1,298개 테스트가 모두 통과했다고 해서 진짜 보안 허점이 없는지 직접 공격해 보며 의심해야 했습니다.",
+          solutions: [
+            {
+              title: "허가증·권한·예산을 한 번에 잠그는 단일 처리",
+              body: "데이터베이스를 즉시 잠근 하나의 작업 묶음 안에서 ① 권한 변조 여부, ② 일회용 허가증 중복 사용 여부, ③ 예약 비용과 실제 사용 비용을 모두 더한 예산 초과 여부를 동시에 판정합니다. 사람의 승인서도 해당 작업 고유 지문에 묶어 다른 작업에 돌려쓰지 못하게 막았습니다."
+            },
+            {
+              title: "테스트 통과 직후 직접 모의 해킹 감사 실시 (이슈 #79)",
+              body: "1,298개 테스트가 통과한 직후 8가지 공격 시나리오를 직접 만들어 시험했고, 비상 정지 후 실행 허용·보류 상태 우회·동시 요청 경쟁 등 7가지 보안 허점을 스스로 찾아내 모두 고쳤습니다(1,324개 테스트 통과로 마감)."
+            }
+          ],
+          evidence: [
+            {
+              type: "meters",
+              title: "보안 재현 차단 결과",
+              items: [
+                {
+                  kind: "segments",
+                  label: "다른 작업에 승인서 돌려쓰기 공격 차단",
+                  big: "100 / 100",
+                  sub: "100회 전량 차단",
+                  filled: 20,
+                  tone: "green",
+                  foot: "작업·도구·예산 고유 지문 불일치 시 즉시 거부"
+                },
+                {
+                  kind: "segments",
+                  label: "직접 찾은 보안 허점 자체 수리 완료",
+                  big: "7 / 7건",
+                  sub: "1,298 → 1,324 PASS",
+                  filled: 20,
+                  tone: "blue",
+                  foot: "16개 동시 요청 경쟁 테스트까지 통과 확인"
+                }
+              ]
+            },
+            {
+              type: "table",
+              title: "보안 감사 및 테스트 검증 기록",
+              headers: ["검증 단계", "통과 기록", "무엇을 확인했나"],
+              rows: [
+                { cells: ["초기 통합 기준선 (9/20)", "1,143개 통과", "시스템 기본 기능 통합 동작 확인"] },
+                { cells: ["자체 침투 감사 수리 (9/22 · #79)", "1,298 → 1,324개 통과", "직접 짠 8개 공격 시나리오로 7개 보안 결함 적발 및 수리 완료"], highlight: true },
+                { cells: ["실제 브라우저 점검 (PR #81)", "1,325개 통과", "윈도우 로컬 화면(/console) 접속 차단 오류 발견 및 수리"] },
+                { cells: ["11/23 통합 개발 기록", "1,940개 통과", "전체 누적 회귀 테스트 통과 (13개 건너뜀)"] }
+              ],
+              tagsTitle: "직접 찾아내 고친 7가지 보안 허점",
+              tags: [
+                "① 작업 공간 권한 우회",
+                "② 비상 정지 후 새 작업 허용",
+                "③ 보류(HOLD) 상태 콜백 통과",
+                "④ 결과 중복 등록 허용",
+                "⑤ 로컬 콘솔 접속 주소 미검사",
+                "⑥ 동시 중복 요청 키 경쟁",
+                "⑦ 권한 지문 내 모델 설정 누락"
+              ]
+            }
+          ],
+          scopeNote: "자체 보안 감사 보고서(1,324 PASS), 로컬 콘솔 수리(1,325 PASS), 11/23 통합 테스트(1,940 passed) 기준입니다.",
+          codes: [
+            {
+              tabLabel: "durable_admission.py",
+              title: "단일 트랜잭션 안에서 권한·중복 허가증·예산 초과를 한 번에 막는 코드",
+              path: "halforge_v4/src/halforge_v4/company_os/durable_admission.py (408~447줄)",
+              startLine: 408,
+              repoUrl: null,
+              explain: "데이터베이스를 잠근 상태에서 ① 현재 권한과 예산 한도가 바뀌지 않았는지(410~418줄), ② 이미 쓴 허가증이나 중복 요청 키가 아닌지(420~433줄), ③ 예상 비용을 더했을 때 총예산을 넘지 않는지(438~442줄) 한 번에 검사해 틈새를 차단합니다.",
+              claims: [
+                { id: "c1", label: "① 권한·예산 정보 변조 확인", range: "410-418", lines: [410, 411, 412, 413, 414, 415, 416, 417, 418], tone: "blue" },
+                { id: "c2", label: "② 일회용 허가증 중복 차단", range: "420-433", lines: [420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433], tone: "amber" },
+                { id: "c3", label: "③ 누적 예산 한도 초과 거부", range: "438-442", lines: [438, 439, 440, 441, 442], tone: "green" }
+              ],
+              code: `            assert budget is not None
+
+            if (
+                str(budget["task_id"]) != str(task_id)
+                or str(budget["authority_root_id"]) != str(authority_root_id)
+                or int(budget["authority_epoch"]) != int(authority_epoch)
+                or abs(float(budget["budget_ceiling_usd"]) - ceiling) > 1e-12
+            ):
+                raise DurableAdmissionConflict(
+                    "durable run budget identity does not match current authority"
+                )
+
+            duplicate = conn.execute(
+                """
+                SELECT decision_id,state
+                FROM company_os_runtime_admissions
+                WHERE decision_id=? OR permit_nonce=?
+                   OR (run_id=? AND idempotency_key=?)
+                LIMIT 1
+                """,
+                (decision_id, permit_nonce, run_id, idempotency_key),
+            ).fetchone()
+            if duplicate is not None:
+                raise DurableAdmissionConflict(
+                    "permit nonce or idempotency key was already durably admitted"
+                )
+
+            reserved_before = float(budget["reserved_cost_usd"])
+            actual_before = float(budget["actual_cost_usd"])
+            unknown_before = float(budget["unknown_cost_exposure_usd"])
+            projected = reserved_before + actual_before + unknown_before + estimate
+            if projected > ceiling + 1e-12:
+                raise DurableBudgetExceeded(
+                    "durable cumulative run budget would be exceeded"
+                )
+            reserved_after = reserved_before + estimate
+            remaining_after = max(
+                0.0,
+                ceiling - actual_before - unknown_before - reserved_after,
+            )`
+            }
+          ]
+        },
+
+        /* -------------------- P1 - POINT 3 -------------------- */
+        {
+          num: "3",
+          badge: "유한 전수 검증",
+          badgeTone: "blue",
+          cardTitle: "병목 계산과 코드 감량 전후 비교",
+          cardDesc: "공정의 막힌 지점은 AI 짐작 대신 산술로 계산하고, 코드 감량 뒤에도 정의된 31,104개 유한 조건에서 결과가 일치함을 테스트로 확인했습니다.",
+          highlights: [
+            "유한 조건 31,104 / 31,104 일치 확인",
+            "해시 기반 기록장 변경 여부 탐지"
+          ],
+          problem: "작업 공정에서 어디가 가장 느리고 어떤 불필요한 단계를 빼야 하는지까지 AI의 생성 결과에 맡기면 실행할 때마다 답이 달라집니다. 또한 중복 코드를 정리할 때 기존 판단 규칙이나 해시 기반 이력 기록이 미세하게 달라지지 않도록 검증할 필요가 있었습니다.",
+          solutions: [
+            {
+              title: "AI 호출 0회로 작동하는 결정론적 병목 계산기",
+              body: "언어 모델을 부르지 않고 순수 수식과 제약 조건만으로 공정의 병목 지점과 단계 제거 시나리오를 계산해 동일한 입력에서 동일한 근거가 나오도록 설계했습니다."
+            },
+            {
+              title: "정의된 유한 조합 전수 대조 및 해시 기반 변경 탐지 테스트",
+              body: "768개 정책 판단 조합과 31,104개 정보 공개 조건을 전수 테스트해 감량 전후 일치를 확인했습니다. 또한 한글·일본어·음수 영(-0.0)이 섞인 이력 기록의 SHA-256 해시 일관성과 변경 시 탐지 동작을 확인했습니다."
+            }
+          ],
+          evidence: [
+            {
+              type: "stats",
+              title: "결정론적 계산 및 코드 감량 전후 일치 테스트 수치",
+              items: [
+                { num: "0회", title: "병목 계산 시 AI 호출", desc: "1,771줄 순수 산술 코드로 공정 병목 및 제거 대안 계산" },
+                { num: "768 / 768", title: "정책 판단 조합 일치", desc: "테스트된 위험도·행동 수준 조합에서 기존 판정 보존" },
+                { num: "31,104 / 31,104", title: "정보 필터 조합 일치", desc: "정의된 유한 권한·상태 조건에서 감량 전후 일치 확인" },
+                { num: "해시 탐지", title: "변경 여부 추적 기록장", desc: "저장 payload 변조('tampered') 시 해시 검증 실패 확인" }
+              ]
+            }
+          ],
+          scopeNote: "31,104/31,104는 특정 유한 조합(test_core_diet_equivalence_v0.py)의 감량 전후 일치이지 전체 시스템의 형식적 정확성 증명이 아닙니다. 또한 외부 신뢰 앵커가 없는 한 해시 기록장을 '위변조 불가능'이나 '영구 보관'으로 보증하지 않으며, 조직의 지속 학습 효능은 실증되지 않은 목표입니다.",
+          codes: [
+            {
+              tabLabel: "test_core_diet_equivalence_v0.py",
+              title: "31,104가지 조합 전수 일치 및 기록장 위변조 탐지 테스트 코드",
+              path: "halforge_v4/tests/test_core_diet_equivalence_v0.py (95~125줄)",
+              startLine: 95,
+              repoUrl: null,
+              explain: "103~106줄에서 31,104가지(9×9×8×8×6) 경우의 수를 모두 돌려 이전 결과와 똑같은지 확인하고, 115~125줄에서는 과거 기록 방식과 글자 바이트 하나까지 해시가 같은지 확인한 뒤 일부러 데이터를 건드려('tampered') 위변조를 잡아내는지 시험합니다.",
+              claims: [
+                { id: "c1", label: "① 31,104가지 조합 전수 일치 확인", range: "103-106", lines: [103, 104, 105, 106], tone: "blue" },
+                { id: "c2", label: "② 기록장 해시 보존 및 변조 탐지", range: "115-125", lines: [115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125], tone: "green" }
+              ],
+              code: `        actual = GovernedContextService._candidate_claims(service, task, None, claim_ids=query)
+        expected = [
+            name for name in names
+            if (name in query if query is not None else bool(explicit) or name in local)
+            and (not explicit or name in explicit)
+            and name in visible
+            and claims[name].status not in {ClaimStatus.REJECTED, ClaimStatus.SUPERSEDED}
+        ]
+        assert [claim.claim_id for claim in actual] == expected
+        cases += 1
+    assert cases == 9 * 9 * 8 * 8 * len(ClaimStatus)
+    assert cases == 31104
+
+
+def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
+    state = CompanyState()
+    expected_previous = "GENESIS"
+    payloads = [{}, {"z": "日本語 한국어", "a": [1, None, True]}, {"nested": {"b": 2, "a": -0.0}}]
+    for sequence, payload in enumerate(payloads, 1):
+        # Independent reference is the historical wire format, not the new helper.
+        body = json.dumps(
+            {"sequence": sequence, "event_type": "audit.test", "payload": payload, "prev_hash": expected_previous},
+            ensure_ascii=False, sort_keys=True, default=str,
+        )
+        expected = hashlib.sha256(body.encode("utf-8")).hexdigest()
+        row = state.append_ledger("audit.test", payload)
+        assert row.event_hash == expected and row.prev_hash == expected_previous
+        expected_previous = expected
+    assert state.verify_ledger()
+    state.ledger[1].payload["a"].append("tampered")
+    assert not state.verify_ledger()`
             }
           ]
         }
