@@ -1,88 +1,454 @@
-const projects = document.querySelector('#projects');
-const stage = document.querySelector('#hero-stage');
-const poster = projects.querySelector('picture img');
-const links = [...projects.querySelectorAll('.project')];
+const body = document.body;
+const canvas = document.querySelector('#world');
+const toggle = document.querySelector('#toggle');
+const reset = document.querySelector('#reset');
+const pause = document.querySelector('#pause');
+const preview = document.querySelector('#preview');
+const links = new Map([...document.querySelectorAll('.project')].map(a => [a.dataset.project, a]));
+const mobile = matchMedia('(max-width: 800px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let hero;
-let generation = 0;
-let hovered;
-let selected;
+const capture = Boolean(window.CAPTURE);
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const ease = t => t * t * (3 - 2 * t);
+const shortest = radians => Math.atan2(Math.sin(radians), Math.cos(radians));
+const limit = Math.PI / 2;
 
-function showFallback() {
-  projects.dataset.view = poster.complete && !poster.naturalWidth ? 'cards' : 'poster';
+// nx and ny locate the origin inside the close-up frame, independently of orientation.
+const front = { yaw:0, pitch:0, zoom:0, orbit:0, nx:.30, ny:.30 };
+const pose = { ...front };
+let saved = { ...front };
+let active = null, near = false, orbited = false, displaced = false;
+let renderer, loading, drag, pending, flight, fit, glide, glint;
+let paused = false, suspended = document.hidden || !!document.querySelector('dialog[open]');
+let request = 0, dirty = false, clock = 0, last = 0, previousZoom = -1, latest;
+let contextLost = false;
+window.planetReady = false;
+window.planetState = () => ({ ...latest });
+body.classList.toggle('capture', capture);
+
+function layout() {
+  if (pose.zoom !== previousZoom) {
+    previousZoom = pose.zoom;
+    const expand = ease(clamp((pose.zoom - .14) / .69));
+    body.style.setProperty('--zoom', pose.zoom);
+    body.style.setProperty('--expand', expand);
+    body.style.setProperty('--rows', `${expand}fr`);
+  }
+  const { width, height } = canvas.getBoundingClientRect();
+  const { yaw, pitch, zoom, orbit, nx, ny } = pose;
+  const phone = mobile.matches;
+  const side = phone ? width : Math.min(width * .64, height);
+  const base = phone ? Math.min(width, height) : Math.min(width * .5983, height * 1.064);
+  const fitSize = phone ? base : Math.min(width * .56, height * .865);
+  const x = width * (phone ? .5 : .66113);
+  const y = height * (phone ? .5 : mix(.55266, .5, orbit));
+  // The desktop poster is right-aligned and vertically centered. On a phone the
+  // local canvas itself becomes the 1170:720 frame as the camera approaches.
+  const targetX = phone ? (nx + .01) * width : width - side + nx * side;
+  const targetY = phone ? ny * height : (height - side) / 2 + ny * side;
+  return {
+    yaw, pitch, zoom, orbit, active, time:clock / 1000, width, height,
+    cx:mix(x, targetX, zoom), cy:mix(y, targetY, zoom),
+    diameter:mix(mix(base, fitSize, orbit), side * (phone ? 1.76 : 2.62), zoom),
+    emphasis:active ? glint?.value ?? .32 : 0
+  };
 }
 
-// Keep the responsive picture available even if loading the WebGL module fails.
-for (const type of ['load', 'error']) {
-  poster.addEventListener(type, () => {
-    if (!hero) showFallback();
-  });
-}
-
-function syncFocus() {
-  const keyboard = links.find(link => link.matches(':focus-visible'));
-  const active = keyboard || hovered;
-  if (active === selected) return;
-  selected = active;
-  for (const link of links) link.classList.toggle('selected', link === active);
-  hero?.setFocus(active?.hash.slice(1) ?? null);
-}
-
-for (const link of links) {
-  link.addEventListener('focus', syncFocus);
-  link.addEventListener('blur', syncFocus);
-  link.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'touch') return;
-    hovered = link;
-    syncFocus();
-  });
-  link.addEventListener('pointerleave', () => {
-    if (hovered === link) hovered = null;
-    syncFocus();
-  });
-}
-
-function syncDialogs() {
-  const open = Boolean(document.querySelector('dialog[open]'));
-  hero?.setSuspended(open);
-  if (open) hovered = null;
-  syncFocus();
-}
-const dialogs = new MutationObserver(syncDialogs);
-for (const dialog of document.querySelectorAll('dialog')) {
-  dialogs.observe(dialog, { attributeFilter: ['open'] });
-}
-
-function resetScene() {
-  generation++;
-  hero?.destroy();
-  hero = null;
-  stage.replaceChildren();
-  showFallback();
-}
-
-async function startScene() {
-  resetScene();
-  if (reduced.matches) return;
-  const current = generation;
+function paint() {
+  dirty = false;
+  latest = layout();
+  if (!renderer || suspended || !latest.width || !latest.height) return;
   try {
-    const { mountHero } = await import('./two-views/hero.js');
-    if (generation !== current) return;
-    const instance = await mountHero(stage, { motion: 'auto', quality: 'auto' });
-    if (generation !== current || instance.mode !== 'webgl') {
-      instance.destroy();
-      return;
+    renderer.draw(latest);
+    if (!body.classList.contains('live')) {
+      body.classList.add('live');
+      canvas.tabIndex = 0;
+      updateTools();
     }
-    hero = instance;
-    projects.dataset.view = 'webgl';
-    stage.querySelector('canvas').addEventListener('webglcontextlost', resetScene, { once: true });
-    syncDialogs();
-    if (selected) hero.setFocus(selected.hash.slice(1));
   } catch (error) {
-    if (generation === current) resetScene();
-    console.warn('3D 장면을 불러오지 못해 정지 화면을 표시합니다.', error);
+    fallback(error);
   }
 }
 
-reduced.addEventListener('change', startScene);
-startScene();
+function closeUp() {
+  const target = { ...front, zoom:1 };
+  if (!renderer || !active) return target;
+  const aim = renderer.aim(active);
+  // Only partly face a front plate. The rest of the pan frames the rim and
+  // leaves the spiral in shot. A future back plate needs the full rotation.
+  const frontPlate = Math.cos(aim.yaw) * Math.cos(aim.pitch) > 0;
+  target.yaw = frontPlate ? aim.yaw * .42 : aim.yaw;
+  target.pitch = frontPlate ? aim.pitch * .42 : aim.pitch;
+  target.nx = clamp(.5 + 1.1 * Math.sin(aim.yaw - target.yaw), .15, .90);
+  target.ny = clamp(.5 + 1.14 * Math.sin(aim.pitch - target.pitch), .14, .86);
+  return target;
+}
+
+function travel(to, duration, approach = false) {
+  flight = fit = glide = null;
+  if (!renderer || paused || duration <= 0) {
+    Object.assign(pose, to);
+  } else {
+    const arc = !active && pose.yaw === 0 && pose.pitch === 0 && to.yaw === 0 && to.pitch === 0
+      && Math.abs(pose.zoom - to.zoom) === 1;
+    flight = { from:{ ...pose }, to, duration, start:clock, approach, arc };
+  }
+  invalidate();
+}
+
+function advance() {
+  if (flight) {
+    const { from, to, start, duration, approach } = flight;
+    const t = clamp((clock - start) / duration);
+    const amount = ease(t);
+    const turn = approach ? ease(clamp((t - .22) / .78)) : amount;
+    for (const key of Object.keys(to)) {
+      if (key === 'yaw') pose.yaw = from.yaw + shortest(to.yaw - from.yaw) * turn;
+      else pose[key] = mix(from[key], to[key], key === 'pitch' ? turn : amount);
+    }
+    if (flight.arc) {
+      const offset = Math.sin(Math.PI * ease(clamp(((approach ? t : 1 - t) - .22) / .78)));
+      pose.yaw = -.05 * offset;
+      pose.pitch = -.023 * offset;
+    }
+    if (t === 1) {
+      Object.assign(pose, to);
+      flight = null;
+    }
+  }
+  if (fit) {
+    const t = clamp((clock - fit.start) / 330);
+    pose.orbit = mix(fit.from, 1, ease(t));
+    if (t === 1) fit = null;
+  }
+  if (glide) {
+    const t = clamp((clock - glide.start) / 240);
+    const f = 1 - (1 - t) ** 3;
+    pose.yaw = glide.yaw + glide.dx * f;
+    pose.pitch = clamp(glide.pitch + glide.dy * f, -limit, limit);
+    if (t === 1) glide = null;
+  }
+  if (glint) {
+    const t = clamp((clock - glint.start) / 750);
+    glint.value = t < .36 ? ease(t / .36) : mix(1, .32, ease((t - .36) / .64));
+    if (t === 1) glint = null;
+  }
+}
+
+// The clock only advances on requested frames. No background loop, including
+// while a reader covers the planet or a tab is hidden.
+function moving() { return !paused && (flight || fit || glide || glint); }
+function schedule() {
+  if (capture || suspended || request || (!dirty && !moving())) return;
+  if (!last) last = performance.now();
+  request = requestAnimationFrame(frame);
+}
+function invalidate() {
+  dirty = true;
+  if (!renderer) paint();
+  else schedule();
+}
+function frame(ms) {
+  request = 0;
+  if (suspended) {
+    last = ms;
+    return;
+  }
+  if (!paused) clock += Math.max(0, ms - last);
+  last = ms;
+  if (capture && pending && clock >= pending.at) select(pending.id, pending.at);
+  if (moving()) {
+    advance();
+    dirty = true;
+  }
+  if (dirty) paint();
+  if (!capture && !moving()) last = 0;
+  schedule();
+}
+function stopFrame() {
+  cancelAnimationFrame(request);
+  request = 0;
+  if (!capture) last = 0;
+}
+
+function clearPending() {
+  clearTimeout(pending?.timer);
+  pending = null;
+}
+function mark(id) {
+  active = id;
+  for (const [key, link] of links) link.classList.toggle('selected', key === id);
+  preview.replaceChildren();
+  if (id) preview.append(links.get(id).querySelector('.facts > div').cloneNode(true));
+}
+function select(id, start = clock) {
+  clearPending();
+  if (suspended || drag || (active === id && !displaced)) return;
+  mark(id);
+  displaced = false;
+  glint = renderer && !paused ? { start, value:0 } : null;
+  if (near) {
+    travel(closeUp(), 550);
+  } else if (orbited && renderer) {
+    const aim = renderer.aim(id);
+    const facing = Math.sin(pose.pitch) * Math.sin(aim.pitch)
+      + Math.cos(pose.pitch) * Math.cos(aim.pitch) * Math.cos(pose.yaw - aim.yaw);
+    if (facing < .35 || flight || glide) {
+      travel({ ...front, orbit:1, yaw:aim.yaw, pitch:aim.pitch }, 550);
+    } else invalidate();
+  } else invalidate();
+}
+function hover(id) {
+  if (suspended || drag) return;
+  clearPending();
+  if (paused || reduced.matches) return select(id);
+  pending = { id, at:clock + 120 };
+  if (!capture) pending.timer = setTimeout(() => select(id), 120);
+}
+for (const [id, link] of links) {
+  // A row can slide under a stationary pointer as the index expands.
+  // Only an actual pointer move or a keyboard focus should select a region.
+  link.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || link.classList.contains('pointed')) return;
+    link.classList.add('pointed');
+    hover(id);
+  });
+  link.addEventListener('focus', () => {
+    if (link.matches(':focus-visible')) hover(id);
+  });
+  for (const type of ['pointerleave', 'blur']) {
+    link.addEventListener(type, () => {
+      link.classList.remove('pointed');
+      if (pending?.id === id) clearPending();
+    });
+  }
+}
+
+function watchPoster(img) {
+  const update = () => { img.hidden = img.complete && !img.naturalWidth; };
+  img.addEventListener('error', update);
+  img.addEventListener('load', update);
+  update();
+}
+watchPoster(document.querySelector('.hero-poster img'));
+function loadSurfacePoster() {
+  if (document.querySelector('.surface-poster')) return;
+  const content = document.querySelector('#surface-poster').content.cloneNode(true);
+  const img = content.querySelector('img');
+  canvas.before(content);
+  watchPoster(img);
+}
+function updateTools() {
+  body.classList.toggle('surface', near);
+  body.classList.toggle('orbit', orbited && !near);
+  reset.hidden = !renderer || !(orbited || (near && displaced));
+  toggle.setAttribute('aria-expanded', String(near));
+  toggle.querySelector('span').textContent = near ? '행성으로 돌아가기' : '표면 탐색';
+  toggle.querySelector('g circle').style.display = near ? 'none' : '';
+  toggle.querySelector('path').setAttribute('d', near ? 'M31 22H13m7-7-7 7 7 7' : 'm25 25 5 5');
+  for (const link of links.values()) link.querySelector('.facts').setAttribute('aria-hidden', String(!near));
+}
+function endDrag() {
+  if (drag && canvas.hasPointerCapture(drag.id)) canvas.releasePointerCapture(drag.id);
+  drag = null;
+  canvas.classList.remove('dragging');
+}
+toggle.addEventListener('click', () => {
+  clearPending();
+  endDrag();
+  near = !near;
+  if (near) {
+    // Reversing a retreat should still lead back to the original bearing.
+    if (pose.zoom === 0) saved = { ...pose };
+    if (!renderer) loadSurfacePoster();
+  }
+  displaced = !near && orbited;
+  updateTools();
+  travel(near ? closeUp() : saved, Math.abs(Number(near) - pose.zoom) * 900, near);
+  if (mobile.matches) window.scrollTo({ top:0, behavior:'instant' });
+});
+function restoreFront() {
+  clearPending();
+  endDrag();
+  if (document.activeElement === reset) canvas.focus({ preventScroll:true });
+  near = orbited = displaced = false;
+  saved = { ...front };
+  glint = null;
+  mark(null);
+  updateTools();
+  travel(front, pose.zoom ? 900 : 550);
+}
+reset.addEventListener('click', restoreFront);
+pause.addEventListener('click', () => {
+  paused = !paused;
+  body.classList.toggle('paused', paused);
+  pause.title = paused ? '동작 재개' : '동작 정지';
+  pause.setAttribute('aria-label', pause.title);
+  pause.querySelector('path').setAttribute('d', paused
+    ? 'M5 3l12 7-12 7z' : 'M5 4h3v12H5zm7 0h3v12h-3z');
+  stopFrame();
+  schedule();
+});
+
+function rotate(dx, dy) {
+  clearPending();
+  if (flight) {
+    // Manual interaction takes over at the current angle. Let the change in
+    // distance finish, unless motion has explicitly been stopped.
+    const { yaw, pitch, ...distance } = flight.to;
+    flight.arc = false;
+    if (paused) Object.assign(pose, distance);
+    else flight.to = distance;
+    if (paused || !Object.keys(distance).length) flight = null;
+  }
+  glide = null;
+  pose.yaw += dx;
+  pose.pitch = clamp(pose.pitch + dy, -limit, limit);
+  if (!near && pose.orbit < 1) {
+    if (flight) delete flight.to.orbit;
+    if (paused) {
+      pose.orbit = 1;
+      fit = null;
+    } else fit ??= { start:clock, from:pose.orbit };
+  }
+  if (!near) orbited = true;
+  if (!displaced) {
+    displaced = true;
+    updateTools();
+  }
+  invalidate();
+}
+canvas.addEventListener('pointerdown', event => {
+  if (!event.isPrimary) return endDrag();
+  if (!renderer || event.button !== 0 || suspended) return;
+  const rect = canvas.getBoundingClientRect();
+  const x = event.clientX - rect.left, y = event.clientY - rect.top;
+  if (Math.hypot(x - latest.cx, y - latest.cy) > latest.diameter / 2 + 5) return;
+  if (near && !mobile.matches && x < rect.width - Math.min(rect.width * .64, rect.height)) return;
+  clearPending();
+  glide = null;
+  if (event.isTrusted) canvas.setPointerCapture(event.pointerId);
+  drag = { id:event.pointerId, x:event.clientX, y:event.clientY, time:event.timeStamp,
+    scale:Math.PI / (latest.diameter * .87), moved:false };
+});
+canvas.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+  if (!drag.moved) {
+    if (Math.hypot(dx, dy) < 6) return;
+    if (event.pointerType === 'touch' && Math.abs(dy) >= Math.abs(dx)) return endDrag();
+    drag.moved = true;
+    canvas.classList.add('dragging');
+  }
+  const yaw = dx * drag.scale;
+  const pitch = event.pointerType === 'touch' ? 0 : dy * drag.scale;
+  const dt = Math.max(12, event.timeStamp - drag.time);
+  drag.dx = clamp(yaw * 75 / dt, -.38, .38);
+  drag.dy = clamp(pitch * 75 / dt, -.27, .27);
+  drag.x = event.clientX;
+  drag.y = event.clientY;
+  drag.time = event.timeStamp;
+  rotate(yaw, pitch);
+});
+// A browser fling can swallow the first tap after a horizontal swipe.
+// Leave vertical scrolling, taps and two-finger zoom to the browser.
+canvas.addEventListener('touchmove', event => {
+  if (drag?.moved && event.touches.length === 1 && event.cancelable) event.preventDefault();
+}, { passive:false });
+canvas.addEventListener('pointerup', event => {
+  if (drag?.id !== event.pointerId) return;
+  const { moved, time, dx, dy, x, y } = drag;
+  endDrag();
+  if (moved) {
+    if (!paused && event.timeStamp - time < 85 && (dx || dy)) {
+      glide = { yaw:pose.yaw, pitch:pose.pitch, dx, dy, start:clock };
+      schedule();
+    }
+    return;
+  }
+  if (Math.hypot(event.clientX - x, event.clientY - y) >= 6) return;
+  const rect = canvas.getBoundingClientRect();
+  const id = renderer.pick(event.clientX - rect.left, event.clientY - rect.top);
+  if (links.has(id)) {
+    canvas.focus({ preventScroll:true });
+    location.hash = id;
+  }
+});
+for (const type of ['pointercancel', 'lostpointercapture']) {
+  canvas.addEventListener(type, event => { if (drag?.id === event.pointerId) endDrag(); });
+}
+canvas.addEventListener('keydown', event => {
+  if (!renderer || suspended || event.altKey || event.metaKey || event.ctrlKey) return;
+  const step = Math.PI / 12;
+  const turn = { ArrowLeft:[-step,0], ArrowRight:[step,0], ArrowUp:[0,-step], ArrowDown:[0,step] }[event.key];
+  if (turn) rotate(...turn);
+  else if (event.key === 'Home') restoreFront();
+  else if (event.key === ' ') { if (!event.repeat) pause.click(); }
+  else return;
+  event.preventDefault();
+});
+
+function syncDialogs() {
+  suspended = document.hidden || !!document.querySelector('dialog[open]');
+  if (suspended) {
+    clearPending();
+    endDrag();
+    stopFrame();
+  } else {
+    if (renderer && !body.classList.contains('live')) dirty = true;
+    schedule();
+  }
+}
+const dialogs = new MutationObserver(syncDialogs);
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialogs.observe(dialog, { attributeFilter:['open'] });
+}
+document.addEventListener('visibilitychange', syncDialogs);
+window.addEventListener('resize', invalidate);
+
+function fallback(error) {
+  stopFrame();
+  endDrag();
+  renderer?.dispose?.();
+  renderer = flight = fit = glide = glint = null;
+  body.classList.remove('live');
+  body.classList.add('still');
+  pause.hidden = true;
+  canvas.tabIndex = -1;
+  saved = { ...front };
+  orbited = displaced = false;
+  if (near) loadSurfacePoster();
+  Object.assign(pose, front, { zoom:Number(near) });
+  updateTools();
+  paint();
+  window.planetReady = true;
+  if (error) console.warn('정지 화면으로 전환합니다.', error);
+}
+async function start() {
+  if (reduced.matches || contextLost) return fallback();
+  if (loading || renderer) return;
+  loading = true;
+  body.classList.remove('still');
+  pause.hidden = false;
+  try {
+    const {create} = await import('./planet/world.js');
+    if (reduced.matches || contextLost) return fallback();
+    renderer=await create(canvas);
+    if (reduced.matches || contextLost) return fallback();
+    if (near && active) Object.assign(pose, closeUp());
+    paint();
+    window.planetReady = true;
+  } catch (error) {
+    fallback(error);
+  } finally {
+    loading = false;
+  }
+}
+canvas.addEventListener('webglcontextlost', () => {
+  contextLost = true;
+  fallback();
+});
+reduced.addEventListener('change', start);
+paint();
+start().then(() => { if (capture) window.planetFrame = frame; });

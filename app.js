@@ -309,24 +309,19 @@
   const link = (url, label) =>
     `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 
-  $("#project-links").innerHTML = DATA.projects.map(p => `
-    <a href="#${esc(p.id)}" class="project" aria-haspopup="dialog">
-      <div class="blueprint">
-        <span class="index">PROJECT ${esc(p.num)}</span>
-        <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-        ${p.icon ? `<img src="${esc(p.icon)}" alt="">` : window.portfolioFigures[p.figure]}
-        <div class="preview"><span>${esc(p.context)}</span><strong>${esc(p.metric)}</strong></div>
-      </div>
-      <img class="project-icon" src="${esc(p.icon || (p.figure === "ring" ? "./two-views/neumann.svg" : "./two-views/hal-forge.svg"))}" width="40" height="40" alt="">
-      <div class="caption">
-        <h2><span class="number">${esc(p.num)}</span>${esc(p.name)}</h2>
+  $("#project-links").innerHTML = DATA.projects.map(p => {
+    const brown = p.id === "project-3";
+    const metric = brown ? `반례 ${p.metric.replace(" / ", "건 중 ")}건` : p.metric;
+    return `<a href="#${esc(p.id)}" class="project" data-project="${esc(p.id)}" aria-haspopup="dialog">
+      <h2><span class="number">${esc(p.num)}</span>${esc(p.name)}
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 12h18m-7-7 7 7-7 7"/></svg>
+      </h2>
+      <div class="facts" aria-hidden="true"><div>
         <p>${esc(p.summary)}</p>
-        <div class="metric"><span>${esc(p.context)}</span><strong>${esc(p.metric)}</strong></div>
-        <span class="arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg>
-        </span>
-      </div>
-    </a>`).join("");
+        <div class="metric"><span>${brown ? "v0.5.1 " : ""}${esc(p.context)}</span><strong>${esc(metric)}</strong></div>
+      </div></div>
+    </a>`;
+  }).join("");
 
   function team() {
     const roles = DATA.hero.roles.map(role => {
@@ -433,6 +428,7 @@
     return `<h3>구현 사례와 소스 코드</h3>
       <div class="case-list">${p.points.map((pt,i) => `
         <div class="case">
+          <button class="code" data-code="${i}" aria-haspopup="dialog" aria-label="${esc(pt.cardTitle)} 코드 보기">코드 보기</button>
           <details>
             <summary><span class="mono">0${i+1}</span><span>${esc(pt.cardTitle)}<small>${esc(pt.highlights[0])}</small></span></summary>
             <div class="case-body">
@@ -447,7 +443,6 @@
               </div>
             </div>
           </details>
-          <button class="code" data-code="${i}" aria-haspopup="dialog" aria-label="${esc(pt.cardTitle)} 코드 보기">코드 보기</button>
         </div>`).join("")}</div>
       <div class="meta">${p.meta[0].url ? link(p.meta[0].url, "GitHub 저장소") : esc(p.meta[0].text)}
         ${p.meta[1].url ? link(p.meta[1].url, p.meta[1].text) : `<span>${esc(p.meta[1].text)}</span>`}</div>`;
@@ -460,7 +455,7 @@
     scrollToItem(item, item.querySelector("summary"));
   }
 
-  function showCode(i) {
+  function showCode(i, push = true) {
     const pt = project.points[i];
     $("#source-label").textContent = project.name + " / PYTHON";
     $("#source-title").textContent = pt.cardTitle;
@@ -471,6 +466,7 @@
       pt.codes.map((file,index) => `<div data-cfile-panel="${index}" ${index ? "hidden" : ""}>
         ${renderSingleCodePanel(file)}</div>`).join("");
     bindCodePanelEvents(files);
+    if (push) history.pushState({ code:i }, "", location.href);
     source.showModal();
     files.scrollTop = 0;
   }
@@ -478,7 +474,7 @@
   function scrollToItem(item, focus) {
     focus?.focus({preventScroll:true});
     const top = item.getBoundingClientRect().top - content.getBoundingClientRect().top + content.scrollTop;
-    content.scrollTo({top: top - 16, behavior: reducedMotion.matches ? "instant" : "smooth"});
+    content.scrollTo({top: top - 16, behavior: reducedMotion.matches || window.CAPTURE ? "instant" : "smooth"});
   }
 
   function updateChapter() {
@@ -586,6 +582,7 @@
     if (!detail.open) detail.showModal();
     content.scrollTop = 0;
     updateChapter();
+    if (project && Number.isInteger(history.state?.code)) showCode(history.state.code, false);
   }
   for (const dialog of [detail,source]) {
     dialog.querySelector(".close").addEventListener("click", () => dialog.close());
@@ -593,12 +590,21 @@
       if (e.target === dialog) dialog.close();
     });
   }
-  detail.addEventListener("close", () => {
-    if (!detail.open && (project || location.hash === "#team")) {
+  // Native close events run later, sometimes after the next link was activated.
+  // Clear only the fragment belonging to the reader that just closed.
+  new MutationObserver(() => {
+    if (!detail.open && location.hash === `#${project?.id ?? "team"}`) {
       history.replaceState(null, "", location.pathname + location.search);
     }
+  }).observe(detail, {attributeFilter:["open"]});
+  source.addEventListener("close", () => {
+    if (!source.open && detail.open && Number.isInteger(history.state?.code)) history.back();
+  });
+  window.addEventListener("popstate", event => {
+    if (!detail.open || !project || location.hash !== `#${project.id}`) return;
+    if (Number.isInteger(event.state?.code)) showCode(event.state.code, false);
+    else if (source.open) source.close();
   });
   window.addEventListener("hashchange", route);
   route();
 })();
-
