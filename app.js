@@ -314,10 +314,10 @@
       <div class="blueprint">
         <span class="index">PROJECT ${esc(p.num)}</span>
         <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-        ${window.portfolioFigures[p.figure]}
+        ${p.icon ? `<img src="${esc(p.icon)}" alt="">` : window.portfolioFigures[p.figure]}
         <div class="preview"><span>${esc(p.context)}</span><strong>${esc(p.metric)}</strong></div>
       </div>
-      <img class="project-icon" src="./two-views/${p.figure === "ring" ? "neumann" : "hal-forge"}.svg" width="40" height="40" alt="">
+      <img class="project-icon" src="${esc(p.icon || (p.figure === "ring" ? "./two-views/neumann.svg" : "./two-views/hal-forge.svg"))}" width="40" height="40" alt="">
       <div class="caption">
         <h2><span class="number">${esc(p.num)}</span>${esc(p.name)}</h2>
         <p>${esc(p.summary)}</p>
@@ -340,7 +340,9 @@
 
   function chart(p) {
     const abs = p.id === "project-1";
-    const graphic = abs
+    const graphic = p.chartNote
+      ? `<strong>${esc(p.metric)}</strong><span>${esc(p.chartNote)}</span>`
+      : abs
       ? `<strong>+22.9<span>%p</span></strong>
          ${p.points[0].evidence[0].items[0].bars.map(bar => `
            <span class="bar-line"><span>${esc(bar.name)}</span>
@@ -448,7 +450,7 @@
           <button class="code" data-code="${i}" aria-haspopup="dialog" aria-label="${esc(pt.cardTitle)} 코드 보기">코드 보기</button>
         </div>`).join("")}</div>
       <div class="meta">${p.meta[0].url ? link(p.meta[0].url, "GitHub 저장소") : esc(p.meta[0].text)}
-        <span>${esc(p.meta[1].text)}</span></div>`;
+        ${p.meta[1].url ? link(p.meta[1].url, p.meta[1].text) : `<span>${esc(p.meta[1].text)}</span>`}</div>`;
   }
 
   function showCase(i) {

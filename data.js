@@ -5,20 +5,23 @@
    - Layer 3 (2차 코드 팝업) : 구현 사례별 원문 코드 발췌
    ========================================================================== */
 
+const brownRepo = "https://github.com/lukeyoon071016-wq/Workspace-for-SySj";
+const brownSource = `${brownRepo}/blob/f0bd831e0e5f844e01687ec01fde426a04e74310/product_v05`;
+
 window.PORTFOLIO_DATA = {
   siteUrl: "https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/",
 
   hero: {
-    lead: "두 프로젝트에서 사람은 문제를 정의하고 검증 기준을 세웁니다. AI 코딩 에이전트와 함께 구현하고, 결과를 독립적으로 검증합니다.",
+    lead: "세 프로젝트에서 사람은 문제를 정의하고 검증 기준을 세웁니다. AI 코딩 에이전트와 함께 구현하고, 결과를 독립적으로 검증합니다.",
     roles: [
-      { label: "윤서준", text: "프로젝트 창안·문제 정의·연구 가설·핵심 아키텍처 원칙·설계 판단·검증 기준 및 방향 전환 주도" },
+      { label: "윤서준", text: "HAL Forge·NEUMANN 제작, BROWN 공동 제작. 프로젝트 창안·문제 정의·연구 가설·핵심 아키텍처 원칙·설계 판단·검증 기준 및 방향 전환 주도" },
       { label: "AI 코딩 에이전트", text: "명세 구체화, 구현과 리팩터링, 테스트와 오류 수정, 실험 및 문서화 협업" },
-      { label: "서윤", text: "포트폴리오 기획 및 웹사이트 제작" }
+      { label: "서윤", text: "포트폴리오 기획 및 웹사이트 제작, BROWN 공동 제작" }
     ]
   },
 
   footer: {
-    copy: "다음 목표는 NEUMANN을 저사양 로컬 기기에서, HAL Forge를 실제 기업 환경에서 검증하는 것입니다.",
+    copy: "다음 목표는 NEUMANN을 저사양 기기에서, HAL Forge를 기업 현장에서 검증하고, BROWN으로 기존 작업 기록을 활용해 새 로봇의 시연 횟수를 줄일 수 있는지 확인하는 것입니다.",
     links: [
       { label: "윤서준 (Seojun Yoon) GitHub", value: "github.com/yoonsj0305 ↗", url: "https://github.com/yoonsj0305" },
       { label: "서윤 (Seo yoon) GitHub", value: "github.com/lukeyoon071016-wq ↗", url: "https://github.com/lukeyoon071016-wq" },
@@ -908,6 +911,90 @@ def test_ledger_refactor_preserves_legacy_hash_bytes_and_rejects_tampering():
     assert not state.verify_ledger()`
             }
           ]
+        }
+      ]
+    },
+
+    /* PROJECT 03 — BROWN */
+    {
+      id: "project-3",
+      num: "03",
+      label: "03 / 물리 AI · 로봇 데이터 검증",
+      name: "BROWN",
+      icon: "./brown.svg",
+      summary: "로봇의 작업 기록을 AI 학습용 데이터로 변환하고 검증하는 도구",
+      question: "로봇이 어제 한 작업을 내일의 AI가 배울 수 있을까?",
+      what: "로봇이 물건을 집을 때 남기는 기록은 기종마다 다릅니다. Brown Workbench는 센서가 읽은 값과 로봇에 내린 명령을 구분해 공통 형식으로 정리하고, 변환 과정에서 달라진 값이 없는지 확인합니다.",
+      finding: "751행짜리 작업 기록에서 첫 번째 명령만 0.25라디안 바꿔도 이전 버전은 그대로 통과시켰습니다. v0.5.1은 원본을 다시 읽어 이 차이를 찾아냅니다.",
+      metric: "11 / 11",
+      context: "학습용 내보내기 오류 차단",
+      chartNote: "기존 반례 5건과 추가 반례 6건 모두 차단",
+      storyTitle: "연구의 출발점과 가설",
+      storyCards: [
+        { badge: "창안 동기", body: "작업을 새로 시연하기 전에, 이미 쌓인 산업 현장의 기록에서 무엇을 배울 수 있는지 알아보고자 했습니다." },
+        { badge: "기록의 해석", body: "물체에 적힌 무게와 그리퍼가 실제로 느낀 힘은 다릅니다. 측정값과 사람이 붙인 설명을 구분해야 AI가 잘못된 신호를 배우지 않습니다." },
+        { badge: "연구 가설", body: "작업 기록을 원본까지 추적할 수 있고 서로 비교 가능한 구간을 가려낸다면, 다른 로봇을 훈련할 때 필요한 새 시연을 줄일 수 있을지 검증합니다." },
+        { badge: "공동 제작", body: "윤서준 · 서윤" }
+      ],
+      stepsTitle: "원본 기록에서 학습용 파일까지",
+      stepsHint: "NAD 로봇의 작업 기록 한 건을 따라가며 각 단계를 선택해 보세요.",
+      diagram: [["eye","원본 확인"],["layers","형식 통일"],["nodes","출처 연결"],["loop","재변환"],["check","대조"],["branch","내보내기"]],
+      steps: [
+        { title: "원본 확인", desc: "등록된 파일과 실제 기록이 같은지 확인하고 로봇 기종과 작업 종류를 읽습니다." },
+        { title: "형식 통일", desc: "시각, 관측값, 명령을 나눕니다. 각 값에 단위와 좌표계, 측정값의 유효 여부를 함께 기록합니다." },
+        { title: "출처 연결", desc: "변환된 값이 원본 파일의 몇 번째 줄에서 왔는지 남기고 학습용과 평가용 구분을 유지합니다." },
+        { title: "재변환", desc: "등록된 원본 CSV를 다시 읽어 같은 규칙으로 비교 기준을 만듭니다." },
+        { title: "대조", desc: "행 수와 순서, 단위, 관측값과 명령을 비교합니다. 일부 행만 남긴 기록도 여기서 걸러냅니다." },
+        { title: "내보내기", desc: "검증을 통과한 기록만 지도학습용 ZIP에 넣습니다. 검증 이후 파일이 바뀌면 이전 승인을 인정하지 않습니다." }
+      ],
+      experimentSummary: {
+        title: "정상 기록은 보존하고, 바뀐 기록은 걸러냈을까?",
+        note: "v0.5.1에서 실제 OMX 로봇의 집기·옮기기 기록을 복사한 뒤, 복사본에만 오류를 넣어 시험했습니다.",
+        rows: [
+          { cells: ["정상 기록", "751행", "독립적으로 읽은 원본의 관측값·명령과 전수 대조하고 전체 행을 내보냈습니다."] },
+          { cells: ["기존 오류", "5 / 5 차단", "명령 변경, 출처 행 번호 변경, 단위 오타·누락, 잘린 기록을 이전 버전은 모두 허용했습니다."] },
+          { cells: ["추가 오류", "6 / 6 차단", "시간 이동, 유효 표시 변경, 필드 재배열, 주석을 실측값으로 변경하는 등 여섯 가지를 더 시험했습니다."] }
+        ]
+      },
+      scope: "이 시험은 변환된 기록이 원본과 일치하는지 확인합니다. 서로 다른 로봇이 같은 물체를 같은 힘으로 잡았는지, 기존 기록으로 새 로봇의 시연 횟수를 줄일 수 있는지는 아직 입증하지 못했습니다.",
+      meta: [{ url: brownRepo }, { text: "v0.5.1 검증 보고서 ↗", url: `${brownSource}/INTEGRITY_RESULTS.md` }],
+      points: [
+        {
+          cardTitle: "바뀐 명령 한 개를 찾는 방법",
+          highlights: ["원본을 다시 변환해 값과 단위를 대조합니다."],
+          problem: "첫 명령의 각도를 바꿔도 파일 형식과 행 수는 멀쩡합니다. 형식 검사만으로는 이 오류를 찾을 수 없습니다.",
+          solutions: [{ title: "원본에서 비교 기준 만들기", body: "원본에서 다시 만든 배열과 제출된 배열을 비교합니다. 단위와 필드 구성이 같아도 값 하나가 다르면 내보내기를 중단합니다." }],
+          evidence: [],
+          scopeNote: "등록된 NAD 원본을 재변환하는 경로의 검사입니다.",
+          codes: [{
+            title: "재변환 결과 대조", path: "product_v05/qualification.py", startLine: 82,
+            repoUrl: `${brownSource}/qualification.py#L82-L87`,
+            explain: "항목 구성, 배열 크기, 자료형, 실제 값을 차례대로 비교합니다.",
+            code: ` if m["channels"]!=expected_channels:raise ValueError("replay channel semantics/unit/fields mismatch")
+ if set(a)!=set(expected):raise ValueError("replay array keys mismatch")
+ for k,v in expected.items():
+  w=np.asarray(a[k])
+  if w.shape!=v.shape or w.dtype!=v.dtype or not np.array_equal(w,v,equal_nan=True):
+   raise ValueError("replay mismatch: "+k)`
+          }]
+        },
+        {
+          cardTitle: "검증이 끝난 파일이 바뀌었다면",
+          highlights: ["이전 승인 기록이 지금도 유효한지 확인합니다."],
+          problem: "파일을 한 번 승인한 뒤 덮어쓰면, 같은 이름 아래에 검증하지 않은 내용이 남을 수 있습니다.",
+          solutions: [{ title: "승인 당시의 조건과 대조", body: "파일 내용과 원본 목록, 변환 코드의 지문을 승인 시점과 비교합니다. 하나라도 달라지면 다시 검증해야 합니다." }],
+          evidence: [],
+          scopeNote: "승인 시점 이후의 변경을 확인합니다. 센서 자체의 정확도는 별도로 검증해야 합니다.",
+          codes: [{
+            title: "승인 기록 유효성 확인", path: "product_v05/qualification.py", startLine: 55,
+            repoUrl: `${brownSource}/qualification.py#L55-L59`,
+            explain: "검증 버전과 세 가지 지문이 일치하고 원본 재변환을 통과한 기록만 인정합니다.",
+            code: `def proof_current(proof,artifact):
+ if not isinstance(proof,dict):return False
+ return (proof.get("version")==VERSION and proof.get("artifact_sha256")==artifact and
+         proof.get("registry_sha256")==registry()[1] and proof.get("converter_sha256")==converter()[1] and
+         proof.get("qualification")=="verified_replay")`
+          }]
         }
       ]
     }
