@@ -6317,6 +6317,28 @@ export async function create(canvas,options={}){
   scene.add(model);
   let W=1,H=1,record=null;
   view.debug.onShaderError=(g,program,v,f)=>{throw Error(g.getProgramInfoLog(program)+' '+g.getShaderInfoLog(f))};
+  // A manual turn is around a screen-space axis. Keep the complete rotation
+  // through a pole crossing, inertia and the trip back from the close-up.
+  function orientation({spin,yaw=0,pitch=0}) {
+    const q=new THREE.Quaternion();
+    return spin ? q.fromArray(spin) : q.setFromEuler(new THREE.Euler(pitch,yaw,0,'XYZ'));
+  }
+  function turn(pose,dx,dy) {
+    const angle=Math.hypot(dx,dy);
+    const q=orientation(pose);
+    if(angle){
+      const axis=new THREE.Vector3(dy/angle,dx/angle,0);
+      q.premultiply(new THREE.Quaternion().setFromAxisAngle(axis,angle)).normalize();
+    }
+    return {spin:q.toArray(),yaw:pose.yaw+dx,pitch:pose.pitch+dy};
+  }
+  function between(from,to,t) {
+    return orientation(from).slerp(orientation(to),t).toArray();
+  }
+  function facing(pose,aim) {
+    return new THREE.Vector3(0,0,1).applyQuaternion(orientation(aim).invert())
+      .applyQuaternion(orientation(pose)).z;
+  }
   function draw(state) {
     const {yaw=0,pitch=0,active=null,width,height,cx,cy,diameter,
       ratio=Math.min(devicePixelRatio||1,lite?1.5:1.75),mode='all',mask=0}=state;
@@ -6330,7 +6352,8 @@ export async function create(canvas,options={}){
     camera.projectionMatrix.elements[8]=1-2*cx/W;
     camera.projectionMatrix.elements[9]=2*cy/H-1;
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-    model.rotation.set(pitch,yaw,0,'XYZ');
+    if(state.spin)model.quaternion.fromArray(state.spin);
+    else model.rotation.set(pitch,yaw,0,'XYZ');
     outside.visible=mode!=='origin';inside.visible=mode!=='shell';
     const strength=state.emphasis??(active?1:0);
     for(const [id,uniform] of materials)uniform.value=id===active?strength:0;
@@ -6350,5 +6373,5 @@ export async function create(canvas,options={}){
     model.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});
     view.dispose();
   }
-  return {draw,pick,aim,dispose,lite,stats:()=>({...view.info.render})};
+  return {draw,pick,aim,turn,between,facing,dispose,lite,stats:()=>({...view.info.render})};
 }

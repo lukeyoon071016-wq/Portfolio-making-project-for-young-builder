@@ -12,10 +12,9 @@ const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
 const mix = (a, b, t) => a + (b - a) * t;
 const ease = t => t * t * (3 - 2 * t);
 const shortest = radians => Math.atan2(Math.sin(radians), Math.cos(radians));
-const limit = Math.PI / 2;
 
 // nx and ny locate the origin inside the close-up frame, independently of orientation.
-const front = { yaw:0, pitch:0, zoom:0, orbit:0, nx:.30, ny:.30 };
+const front = { yaw:0, pitch:0, spin:null, zoom:0, orbit:0, nx:.30, ny:.30 };
 const pose = { ...front };
 let saved = { ...front };
 let active = null, near = false, orbited = false, displaced = false;
@@ -24,7 +23,7 @@ let paused = false, suspended = document.hidden || !!document.querySelector('dia
 let request = 0, dirty = false, clock = 0, last = 0, previousZoom = -1, latest;
 let contextLost = false;
 window.planetReady = false;
-window.planetState = () => ({ ...latest });
+window.planetState = () => ({ ...latest, spin:latest?.spin?.slice() ?? null });
 body.classList.toggle('capture', capture);
 
 function layout() {
@@ -48,7 +47,7 @@ function layout() {
   const targetX = phone ? (nx + .01) * width : width - side + nx * side;
   const targetY = phone ? ny * height : (height - side) / 2 + ny * side;
   return {
-    yaw, pitch, zoom, orbit, active, time:clock / 1000, width, height,
+    yaw, pitch, spin:pose.spin, zoom, orbit, active, time:clock / 1000, width, height,
     cx:mix(x, targetX, zoom), cy:mix(y, targetY, zoom),
     diameter:mix(mix(base, fitSize, orbit), side * (phone ? 1.76 : 2.62), zoom),
     emphasis:active ? glint?.value ?? .32 : 0
@@ -60,6 +59,13 @@ function paint() {
   latest = layout();
   if (!renderer || suspended || !latest.width || !latest.height) return;
   try {
+    // The canvas can span the page. Only the visible globe owns single-finger
+    // drags, so swiping its empty margins still scrolls the document.
+    const clip=`circle(${latest.diameter/2+6}px at ${latest.cx}px ${latest.cy}px)`;
+    if (canvas._clip !== clip) {
+      canvas.style.setProperty('--globe', clip);
+      canvas._clip = clip;
+    }
     renderer.draw(latest);
     if (!body.classList.contains('live')) {
       body.classList.add('live');
@@ -90,7 +96,7 @@ function travel(to, duration, approach = false) {
   if (!renderer || paused || duration <= 0) {
     Object.assign(pose, to);
   } else {
-    const arc = !active && pose.yaw === 0 && pose.pitch === 0 && to.yaw === 0 && to.pitch === 0
+    const arc = !active && !pose.spin && !to.spin && pose.yaw === 0 && pose.pitch === 0 && to.yaw === 0 && to.pitch === 0
       && Math.abs(pose.zoom - to.zoom) === 1;
     flight = { from:{ ...pose }, to, duration, start:clock, approach, arc };
   }
@@ -104,7 +110,8 @@ function advance() {
     const amount = ease(t);
     const turn = approach ? ease(clamp((t - .22) / .78)) : amount;
     for (const key of Object.keys(to)) {
-      if (key === 'yaw') pose.yaw = from.yaw + shortest(to.yaw - from.yaw) * turn;
+      if (key === 'spin') pose.spin = from.spin || to.spin ? renderer.between(from,to,turn) : null;
+      else if (key === 'yaw') pose.yaw = from.yaw + shortest(to.yaw - from.yaw) * turn;
       else pose[key] = mix(from[key], to[key], key === 'pitch' ? turn : amount);
     }
     if (flight.arc) {
@@ -125,8 +132,7 @@ function advance() {
   if (glide) {
     const t = clamp((clock - glide.start) / 240);
     const f = 1 - (1 - t) ** 3;
-    pose.yaw = glide.yaw + glide.dx * f;
-    pose.pitch = clamp(glide.pitch + glide.dy * f, -limit, limit);
+    Object.assign(pose,renderer.turn(glide.from,glide.dx*f,glide.dy*f));
     if (t === 1) glide = null;
   }
   if (glint) {
@@ -192,8 +198,7 @@ function select(id, start = clock) {
     travel(closeUp(), 550);
   } else if (orbited && renderer) {
     const aim = renderer.aim(id);
-    const facing = Math.sin(pose.pitch) * Math.sin(aim.pitch)
-      + Math.cos(pose.pitch) * Math.cos(aim.pitch) * Math.cos(pose.yaw - aim.yaw);
+    const facing = renderer.facing(pose,aim);
     if (facing < .35 || flight || glide) {
       travel({ ...front, orbit:1, yaw:aim.yaw, pitch:aim.pitch }, 550);
     } else invalidate();
@@ -296,15 +301,14 @@ function rotate(dx, dy) {
   if (flight) {
     // Manual interaction takes over at the current angle. Let the change in
     // distance finish, unless motion has explicitly been stopped.
-    const { yaw, pitch, ...distance } = flight.to;
+    const { yaw, pitch, spin, ...distance } = flight.to;
     flight.arc = false;
     if (paused) Object.assign(pose, distance);
     else flight.to = distance;
     if (paused || !Object.keys(distance).length) flight = null;
   }
   glide = null;
-  pose.yaw += dx;
-  pose.pitch = clamp(pose.pitch + dy, -limit, limit);
+  Object.assign(pose,renderer.turn(pose,dx,dy));
   if (!near && pose.orbit < 1) {
     if (flight) delete flight.to.orbit;
     if (paused) {
@@ -329,20 +333,21 @@ canvas.addEventListener('pointerdown', event => {
   clearPending();
   glide = null;
   if (event.isTrusted) canvas.setPointerCapture(event.pointerId);
+  const touch = event.pointerType === 'touch';
+  const span = touch ? Math.min(latest.diameter,rect.width) * .78 : latest.diameter * .87;
   drag = { id:event.pointerId, x:event.clientX, y:event.clientY, time:event.timeStamp,
-    scale:Math.PI / (latest.diameter * .87), moved:false };
+    scale:Math.PI / span, moved:false };
 });
 canvas.addEventListener('pointermove', event => {
   if (drag?.id !== event.pointerId) return;
   const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
   if (!drag.moved) {
     if (Math.hypot(dx, dy) < 6) return;
-    if (event.pointerType === 'touch' && Math.abs(dy) >= Math.abs(dx)) return endDrag();
     drag.moved = true;
     canvas.classList.add('dragging');
   }
   const yaw = dx * drag.scale;
-  const pitch = event.pointerType === 'touch' ? 0 : dy * drag.scale;
+  const pitch = dy * drag.scale;
   const dt = Math.max(12, event.timeStamp - drag.time);
   drag.dx = clamp(yaw * 75 / dt, -.38, .38);
   drag.dy = clamp(pitch * 75 / dt, -.27, .27);
@@ -351,18 +356,18 @@ canvas.addEventListener('pointermove', event => {
   drag.time = event.timeStamp;
   rotate(yaw, pitch);
 });
-// A browser fling can swallow the first tap after a horizontal swipe.
-// Leave vertical scrolling, taps and two-finger zoom to the browser.
-canvas.addEventListener('touchmove', event => {
-  if (drag?.moved && event.touches.length === 1 && event.cancelable) event.preventDefault();
-}, { passive:false });
+// A second finger hands control back to native pinch zoom, even when it
+// lands outside the clipped globe.
+document.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'touch' && !event.isPrimary) endDrag();
+}, true);
 canvas.addEventListener('pointerup', event => {
   if (drag?.id !== event.pointerId) return;
   const { moved, time, dx, dy, x, y } = drag;
   endDrag();
   if (moved) {
     if (!paused && event.timeStamp - time < 85 && (dx || dy)) {
-      glide = { yaw:pose.yaw, pitch:pose.pitch, dx, dy, start:clock };
+      glide = { from:{...pose}, dx, dy, start:clock };
       schedule();
     }
     return;
@@ -371,7 +376,7 @@ canvas.addEventListener('pointerup', event => {
   const rect = canvas.getBoundingClientRect();
   const id = renderer.pick(event.clientX - rect.left, event.clientY - rect.top);
   if (links.has(id)) {
-    canvas.focus({ preventScroll:true });
+    if (event.pointerType !== 'touch') canvas.focus({ preventScroll:true });
     location.hash = id;
   }
 });
@@ -432,7 +437,7 @@ async function start() {
   body.classList.remove('still');
   pause.hidden = false;
   try {
-    const {create} = await import('./planet/world.js');
+    const {create} = await import('./planet/world.js?v=orbit10');
     if (reduced.matches || contextLost) return fallback();
     renderer=await create(canvas);
     if (reduced.matches || contextLost) return fallback();

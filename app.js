@@ -103,12 +103,6 @@
     }
 
     if (ev.type === "timeline") {
-      const badgeTone = (s) => {
-        if (s === "fail") return "background:#fee2e2;color:#b91c1c;";
-        if (s === "fix") return "background:#dbeafe;color:#1d4ed8;";
-        if (s === "pass") return "background:#dcfce7;color:#15803d;";
-        return "background:#fef3c7;color:#b45309;";
-      };
       const items = ev.items
         .map(
           (it) => `
@@ -118,7 +112,7 @@
               <div class="sasha-title">${esc(it.title)}</div>
               <div class="sasha-desc">${esc(it.desc)}</div>
             </div>
-            <span class="status-badge" style="${badgeTone(it.state)}">${esc(it.badge)}</span>
+            <span class="status-badge" data-state="${esc(it.state)}">${esc(it.badge)}</span>
           </div>`
         )
         .join("");
@@ -301,8 +295,19 @@
   const content = $("#content");
   const sections = $("#sections");
   const source = $("#source");
+  const globe = $(".globe-mark");
+  globe.addEventListener("load", () => { globe.hidden = false; });
+  globe.addEventListener("error", () => { globe.hidden = true; });
   const chapters = ["개요", "설계 구조", "검증 결과", "사례·코드"];
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const onScroll = () => document.body.classList.toggle("scrolled", window.scrollY > 1);
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("pageshow", onScroll);
+  onScroll();
+  document.addEventListener("keydown", e => {
+    if (e.key === "Tab" || e.key.startsWith("Arrow")) document.body.classList.add("keyboard");
+  }, true);
+  document.addEventListener("pointerdown", () => document.body.classList.remove("keyboard"), true);
   let project;
   let observer;
 
@@ -570,9 +575,13 @@
       return;
     }
     detail.classList.toggle("reader", Boolean(project));
+    const poster = $(".hero-poster img");
+    if (!globe.hasAttribute("src") && (!poster.complete || poster.naturalWidth)) {
+      globe.src = poster.currentSrc || poster.src;
+    }
     sections.hidden = !project;
     $("#category").textContent = project ? project.label : "CREDITS";
-    $("#detail-heading").textContent = project ? project.name : "만든 사람들-역할";
+    $("#detail-heading").textContent = project ? project.name : "만든 사람들";
     if (project) {
       renderReader();
     } else {
