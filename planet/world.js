@@ -6127,12 +6127,24 @@ return {GLTFLoader:GLTFLoader};
 const vs=`
 varying vec3 P,N,localP;
 varying vec2 layer;
+#ifdef STAMP
+uniform vec3 stampRight,stampUp,stampCenter;
+uniform float stampHeight;
+varying vec2 engraving;
+varying float keyLight;
+#endif
 void main(){
   localP=position;
   vec4 world=modelMatrix*vec4(position,1.);
   P=world.xyz;
   N=mat3(modelMatrix)*normal;
   layer=uv;
+  #ifdef STAMP
+    vec3 delta=position-stampCenter;
+    engraving=.5+vec2(dot(delta,stampRight),dot(delta,stampUp))/stampHeight;
+    vec3 axis=mat3(modelMatrix)*stampCenter;
+    keyLight=smoothstep(.38,.69,-axis.x)*smoothstep(-.13,.21,axis.y);
+  #endif
   gl_Position=projectionMatrix*viewMatrix*world;
 }`;
 
@@ -6144,6 +6156,28 @@ varying vec2 layer;
 uniform int kind;
 uniform int pass;
 uniform float id; uniform float chosen;
+#ifdef STAMP
+uniform sampler2D stampMap;
+varying vec2 engraving;
+varying float keyLight;
+vec3 engrave(vec3 base,vec3 n,vec3 v){
+  vec3 masks=texture2D(stampMap,engraving,-.48).rgb;
+  // Coarse mip levels share their border texels with the lettering. Never
+  // stretch that border down the rest of the continent on small screens.
+  if(any(greaterThan(abs(engraving-.5),vec2(.49))))return base;
+  float edge=masks.g;
+  float bevel=max(0.,masks.b-edge);
+  // Dark cuts on the lit side, satin silver in the shade. The entire die
+  // takes the same light so that individual letters never flash on a turn.
+  float band=engraving.y-.22*engraving.x;
+  float polish=.73+.13*engraving.y+.09*base.g+.13*smoothstep(.25,.48,band);
+  vec3 filled=mix(vec3(.98,.99,1.)*polish,vec3(.055,.061,.072)+.055*base,keyLight);
+  vec3 cut=mix(base,vec3(.96,.95,.9),bevel*.73);
+  cut=mix(cut,vec3(.015,.017,.021),edge*(.80-.56*keyLight));
+  cut=mix(cut,filled,masks.r);
+  return mix(base,cut,smoothstep(.04,.31,dot(n,v)));
+}
+#endif
 float sat(float x){return clamp(x,0.,1.);}
 float sq(float x){return x*x;}
 float g(float x,float mu,float sd){return exp(-sq((x-mu)/sd));}
@@ -6253,6 +6287,9 @@ void main(){
     c=ribbon(n,v);
   }else if(layer.x<.00001){
     c=plate(n,v); c+=vec3(.125,.122,.116)*chosen*(.34+.66*g(n.y+.22*n.x,.17,.39));
+    #ifdef STAMP
+      c=engrave(c,n,v);
+    #endif
   }else{
     c=wall(n,v,fn,layer.x);
     c*=smoothstep(-.23,.12,P.z);
@@ -6260,11 +6297,12 @@ void main(){
   gl_FragColor=vec4(clamp(c,0.,1.),1.);
 }`;
 
-// [shell node, target vector, project id]. A null entry is never selectable.
+// [shell node, camera target, project id, optional stamp on the outer face].
+// Keep the lettering independent of the framing for each close-up.
 const regions=[
-  ['land-01',[-.628,.293,.72],'project-1'],
-  ['land-02',[.511,.239,.824],'project-2'],
-  ['land-03',[.034,-.472,.881],'project-3'],
+  ['land-01',[-.628,.293,.72],'project-1',{text:'NEU',at:[-.690,.335,.642],width:1.23}],
+  ['land-02',[.511,.239,.824],'project-2',{text:'HAL',at:[.608,.264,.749],width:1.14}],
+  ['land-03',[.034,-.472,.881],'project-3',{text:'BRN',at:[.070,-.512,.856],width:1.02}],
   ['land-04',[.37,.59,-.73],null],
   ['land-05',[-.39,-.41,-.83],null],
   ['land-06',[-.658,.154,-.737],null],
@@ -6273,6 +6311,44 @@ const regions=[
 ];
 
 // Bundle source. pack.py adds the pinned modules, regions and studio materials.
+// Original three-letter dies. Drawing once at startup keeps the same outlines
+// on phones and offline; no external typeface, overlay or extra draw call.
+const letters={
+  N:'M0 100V0H17L63 70V0H80V100H63L17 30V100Z',
+  E:'M5 0H76V16H23V41H69V57H23V84H76V100H5Z',
+  U:'M0 0H18V61Q18 85 40 85Q62 85 62 61V0H80V61Q80 101 40 101Q0 101 0 61Z',
+  H:'M0 0H18V41H62V0H80V100H62V57H18V100H0Z',
+  A:'M-6 100L31 0H50L87 100H68L60 78H20L12 100ZM26 62H54L40 22Z',
+  L:'M8 0H26V84H79V100H8Z',
+  B:'M1 0H43Q77 0 77 27Q77 42 64 48Q81 54 81 72Q81 100 46 100H1ZM19 15V41H43Q59 41 59 28Q59 15 42 15ZM19 56V85H45Q63 85 63 70Q63 56 44 56Z',
+  R:'M1 100V0H43Q79 0 79 32Q79 55 58 62L84 100H62L39 65H19V100ZM19 16V49H42Q61 49 61 32Q61 16 42 16Z'
+};
+function makeStamp({text,at,width=1}){
+  const die=document.createElement('canvas');
+  die.width=768;die.height=288;
+  const ctx=die.getContext('2d',{alpha:false});
+  ctx.scale(2,2);
+  ctx.globalCompositeOperation='lighter';
+  ctx.lineJoin='round';
+  // Each channel is a separate mask: inlay, cut edge, lower bevel.
+  for(const [i,char] of [...text].entries()){
+    const path=new Path2D(letters[char]);
+    ctx.save();
+    ctx.translate(42+i*110,22);
+    ctx.fillStyle='#f00';ctx.fill(path,'evenodd');
+    ctx.strokeStyle='#0f0';ctx.lineWidth=9;ctx.stroke(path);
+    ctx.translate(0,3);
+    ctx.strokeStyle='#00f';ctx.lineWidth=9;ctx.stroke(path);
+    ctx.restore();
+  }
+  const map=new THREE.CanvasTexture(die);
+  const normal=new THREE.Vector3(...at).normalize();
+  const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),normal);
+  const right=new THREE.Vector3(1,0,0).applyQuaternion(q).multiplyScalar(1/(3.84*width));
+  const up=new THREE.Vector3(0,1,0).applyQuaternion(q).multiplyScalar(1/1.44);
+  return {stampMap:{value:map},stampRight:{value:right},stampUp:{value:up},stampCenter:{value:normal}};
+}
+
 export async function create(canvas,options={}){
   const lite=options.lite??(window.matchMedia('(max-width: 700px)').matches ||
     navigator.connection?.saveData || (navigator.deviceMemory??8)<4);
@@ -6295,22 +6371,24 @@ export async function create(canvas,options={}){
   const ribbon=model.getObjectByName('ribbon');
   const initial=new THREE.Quaternion().copy(ribbon.quaternion);
   const direction=new THREE.Vector3(-.27,.945,.186).normalize();
-  const nodes=new Map(), byProject=new Map();
-  for(const [node,vec,id] of regions) {
+  const nodes=new Map(), byProject=new Map(), stamps=new Map();
+  for(const [node,vec,id,stamp] of regions) {
     if(!id)continue;
     nodes.set(node,id);
+    if(stamp && options.lettering!==false)stamps.set(node,makeStamp(stamp));
     const v=new THREE.Vector3(...vec).normalize();
     byProject.set(id,{yaw:-Math.atan2(v.x,v.z),pitch:Math.asin(v.y)});
   }
-  const pass={value:0},ray=new THREE.Raycaster();
+  const pass={value:0},stampHeight={value:0},ray=new THREE.Raycaster();
   const materials=[];
   let i=0;
   model.traverse(o=>{
     if(!o.isMesh)return;
     const kind=o.name==='pearl'?2:o.name==='ribbon'?1:0;
     o.material.dispose();
-    o.material=new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:fs,uniforms:{
-      kind:{value:kind},id:{value:i++},pass,chosen:{value:0}
+    const stamp=stamps.get(o.name);
+    o.material=new THREE.ShaderMaterial({defines:stamp?{STAMP:1}:{},vertexShader:vs,fragmentShader:fs,uniforms:{
+      kind:{value:kind},id:{value:i++},pass,chosen:{value:0},stampHeight,...stamp
     }});
     if(nodes.has(o.name))materials.push([nodes.get(o.name),o.material.uniforms.chosen]);
   });
@@ -6344,6 +6422,9 @@ export async function create(canvas,options={}){
       ratio=Math.min(devicePixelRatio||1,lite?1.5:1.75),mode='all',mask=0}=state;
     if(!width||!height||!(diameter>0))return;
     W=width;H=height;record=state;
+    // Scale only with the rest frame. A camera move must magnify the cut too.
+    const size=state.restDiameter??diameter;
+    stampHeight.value=Math.min(.074,Math.max(.048,22.5/size));
     const w=Math.max(1,Math.round(W*ratio)),h=Math.max(1,Math.round(H*ratio));
     if(canvas.width!==w||canvas.height!==h)view.setSize(w,h,false);
     camera.aspect=W/H;
@@ -6370,6 +6451,7 @@ export async function create(canvas,options={}){
     return nodes.get(nearest.object.name)??null;
   }
   function dispose(){
+    for(const stamp of stamps.values())stamp.stampMap.value.dispose();
     model.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});
     view.dispose();
   }

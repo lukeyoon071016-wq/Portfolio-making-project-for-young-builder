@@ -11,7 +11,7 @@
   <meta property="og:title" content="윤서준 · 서윤 — NEUMANN, HAL Forge, BROWN">
   <meta property="og:description" content="AI 아키텍처 연구 NEUMANN, 기업 운영체제 HAL Forge, 로봇 작업 기록을 학습용 데이터로 변환하고 검증하는 BROWN을 소개합니다.">
   <meta property="og:url" content="https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/">
-  <meta property="og:image" content="https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/planet/share.jpg">
+  <meta property="og:image" content="https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/planet/share.jpg?v=stamp11">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="NEUMANN, HAL Forge, BROWN — 금속 행성의 깊은 틈 사이로 은빛 나선에 감긴 빛이 보입니다.">
@@ -44,8 +44,8 @@
     <section aria-label="프로젝트">
       <div class="scene">
         <picture class="hero-poster">
-          <source media="(max-width: 800px)" srcset="./planet/hero-mobile.webp">
-          <img src="./planet/hero-wide.webp" alt="은빛 나선에 감긴 빛이 갈라진 금속 행성 한가운데 떠 있습니다." fetchpriority="high">
+          <source media="(max-width: 800px)" srcset="./planet/hero-mobile.webp?v=stamp11">
+          <img src="./planet/hero-wide.webp?v=stamp11" alt="세 대륙에 NEU, HAL, BRN이 새겨진 금속 행성과 중앙의 은빛 나선." fetchpriority="high">
         </picture>
         <template id="surface-poster">
           <picture class="surface-poster">
@@ -53,7 +53,7 @@
             <img src="./planet/surface-wide.webp" alt="금속 절벽 너머로 은빛 띠와 그 안의 빛이 보입니다.">
           </picture>
         </template>
-        <canvas id="world" role="application" tabindex="-1" aria-label="갈라진 금속 행성과 은빛 나선. 드래그하거나 방향키로 자유 회전, Home 키로 정면 복귀, 스페이스바로 동작 정지 또는 재개." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home Space"></canvas>
+        <canvas id="world" role="application" tabindex="-1" aria-label="금속 행성. NEU는 NEUMANN, HAL은 HAL Forge, BRN은 BROWN입니다. 드래그나 방향키로 회전한 뒤 3초가 지나면 복귀합니다. Home 키로 정면 복귀, 스페이스바로 동작 정지 또는 재개." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home Space"></canvas>
       </div>
       <div class="viewer-tools">
         <button id="reset" aria-controls="world" hidden>
@@ -112,6 +112,6 @@
   </dialog>
   <script src="./data.js"></script>
   <script src="./app.js?v=orbit10"></script>
-  <script type="module" src="./scene.js?v=orbit10"></script>
+  <script type="module" src="./scene.js?v=stamp11"></script>
 </body>
 </html>

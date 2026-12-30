@@ -19,6 +19,8 @@ const pose = { ...front };
 let saved = { ...front };
 let active = null, near = false, orbited = false, displaced = false;
 let renderer, loading, drag, pending, flight, fit, glide, glint;
+const returnDelay = 3000;
+let returnTimer = 0, touching = false;
 let paused = false, suspended = document.hidden || !!document.querySelector('dialog[open]');
 let request = 0, dirty = false, clock = 0, last = 0, previousZoom = -1, latest;
 let contextLost = false;
@@ -49,6 +51,7 @@ function layout() {
   return {
     yaw, pitch, spin:pose.spin, zoom, orbit, active, time:clock / 1000, width, height,
     cx:mix(x, targetX, zoom), cy:mix(y, targetY, zoom),
+    restDiameter:phone ? width*.84 : base,
     diameter:mix(mix(base, fitSize, orbit), side * (phone ? 1.76 : 2.62), zoom),
     emphasis:active ? glint?.value ?? .32 : 0
   };
@@ -103,6 +106,31 @@ function travel(to, duration, approach = false) {
   invalidate();
 }
 
+// Leave the GPU idle while waiting. A new grab, including one halfway
+// through a return, takes over at the exact orientation currently on screen.
+function cancelReturn() {
+  clearTimeout(returnTimer);
+  if (flight?.automatic) flight = null;
+}
+function canReturn() {
+  return renderer && !drag && !touching && !paused && !suspended && !flight?.automatic
+    && (near ? displaced : orbited);
+}
+function armReturn() {
+  clearTimeout(returnTimer);
+  if (!canReturn()) return;
+  returnTimer = setTimeout(() => {
+    if (!canReturn()) return;
+    // Keep an intentional close-up open. Only undo the manual rotation.
+    if (!near) {
+      glint = null;
+      mark(null);
+    }
+    travel(near ? closeUp() : front, 820);
+    flight.automatic = true;
+  }, returnDelay);
+}
+
 function advance() {
   if (flight) {
     const { from, to, start, duration, approach } = flight;
@@ -121,6 +149,14 @@ function advance() {
     }
     if (t === 1) {
       Object.assign(pose, to);
+      if (flight.automatic) {
+        displaced = false;
+        if (!near) {
+          orbited = false;
+          saved = { ...front };
+        }
+        updateTools();
+      }
       flight = null;
     }
   }
@@ -191,6 +227,7 @@ function mark(id) {
 function select(id, start = clock) {
   clearPending();
   if (suspended || drag || (active === id && !displaced)) return;
+  cancelReturn();
   mark(id);
   displaced = false;
   glint = renderer && !paused ? { start, value:0 } : null;
@@ -203,6 +240,7 @@ function select(id, start = clock) {
       travel({ ...front, orbit:1, yaw:aim.yaw, pitch:aim.pitch }, 550);
     } else invalidate();
   } else invalidate();
+  armReturn();
 }
 function hover(id) {
   if (suspended || drag) return;
@@ -255,13 +293,17 @@ function updateTools() {
   for (const link of links.values()) link.querySelector('.facts').setAttribute('aria-hidden', String(!near));
 }
 function endDrag() {
-  if (drag && canvas.hasPointerCapture(drag.id)) canvas.releasePointerCapture(drag.id);
+  if (!drag) return;
+  const id = drag.id;
   drag = null;
+  if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
   canvas.classList.remove('dragging');
+  armReturn();
 }
 toggle.addEventListener('click', () => {
   clearPending();
   endDrag();
+  cancelReturn();
   near = !near;
   if (near) {
     // Reversing a retreat should still lead back to the original bearing.
@@ -271,11 +313,13 @@ toggle.addEventListener('click', () => {
   displaced = !near && orbited;
   updateTools();
   travel(near ? closeUp() : saved, Math.abs(Number(near) - pose.zoom) * 900, near);
+  armReturn();
   if (mobile.matches) window.scrollTo({ top:0, behavior:'instant' });
 });
 function restoreFront() {
   clearPending();
   endDrag();
+  cancelReturn();
   if (document.activeElement === reset) canvas.focus({ preventScroll:true });
   near = orbited = displaced = false;
   saved = { ...front };
@@ -287,6 +331,8 @@ function restoreFront() {
 reset.addEventListener('click', restoreFront);
 pause.addEventListener('click', () => {
   paused = !paused;
+  if (paused) cancelReturn();
+  else armReturn();
   body.classList.toggle('paused', paused);
   pause.title = paused ? '동작 재개' : '동작 정지';
   pause.setAttribute('aria-label', pause.title);
@@ -298,6 +344,7 @@ pause.addEventListener('click', () => {
 
 function rotate(dx, dy) {
   clearPending();
+  if (!drag) cancelReturn();
   if (flight) {
     // Manual interaction takes over at the current angle. Let the change in
     // distance finish, unless motion has explicitly been stopped.
@@ -322,6 +369,7 @@ function rotate(dx, dy) {
     updateTools();
   }
   invalidate();
+  if (!drag) armReturn();
 }
 canvas.addEventListener('pointerdown', event => {
   if (!event.isPrimary) return endDrag();
@@ -331,6 +379,7 @@ canvas.addEventListener('pointerdown', event => {
   if (Math.hypot(x - latest.cx, y - latest.cy) > latest.diameter / 2 + 5) return;
   if (near && !mobile.matches && x < rect.width - Math.min(rect.width * .64, rect.height)) return;
   clearPending();
+  cancelReturn();
   glide = null;
   if (event.isTrusted) canvas.setPointerCapture(event.pointerId);
   const touch = event.pointerType === 'touch';
@@ -361,6 +410,18 @@ canvas.addEventListener('pointermove', event => {
 document.addEventListener('pointerdown', event => {
   if (event.pointerType === 'touch' && !event.isPrimary) endDrag();
 }, true);
+// Native pinch zoom can cancel the pointer long before the fingers lift.
+canvas.addEventListener('touchstart', () => {
+  touching = true;
+  cancelReturn();
+}, {passive:true});
+for (const type of ['touchend','touchcancel']) {
+  document.addEventListener(type, event => {
+    if (!touching || event.touches.length) return;
+    touching = false;
+    armReturn();
+  }, {passive:true,capture:true});
+}
 canvas.addEventListener('pointerup', event => {
   if (drag?.id !== event.pointerId) return;
   const { moved, time, dx, dy, x, y } = drag;
@@ -399,9 +460,11 @@ function syncDialogs() {
   if (suspended) {
     clearPending();
     endDrag();
+    cancelReturn();
     stopFrame();
   } else {
     if (renderer && !body.classList.contains('live')) dirty = true;
+    armReturn();
     schedule();
   }
 }
@@ -415,6 +478,7 @@ window.addEventListener('resize', invalidate);
 function fallback(error) {
   stopFrame();
   endDrag();
+  cancelReturn();
   renderer?.dispose?.();
   renderer = flight = fit = glide = glint = null;
   body.classList.remove('live');
@@ -437,7 +501,7 @@ async function start() {
   body.classList.remove('still');
   pause.hidden = false;
   try {
-    const {create} = await import('./planet/world.js?v=orbit10');
+    const {create} = await import('./planet/world.js?v=stamp11');
     if (reduced.matches || contextLost) return fallback();
     renderer=await create(canvas);
     if (reduced.matches || contextLost) return fallback();
