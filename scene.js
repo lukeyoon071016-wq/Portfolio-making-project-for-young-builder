@@ -19,7 +19,7 @@ const pose = { ...front };
 let saved = { ...front };
 let active = null, near = false, orbited = false, displaced = false;
 let renderer, loading, drag, pending, flight, fit, glide, glint;
-const returnDelay = 3000;
+const returnDelay = 1500;
 let returnTimer = 0, touching = false;
 let paused = false, suspended = document.hidden || !!document.querySelector('dialog[open]');
 let request = 0, dirty = false, clock = 0, last = 0, previousZoom = -1, latest;
