@@ -11,12 +11,12 @@
   <meta property="og:title" content="윤서준 · 서윤 — NEUMANN, HAL Forge, BROWN">
   <meta property="og:description" content="AI 아키텍처 연구 NEUMANN, 기업 운영체제 HAL Forge, 로봇 작업 기록을 학습용 데이터로 변환하고 검증하는 BROWN을 소개합니다.">
   <meta property="og:url" content="https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/">
-  <meta property="og:image" content="https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/planet/share.jpg?v=stamp11">
+  <meta property="og:image" content="https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/planet/share.jpg?v=round12">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="NEUMANN, HAL Forge, BROWN — 금속 행성의 깊은 틈 사이로 은빛 나선에 감긴 빛이 보입니다.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="./styles.css?v=orbit10">
+  <link rel="stylesheet" href="./styles.css?v=round12">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Cpath fill='none' stroke='white' stroke-width='1.5' d='M3 10 16 3l13 7-13 7ZM8 13.5 3 16l13 7 13-7-5-2.5M8 19.5 3 22l13 7 13-7-5-2.5'/%3E%3C/svg%3E">
 </head>
 <body id="hero">
@@ -44,16 +44,16 @@
     <section aria-label="프로젝트">
       <div class="scene">
         <picture class="hero-poster">
-          <source media="(max-width: 800px)" srcset="./planet/hero-mobile.webp?v=stamp11">
-          <img src="./planet/hero-wide.webp?v=stamp11" alt="세 대륙에 NEU, HAL, BRN이 새겨진 금속 행성과 중앙의 은빛 나선." fetchpriority="high">
+          <source media="(max-width: 800px)" srcset="./planet/hero-mobile.webp?v=round12">
+          <img src="./planet/hero-wide.webp?v=round12" alt="세 대륙에 NEU, HAL, BRN이 새겨진 금속 행성과 중앙의 은빛 나선." fetchpriority="high">
         </picture>
         <template id="surface-poster">
           <picture class="surface-poster">
-            <source media="(max-width: 800px)" srcset="./planet/surface-mobile.webp">
+            <source media="(max-width: 800px)" srcset="./planet/surface-mobile.webp?v=round12">
             <img src="./planet/surface-wide.webp" alt="금속 절벽 너머로 은빛 띠와 그 안의 빛이 보입니다.">
           </picture>
         </template>
-        <canvas id="world" role="application" tabindex="-1" aria-label="금속 행성. NEU는 NEUMANN, HAL은 HAL Forge, BRN은 BROWN입니다. 드래그나 방향키로 회전한 뒤 1.5초가 지나면 복귀합니다. Home 키로 정면 복귀, 스페이스바로 동작 정지 또는 재개." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home Space"></canvas>
+        <canvas id="world" role="application" tabindex="-1" aria-label="금속 행성. NEU는 NEUMANN, HAL은 HAL Forge, BRN은 BROWN입니다. 드래그나 방향키로 회전한 뒤 0.75초가 지나면 복귀합니다. Home 키로 정면 복귀, 스페이스바로 동작 정지 또는 재개." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home Space"></canvas>
       </div>
       <div class="viewer-tools">
         <button id="reset" aria-controls="world" hidden>
@@ -64,13 +64,8 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
             <circle cx="12" cy="12" r="9.2"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5"/>
           </svg>
-          <span>드래그하여 회전</span><span>손가락으로 360° 회전</span>
+          <span>드래그하여 회전</span>
         </span>
-        <button id="pause" aria-controls="world" aria-label="동작 정지" title="동작 정지" hidden>
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path d="M5 4h3v12H5zm7 0h3v12h-3z"/>
-          </svg>
-        </button>
       </div>
       <div class="project-index" id="projects">
         <div id="project-links">
@@ -112,6 +107,6 @@
   </dialog>
   <script src="./data.js"></script>
   <script src="./app.js?v=orbit10"></script>
-  <script type="module" src="./scene.js?v=idle1500"></script>
+  <script type="module" src="./scene.js?v=round12"></script>
 </body>
 </html>

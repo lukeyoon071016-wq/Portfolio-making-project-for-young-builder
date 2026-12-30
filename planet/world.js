@@ -6363,7 +6363,9 @@ export async function create(canvas,options={}){
     if(options.embedded){
       data=await loader.parseAsync(Uint8Array.from(atob(options.embedded),c=>c.charCodeAt(0)).buffer,'');
     }else{
-      data=await loader.loadAsync(new URL(lite?'planet-lite.glb':'planet.glb',import.meta.url).href);
+      const asset=new URL(lite?'planet-lite.glb':'planet.glb',import.meta.url);
+      asset.search=new URL(import.meta.url).search;
+      data=await loader.loadAsync(asset.href);
     }
   }catch(err){view.dispose();throw err}
   const model=data.scene;

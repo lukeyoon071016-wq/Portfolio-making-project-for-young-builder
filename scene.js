@@ -2,7 +2,6 @@ const body = document.body;
 const canvas = document.querySelector('#world');
 const toggle = document.querySelector('#toggle');
 const reset = document.querySelector('#reset');
-const pause = document.querySelector('#pause');
 const preview = document.querySelector('#preview');
 const links = new Map([...document.querySelectorAll('.project')].map(a => [a.dataset.project, a]));
 const mobile = matchMedia('(max-width: 800px)');
@@ -19,7 +18,7 @@ const pose = { ...front };
 let saved = { ...front };
 let active = null, near = false, orbited = false, displaced = false;
 let renderer, loading, drag, pending, flight, fit, glide, glint;
-const returnDelay = 1500;
+const returnDelay = 750;
 let returnTimer = 0, touching = false;
 let paused = false, suspended = document.hidden || !!document.querySelector('dialog[open]');
 let request = 0, dirty = false, clock = 0, last = 0, previousZoom = -1, latest;
@@ -113,7 +112,7 @@ function cancelReturn() {
   if (flight?.automatic) flight = null;
 }
 function canReturn() {
-  return renderer && !drag && !touching && !paused && !suspended && !flight?.automatic
+  return renderer && !drag && !touching && !paused && !suspended && !flight
     && (near ? displaced : orbited);
 }
 function armReturn() {
@@ -158,6 +157,9 @@ function advance() {
         updateTools();
       }
       flight = null;
+      // A 900 ms zoom-out must finish restoring the saved angle before
+      // the shorter idle countdown can begin.
+      armReturn();
     }
   }
   if (fit) {
@@ -329,18 +331,14 @@ function restoreFront() {
   travel(front, pose.zoom ? 900 : 550);
 }
 reset.addEventListener('click', restoreFront);
-pause.addEventListener('click', () => {
+function toggleMotion() {
   paused = !paused;
   if (paused) cancelReturn();
   else armReturn();
   body.classList.toggle('paused', paused);
-  pause.title = paused ? '동작 재개' : '동작 정지';
-  pause.setAttribute('aria-label', pause.title);
-  pause.querySelector('path').setAttribute('d', paused
-    ? 'M5 3l12 7-12 7z' : 'M5 4h3v12H5zm7 0h3v12h-3z');
   stopFrame();
   schedule();
-});
+}
 
 function rotate(dx, dy) {
   clearPending();
@@ -450,7 +448,7 @@ canvas.addEventListener('keydown', event => {
   const turn = { ArrowLeft:[-step,0], ArrowRight:[step,0], ArrowUp:[0,-step], ArrowDown:[0,step] }[event.key];
   if (turn) rotate(...turn);
   else if (event.key === 'Home') restoreFront();
-  else if (event.key === ' ') { if (!event.repeat) pause.click(); }
+  else if (event.key === ' ') { if (!event.repeat) toggleMotion(); }
   else return;
   event.preventDefault();
 });
@@ -483,7 +481,6 @@ function fallback(error) {
   renderer = flight = fit = glide = glint = null;
   body.classList.remove('live');
   body.classList.add('still');
-  pause.hidden = true;
   canvas.tabIndex = -1;
   saved = { ...front };
   orbited = displaced = false;
@@ -499,9 +496,8 @@ async function start() {
   if (loading || renderer) return;
   loading = true;
   body.classList.remove('still');
-  pause.hidden = false;
   try {
-    const {create} = await import('./planet/world.js?v=stamp11');
+    const {create} = await import('./planet/world.js?v=round12');
     if (reduced.matches || contextLost) return fallback();
     renderer=await create(canvas);
     if (reduced.matches || contextLost) return fallback();
