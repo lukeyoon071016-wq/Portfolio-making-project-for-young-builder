@@ -2,18 +2,19 @@
 
 **[포트폴리오 웹사이트 바로가기 ↗](https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/)**
 
-[![NEUMANN & HAL Forge — 한 조각, 두 시점](./two-views/share.jpg)](https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/)
+[![NEUMANN, HAL Forge, BROWN — NEU, HAL, BRN이 새겨진 금속 행성과 중앙의 은빛 나선](./planet/share.jpg)](https://lukeyoon071016-wq.github.io/Portfolio-making-project-for-young-builder/)
 
 > 뛰어난 지능은 어떻게 불필요한 계산을 줄이고, 뛰어난 기업은 어떻게 복잡한 문제를 해결할까?
 > 로봇의 작업 기록을 AI 학습에 쓰려면 무엇을 검증해야 할까? 세 프로젝트의 설계와 구현, 검증 과정을 소개합니다.
 
-## 인터랙티브 3D 첫 화면 — 한 조각, 두 시점
+## 인터랙티브 3D 첫 화면 — 갈라진 금속 행성
 
-세 장의 투명한 광학 유리판 사이에 고정된 코발트 점 조각을 띄워, 시점에 따라 두 프로젝트의 구조가 드러나도록 WebGL2로 직접 구현했습니다.
+갈라진 금속 행성의 틈 사이로 은빛 나선에 감긴 빛이 보이는 장면을 Three.js(WebGL2)와 커스텀 셰이더로 구현했습니다.
 
-- **0° 시점 (NEUMANN)**: 꼬인 고리 구조로 정렬되며 왼쪽 도면의 링 강조가 연속 회전합니다.
-- **90° 시점 (HAL Forge)**: 큐브를 품은 세 층의 분해도로 정렬되며 오른쪽 도면의 세 판 윤곽을 따라 빛이 순환합니다.
-- **반응형 및 폴백**: 모바일에서도 두 구조물이 깊이감 있게 앞뒤로 전환되며, `prefers-reduced-motion: reduce` 또는 WebGL 미지원 환경에서는 정지 포스터·기존 SVG 카드로 안전하게 전환됩니다.
+- **세 대륙, 세 프로젝트**: 대륙에 새겨진 NEU, HAL, BRN은 각각 NEUMANN, HAL Forge, BROWN을 뜻하며, 누르면 해당 프로젝트의 상세 화면이 열립니다.
+- **자유 회전**: 드래그나 방향키로 행성을 모든 방향으로 돌릴 수 있고, 조작을 멈추고 0.75초가 지나면 정면으로 돌아옵니다.
+- **표면 탐색**: 버튼을 누르면 행성 표면 가까이 다가가며 프로젝트별 핵심 정보가 목록에 펼쳐집니다.
+- **반응형 및 폴백**: 작은 화면에서는 경량 3D 모델을 사용하며, `prefers-reduced-motion: reduce` 또는 WebGL 미지원 환경에서는 정지 이미지로 전환됩니다.
 
 ## 수록 프로젝트
 
